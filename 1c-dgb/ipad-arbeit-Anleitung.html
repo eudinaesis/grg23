@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arbeiten mit dem iPad – Anleitung 1C</title>
+  <link rel="stylesheet" href="../assets/breadcrumbs.css">
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:10.5pt/1.3 Arial, Helvetica, sans-serif; color:#111827; }
+    .sheet { height:277mm; position:relative; break-after:page; display:flex; flex-direction:column; }
+    .sheet:last-child { break-after:auto; }
+    h1 { margin:0 0 1.5mm; color:#11243d; font-size:22pt; line-height:1.1; }
+    h2 { margin:0; font-size:15pt; color:#11243d; }
+    h3 { margin:0 0 2mm; font-size:12pt; }
+    p { margin:2mm 0; }
+    ol { margin:2mm 0; padding-left:5.5mm; }
+    li+li { margin-top:1.6mm; }
+    .subtitle { margin:0 0 4mm; font-size:11.5pt; }
+    .step { padding:4mm; border:1.2pt solid #334e68; border-radius:3mm; background:#fff; }
+    .step + .step { margin-top:4mm; }
+    .grid { display:grid; grid-template-columns:57mm 1fr; gap:5mm; align-items:center; }
+    .qr { width:52mm; height:52mm; display:block; margin:auto; image-rendering:pixelated; }
+    .scan { display:block; width:100%; max-height:52mm; object-fit:contain; border:1pt solid #b8c5d4; border-radius:2mm; }
+    .scan-wrap { position:relative; }
+    .scan-grid { display:grid; grid-template-columns:1fr 67mm; gap:5mm; align-items:center; }
+    .save-screens { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-top:3mm; }
+    .save-screens figure { margin:0; font-size:8.5pt; }
+    .save-screens img { width:100%; border:1pt solid #b8c5d4; border-radius:2mm; }
+    .save-screens figcaption { margin-top:1mm; }
+    .tip { padding:3mm 4mm; margin-top:3mm; border-left:4pt solid #f2bf18; background:#fffbe8; }
+    .single { padding:3mm 4mm; margin-top:3mm; border-left:4pt solid #2563eb; background:#eff6ff; }
+    .icons { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin:3mm 0; }
+    .icon { min-height:23mm; padding:2.5mm; border:1pt solid #bcc9d7; border-radius:2mm; text-align:center; font-size:9pt; }
+    .icon img { width:12mm; height:12mm; display:block; margin:0 auto 1mm; }
+    .check { font-weight:700; margin-top:2mm; }
+    footer { margin-top:auto; display:flex; justify-content:space-between; padding-top:3mm; border-top:.5pt solid #9aa8b8; font-size:8.5pt; color:#526173; }
+    @media screen { body { padding:6mm; background:#dce5ee; }.sheet { width:210mm; height:297mm; margin:0 auto 6mm; padding:10mm; background:#fff; box-shadow:0 2px 12px #789; } }
+    @media print { .site-breadcrumb { display: none !important; } }
+    .sheet { display:block; padding-bottom:8mm; }
+    footer { position:absolute; bottom:0; left:0; right:0; }
+    .step { padding:3mm; break-inside:avoid; }
+    .step + .step { margin-top:3mm; }
+    .grid { grid-template-columns:45mm 1fr; gap:4mm; }
+    .qr { width:40mm; height:40mm; }
+    .scan-grid { grid-template-columns:1fr 55mm; gap:4mm; }
+    .scan { max-height:42mm; }
+    .compact-scan { display:grid; grid-template-columns:35mm 1fr 62mm; gap:4mm; align-items:center; margin-top:2mm; }
+    .compact-scan .qr { width:33mm; height:33mm; }
+    .compact-scan img:not(.qr) { width:100%; height:auto; border:1pt solid #b8c5d4; border-radius:2mm; }
+    .pair { display:grid; grid-template-columns:repeat(2,1fr); gap:4mm; margin-top:2mm; }
+    .pair figure { margin:0; }
+    .pair img { display:block; width:100%; height:43mm; object-fit:contain; border:1pt solid #b8c5d4; border-radius:2mm; }
+    .pair figcaption { font-size:10pt; margin-top:1.5mm; }
+    .pair p { font-size:10pt; }
+    .small { font-size:9pt; }
+    .subtitle { margin-bottom:3mm; font-size:10.5pt; }
+    li+li { margin-top:1mm; }
+    .tip,.single { margin-top:2mm; padding:2mm 3mm; }
+    h2 { font-size:14pt; }
+    @media screen { footer { left:10mm;right:10mm;bottom:10mm; } }
+  </style>
+</head>
+<body>
+  <!-- site-breadcrumb:start --><nav class="breadcrumb site-breadcrumb" aria-label="Brotkrumen / Breadcrumbs"><ol><li><a href="../index.html">GRG 23</a></li><li><a href="index.html">1C · DGB</a></li><li><span aria-current="page">Arbeiten mit dem iPad</span></li></ol></nav><!-- site-breadcrumb:end -->
+  <section class="sheet">
+    <h1>Arbeiten mit dem iPad</h1>
+    <p class="subtitle"><strong>1C · Digitale Grundbildung</strong> · Arbeite Schritt für Schritt. Öffne nie zwei Apps nebeneinander.</p>
+
+    <article class="step">
+      <h2>1 · Unsere iPad-Regeln lesen</h2>
+      <div class="grid">
+        <img class="qr" src="../1d-dgb/images/ipad-arbeit/ipad-regeln-qr.png" width="800" height="800" alt="QR-Code zu unseren iPad-Regeln">
+        <div>
+          <ol>
+            <li>Öffne die <strong>Kamera</strong> auf deinem iPad.</li>
+            <li>Halte diesen QR-Code in das Bild.</li>
+            <li>Warte unten in der Mitte auf die <strong>gelbe Blase</strong> mit Safari-Zeichen und <strong>pnorthup.me</strong>.</li>
+            <li><strong>Tippe auf die gelbe Blase.</strong> So öffnest du die Regeln.</li>
+          </ol>
+          <p class="single"><strong>Nur ein Fenster:</strong> Bleibe auf der Regeln-Seite, bis die Lehrperson weiter sagt.</p>
+        </div>
+      </div>
+      <div class="scan-grid">
+        <div><strong>Wichtig:</strong> Du musst kein Foto machen. Die gelben Ecken zeigen: Die Kamera hat den QR-Code erkannt. Die gelbe Blase ist der Link.</div>
+        <div class="scan-wrap"><img class="scan" src="../1d-dgb/images/ipad-arbeit/qr-code-scan.png" width="1000" height="750" alt="Beispiel: gelbe Klammern um einen QR-Code und gelbe Safari-Linkblase unten"></div>
+      </div>
+    </article>
+
+    <article class="step">
+      <h2>2 · Regeln zeigen</h2>
+      <ol>
+        <li>Lies alle drei Regeln.</li>
+        <li>Danach machst du <strong>„iPads zu!“</strong>: Drehe dein iPad um, sodass der Bildschirm zum Tisch zeigt.</li>
+        <li><strong>Warte leise.</strong> Dreh dein iPad erst zurück, wenn die Lehrperson es sagt.</li>
+      </ol>
+      <p class="tip"><strong>So wissen wir, dass du bereit bist:</strong> Dein iPad ist zu und du wartest leise.</p>
+    </article>
+    <article class="step">
+      <h2>3 · Zweiter QR-Code: Arbeitsblatt speichern</h2>
+      <div class="compact-scan">
+        <img class="qr" src="images/ipad-arbeit/arbeitsblatt-qr.png" width="800" height="800" alt="QR-Code zum Arbeitsblatt als PDF">
+        <div><ol><li>Öffne wieder die <strong>Kamera</strong>. Scanne diesen zweiten QR-Code und tippe auf die gelbe Link-Blase.</li><li>Die PDF öffnet sich. <strong>Schreibe noch nicht hinein.</strong> Tippe oben auf <strong>Teilen</strong> (Quadrat mit Pfeil nach oben) — siehe Bild.</li></ol></div>
+        <img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-teilen.jpg" width="1200" height="900" alt="IMG 0031: Oben das Teilen-Symbol antippen.">
+      </div>
+      <p class="small">Die Bilder sind Beispiele. Für deine eigene Datei verwendest du <strong>1c-ipad-</strong> und deinen Namen.</p>
+      <p class="small"><strong>Weiter auf der Rückseite:</strong> Dort speicherst du deine eigene Kopie.</p>
+    </article>
+    <footer><span>1C · iPad-Anleitung</span><span>Seite 1 / 2</span></footer>
+  </section>
+  <section class="sheet">
+    <h1>Speichern, öffnen, ausfüllen</h1>
+    <p class="subtitle">Ein Fenster nach dem anderen. Deine Antworten kommen in deine eigene PDF-Datei.</p>
+    <article class="step">
+      <h2>3 · Speichern — weiter von der Vorderseite</h2>
+      <div class="pair">
+        <figure><img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-mehr-anzeigen.jpg" width="1200" height="900" alt="IMG 0032: Mehr anzeigen und In Dateien sichern."><figcaption><strong>3.</strong> Im Teilen-Menü: <strong>Mehr anzeigen</strong> öffnen, dann <strong>In Dateien sichern</strong> antippen.</figcaption></figure>
+        <figure><img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-downloads-speichern.jpg" width="1200" height="900" alt="IMG 0033: Downloads, Dateiname und Sichern."><figcaption><strong>4.</strong> Tippe auf <strong>Downloads</strong>, dann ins Namensfeld. Tippe <strong>1c-ipad-vorname-nachname</strong> mit deinem eigenen Vor- und Nachnamen. Die Endung <strong>.pdf</strong> bleibt. Tippe auf <strong>Sichern</strong>.</figcaption></figure>
+      </div>
+    </article>
+    <article class="step">
+      <h2>4 · Dateien ins Dock ziehen und PDF öffnen</h2>
+      <div class="pair">
+        <figure><img src="../1d-dgb/images/ipad-arbeit/dateien-dock.jpg" width="1400" height="1050" alt="IMG 0036: Die App Dateien in die App-Leiste unten, das Dock, ziehen."><figcaption><strong>1.</strong> Wische vom unteren Rand nach oben zum <strong>Home-Bildschirm</strong>. Suche <strong>Dateien</strong> (blauer Ordner). Halte das App-Symbol gedrückt und ziehe es in die Leiste unten: das <strong>Dock</strong>. Lass los. Schon im Dock? Lass es dort.</figcaption></figure>
+        <figure><img src="../1d-dgb/images/ipad-arbeit/downloads-oeffnen.jpg" width="1400" height="1050" alt="IMG 0037: In Dateien Downloads öffnen und die gespeicherte PDF antippen."><figcaption><strong>2.</strong> Tippe auf <strong>Dateien</strong> im Dock. Links auf <strong>Downloads</strong> tippen (falls nötig zuerst die Seitenleiste öffnen). Tippe auf <strong>1c-ipad-deinvorname-deinnachname.pdf</strong> — nicht noch einmal herunterladen.</figcaption></figure>
+      </div>
+      <p class="small">Dateien nicht gefunden? Wische in der Mitte des Home-Bildschirms nach unten und suche <strong>Dateien</strong>. Ziehe das gefundene App-Symbol ins Dock. Öffne nur eine App auf einmal.</p>
+    </article>
+    <article class="step">
+      <h2>5 · Name und zwei Antworten schreiben</h2>
+      <p>Die PDF öffnet sich in <strong>Dateien</strong> oder <strong>Vorschau</strong>. Tippe auf <strong>Markieren</strong> (Stiftspitze), wähle einen Stift und schreibe mit dem <strong>Pencil</strong> deinen Namen und beide Antworten in die Kästen. Zum Scrollen nimmst du die Finger. Fehler? <strong>Rückgängig</strong> (gebogener Pfeil).</p>
+      <p><strong>Fertig</strong> antippen, falls angezeigt, sonst zurück zur Dateiliste. Öffne dieselbe Datei erneut und prüfe: <strong>Name und beide Antworten gespeichert?</strong></p>
+    </article>
+    <article class="step">
+      <h2>6 · In Teams hochladen und abgeben</h2>
+      <p>Öffne <strong>Teams → Aufgaben</strong> für <strong>1C</strong>, dann <strong>„iPad-Arbeit: PDF hier hochladen!“</strong>. Lies die Anweisungen dort und befolge sie, um deine <strong>ausgefüllte PDF anzuhängen</strong>.</p>
+      <p><strong>Nicht vergessen: Danach auf Abgeben tippen!</strong> Prüfe den Status <strong>Abgegeben</strong>. Nur Anhängen reicht nicht.</p>
+    </article>
+    <footer><span>1C · iPad-Anleitung</span><span>Seite 2 / 2</span></footer>
+  </section>
+</body>
+</html>

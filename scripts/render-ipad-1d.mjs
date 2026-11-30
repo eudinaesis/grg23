@@ -1,14 +1,16 @@
 /**
- * @summary Render the two-sided 1D iPad instruction PDF from its HTML source and verify A4/page count.
- * @usage bun scripts/render-ipad-1d.mjs
+ * @summary Render 1D (default) or 1C iPad instruction PDFs from HTML; optionally also render the worksheet.
+ * @usage bun scripts/render-ipad-1d.mjs [1c|1d] [--worksheet]
  * @requires weasyprint, pdfinfo, pdftotext
  */
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const source = '1d-dgb/ipad-arbeit-Anleitung.html';
-const output = '1d-dgb/ipad-arbeit-Anleitung.pdf';
+const className = process.argv[2] || '1d';
+if (!['1c', '1d'].includes(className)) throw new Error('Choose 1c or 1d.');
+const source = `${className}-dgb/ipad-arbeit-Anleitung.html`;
+const output = `${className}-dgb/ipad-arbeit-Anleitung.pdf`;
 function run(command, args) {
   const result = spawnSync(command, args, { cwd: root, encoding: 'utf8' });
   if (result.error || result.status !== 0) throw new Error(result.error?.message || result.stderr);
@@ -20,7 +22,17 @@ if (!/^Pages:\s+2$/m.test(info) || !/^Page size:.*\(A4\)$/m.test(info)) {
   throw new Error(`Instructions must remain exactly two A4 pages:\n${info}`);
 }
 const text = run('pdftotext', [output, '-']).replace(/\s+/g, ' ');
-for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', '1d-ipad-vorname-nachname', 'Dock', 'Downloads', 'Markieren', 'iPad-Arbeit: PDF hier hochladen!', 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2']) {
+for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', `${className}-ipad-vorname-nachname`, 'Dock', 'Downloads', 'Markieren', 'iPad-Arbeit: PDF hier hochladen!', 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2']) {
   if (!text.includes(expected)) throw new Error(`Missing PDF instruction: ${expected}`);
 }
 console.log(`${output}: two A4 pages; current instruction text verified.`);
+if (process.argv.includes('--worksheet')) {
+  const worksheet = `${className}-dgb/ipad-arbeit-Arbeitsblatt`;
+  run('weasyprint', [`${worksheet}.html`, `${worksheet}.pdf`]);
+  const worksheetInfo = run('pdfinfo', [`${worksheet}.pdf`]);
+  if (!/^Pages:\s+1$/m.test(worksheetInfo) || !/^Page size:.*\(A4\)$/m.test(worksheetInfo)) throw new Error('Worksheet must remain one A4 page.');
+  const worksheetText = run('pdftotext', [`${worksheet}.pdf`, '-']).replace(/\s+/g, ' ');
+  if (!worksheetText.includes(className.toUpperCase())) throw new Error('Wrong worksheet class.');
+  if (className === '1c' && !worksheetText.includes('Was passiert, wenn du dein iPad mehrmals vergisst oder der Akku mehrmals leer ist?')) throw new Error('Missing repeated-forgetting question.');
+  console.log(`${worksheet}.pdf: one A4 page; class and question verified.`);
+}
