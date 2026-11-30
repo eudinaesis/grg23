@@ -20,7 +20,7 @@ if (!/^Pages:\s+2$/m.test(info) || !/^Page size:.*\(A4\)$/m.test(info)) {
   throw new Error(`Instructions must remain exactly two A4 pages:\n${info}`);
 }
 const text = run('pdftotext', [output, '-']).replace(/\s+/g, ' ');
-for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', '1d-ipad-vorname-nachname', 'Dock', 'Downloads', 'Markieren', 'Seite 1 / 2', 'Seite 2 / 2']) {
+for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', '1d-ipad-vorname-nachname', 'Dock', 'Downloads', 'Markieren', 'iPad-Arbeit: PDF hier hochladen!', 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2']) {
   if (!text.includes(expected)) throw new Error(`Missing PDF instruction: ${expected}`);
 }
 console.log(`${output}: two A4 pages; current instruction text verified.`);

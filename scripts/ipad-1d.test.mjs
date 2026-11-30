@@ -31,6 +31,17 @@ test('printed instructions retain two sides, quiet shut-iPad checkpoint and save
   expect(print).toContain('Öffne dieselbe Datei erneut');
   expect(print).not.toContain('Lege dein iPad jetzt wieder flach');
 });
+test('after answering, pupils open the exact Teams assignment, read its attachment instructions and turn in', () => {
+  for (const html of [page, print]) {
+    const start = html.indexOf('6 · In Teams') >= 0 ? html.indexOf('6 · In Teams') : html.indexOf('id="abgeben"');
+    expect(start).toBeGreaterThan(html.indexOf('5. Name') >= 0 ? html.indexOf('5. Name') : html.indexOf('5 · Name'));
+    const handIn = html.slice(start);
+    for (const label of ['Teams', 'Aufgaben', '1D', 'iPad-Arbeit: PDF hier hochladen!', 'Anweisungen', 'ausgefüllte PDF anzuhängen', 'Abgeben', 'Abgegeben', 'Nur Anhängen reicht nicht']) expect(handIn).toContain(label);
+  }
+  expect(page).toContain('Assignments (Aufgaben)');
+  expect(page).toContain('Turn in (Abgeben)');
+  expect(page).toContain('Turned in (Abgegeben)');
+});
 test('all local resources in modified lesson pages resolve', () => {
   for (const file of ['1d-dgb/ipad-arbeit.html', '1d-dgb/ipad-arbeit-Anleitung.html']) {
     for (const match of read(file).matchAll(/(?:href|src)="([^"]+)"/g)) {
