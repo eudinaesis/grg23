@@ -27,7 +27,9 @@ test('printed instructions stand alone with one-app workflow, readiness checkpoi
    const index=h.indexOf(`src="../1d-dgb/images/ipad-arbeit/${image}"`);expect(index).toBeGreaterThan(previous);previous=index;
   }
  }
- expect(print).toContain('nur eine App auf einmal');expect(print).not.toContain('EVA-iPad-Teams.html');
+ expect(print).toContain('nur eine App auf einmal');
+ // The old EVA page is now deliberately linked only by the final continuation task.
+ expect(print.slice(0,print.indexOf('id="eva-weiter"'))).not.toContain('EVA-iPad-Teams.html');
 });
 test('both new QR codes have correct 1A/German destinations and the three PDFs pages have the current labels',()=>{
  const qr='1a-dgb/images/ipad-arbeit/';

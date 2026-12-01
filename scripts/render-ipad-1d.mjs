@@ -23,7 +23,7 @@ if (!/^Pages:\s+2$/m.test(info) || !/^Page size:.*\(A4\)$/m.test(info)) {
 }
 const text = run('pdftotext', [output, '-']).replace(/\s+/g, ' ');
 const classInstructions = className === '1a'
-  ? ['Wir wiederholen heute einiges aus der letzten Stunde.', 'die von der Lehrperson genannte Aufgabe']
+  ? ['Wir wiederholen heute einiges aus der letzten Stunde.', 'die von der Lehrperson genannte Aufgabe', '8 · EVA aus Lektion 7 weiterbearbeiten', 'bestätigten OneNote-Abgabe', '1A-EVA-Vorname-Nachname.pdf', 'Keine neue leere PDF herunterladen', 'überschreiben', 'Drei verschiedene Arbeiten:']
   : ['iPad-Arbeit: PDF hier hochladen!'];
 for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', `${className}-ipad-vorname-nachname`, 'Dock', 'Downloads', 'Markieren', ...classInstructions, 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2', '7 · OneNote', 'OneNote-App', 'vorname.nachname@grg23vbs.ac.at', 'Windows-Passwort', 'anderes Fach als DGB', 'Namen des Kursnotizbuchs', 'obere Taste und eine Lautstärketaste', 'hänge dein Bildschirmfoto an', 'Dein Passwort bleibt geheim.']) {
   if (!text.includes(expected)) throw new Error(`Missing PDF instruction: ${expected}`);
@@ -33,7 +33,12 @@ const back = run('pdftotext', ['-f', '2', '-l', '2', output, '-']).replace(/\s+/
 for (const expected of ['7 · OneNote', 'hänge dein Bildschirmfoto an', 'Dein Passwort bleibt geheim.', 'Seite 2 / 2']) {
   if (!back.includes(expected)) throw new Error(`Missing or clipped OneNote task on back: ${expected}`);
 }
-console.log(`${output}: two A4 pages; all seven tasks and footer verified.`);
+if (className === '1a') {
+  for (const expected of ['8 · EVA aus Lektion 7 weiterbearbeiten', '1A-EVA-Vorname-Nachname.pdf', 'Keine neue leere PDF herunterladen']) {
+    if (!back.includes(expected)) throw new Error(`Missing or clipped lesson-7 continuation on back: ${expected}`);
+  }
+}
+console.log(`${output}: two A4 pages; all ${className === '1a' ? 'eight' : 'seven'} tasks and footer verified.`);
 if (process.argv.includes('--worksheet')) {
   const worksheet = `${className}-dgb/ipad-arbeit-Arbeitsblatt`;
   run('weasyprint', [`${worksheet}.html`, `${worksheet}.pdf`]);
