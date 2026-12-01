@@ -13,8 +13,8 @@ test('1A continues the numbered sequence and routes multitasking through lesson 
  const index=read('1a-dgb/index.html');
  const list=index.match(/<ul class="lesson-list">([\s\S]*?)<\/ul>/)[1];
  const entries=[...list.matchAll(/<li><a href="([^"]+)">([\s\S]*?)<\/a><\/li>/g)].map(m=>({href:m[1],text:m[2].replace(/<[^>]+>/g,'')}));
- expect(entries.map(e=>e.href)).toEqual(['Untis-am-Handy.html','Digital-und-analog.html','4-fenster-screenshots/','Biber-der-Informatik.html','EVA-Prinzip.html','EVA-iPad-Teams.html']);
- expect(entries[3].text).toStartWith('5. Biber');expect(entries[4].text).toStartWith('6. EVA');expect(entries[5].text).toStartWith('7. Arbeiten mit dem iPad');
+ expect(entries.map(e=>e.href)).toEqual(['Untis-am-Handy.html','Digital-und-analog.html','4-fenster-screenshots/','Biber-der-Informatik.html','EVA-Prinzip.html','EVA-iPad-Teams.html','ipad-arbeit.html']);
+ expect(entries[3].text).toStartWith('5. Biber');expect(entries[4].text).toStartWith('6. EVA');expect(entries[5].text).toStartWith('7. Arbeiten mit dem iPad');expect(entries[6].text).toStartWith('8. Arbeiten mit dem iPad');
  expect(index).not.toContain('iPad-Multitasking.html');expect(lesson).toContain('<h1>7. Arbeiten mit dem iPad</h1>');
  const bonus=lesson.slice(lesson.indexOf('<article class="tutorial-step" id="bonus">'));
  expect(bonus).toContain('href="../general/iPad-Multitasking.html"');expect(bonus).toContain('Erst nach deiner bestätigten PDF-Abgabe');

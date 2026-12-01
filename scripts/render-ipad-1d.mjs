@@ -1,6 +1,6 @@
 /**
- * @summary Render 1D (default) or 1C iPad instruction PDFs from HTML; optionally also render the worksheet.
- * @usage bun scripts/render-ipad-1d.mjs [1c|1d] [--worksheet]
+ * @summary Render 1D (default), 1C or 1A iPad instruction PDFs from HTML; optionally also render the worksheet.
+ * @usage bun scripts/render-ipad-1d.mjs [1a|1c|1d] [--worksheet]
  * @requires weasyprint, pdfinfo, pdftotext
  */
 import { spawnSync } from 'node:child_process';
@@ -8,7 +8,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const className = process.argv[2] || '1d';
-if (!['1c', '1d'].includes(className)) throw new Error('Choose 1c or 1d.');
+if (!['1a', '1c', '1d'].includes(className)) throw new Error('Choose 1a, 1c or 1d.');
 const source = `${className}-dgb/ipad-arbeit-Anleitung.html`;
 const output = `${className}-dgb/ipad-arbeit-Anleitung.pdf`;
 function run(command, args) {
@@ -22,7 +22,10 @@ if (!/^Pages:\s+2$/m.test(info) || !/^Page size:.*\(A4\)$/m.test(info)) {
   throw new Error(`Instructions must remain exactly two A4 pages:\n${info}`);
 }
 const text = run('pdftotext', [output, '-']).replace(/\s+/g, ' ');
-for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', `${className}-ipad-vorname-nachname`, 'Dock', 'Downloads', 'Markieren', 'iPad-Arbeit: PDF hier hochladen!', 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2']) {
+const classInstructions = className === '1a'
+  ? ['Wir wiederholen heute einiges aus der letzten Stunde.', 'die von der Lehrperson genannte Aufgabe']
+  : ['iPad-Arbeit: PDF hier hochladen!'];
+for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', `${className}-ipad-vorname-nachname`, 'Dock', 'Downloads', 'Markieren', ...classInstructions, 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2']) {
   if (!text.includes(expected)) throw new Error(`Missing PDF instruction: ${expected}`);
 }
 console.log(`${output}: two A4 pages; current instruction text verified.`);
