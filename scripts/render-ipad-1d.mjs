@@ -25,10 +25,15 @@ const text = run('pdftotext', [output, '-']).replace(/\s+/g, ' ');
 const classInstructions = className === '1a'
   ? ['Wir wiederholen heute einiges aus der letzten Stunde.', 'die von der Lehrperson genannte Aufgabe']
   : ['iPad-Arbeit: PDF hier hochladen!'];
-for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', `${className}-ipad-vorname-nachname`, 'Dock', 'Downloads', 'Markieren', ...classInstructions, 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2']) {
+for (const expected of ['Warte leise', 'Mehr anzeigen', 'In Dateien sichern', `${className}-ipad-vorname-nachname`, 'Dock', 'Downloads', 'Markieren', ...classInstructions, 'Abgeben', 'Abgegeben', 'Seite 1 / 2', 'Seite 2 / 2', '7 · OneNote', 'OneNote-App', 'vorname.nachname@grg23vbs.ac.at', 'Windows-Passwort', 'anderes Fach als DGB', 'Namen des Kursnotizbuchs', 'obere Taste und eine Lautstärketaste', 'hänge dein Bildschirmfoto an', 'Dein Passwort bleibt geheim.']) {
   if (!text.includes(expected)) throw new Error(`Missing PDF instruction: ${expected}`);
 }
-console.log(`${output}: two A4 pages; current instruction text verified.`);
+if (/Öffne nie zwei Apps nebeneinander|Never open two apps side by side/i.test(text)) throw new Error('Outdated absolute multitasking prohibition in PDF.');
+const back = run('pdftotext', ['-f', '2', '-l', '2', output, '-']).replace(/\s+/g, ' ');
+for (const expected of ['7 · OneNote', 'hänge dein Bildschirmfoto an', 'Dein Passwort bleibt geheim.', 'Seite 2 / 2']) {
+  if (!back.includes(expected)) throw new Error(`Missing or clipped OneNote task on back: ${expected}`);
+}
+console.log(`${output}: two A4 pages; all seven tasks and footer verified.`);
 if (process.argv.includes('--worksheet')) {
   const worksheet = `${className}-dgb/ipad-arbeit-Arbeitsblatt`;
   run('weasyprint', [`${worksheet}.html`, `${worksheet}.pdf`]);

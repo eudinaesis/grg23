@@ -60,32 +60,38 @@
     .tip,.single { margin-top:2mm; padding:2mm 3mm; }
     h2 { font-size:14pt; }
     @media screen { footer { left:10mm;right:10mm;bottom:10mm; } }
+
+    /* Keep all seven tasks readable on two A4 sides. Save steps 3–4 are now on the front. */
+    .rule-top { display:grid; grid-template-columns:33mm 1fr 48mm; gap:3mm; align-items:center; }
+    .rule-top .qr { width:32mm; height:32mm; }
+    .rule-top ol { margin:2mm 0; }
+    .rule-top .scan { width:48mm; max-height:36mm; }
+    .pair img { height:32mm; }
+    .step { padding:2.5mm; }
+    .step + .step { margin-top:2.5mm; }
+    .filename { white-space:nowrap; }
+    .onenote-icon { width:9mm; height:9mm; vertical-align:middle; margin-right:2mm; }
+    .onenote-step ol { margin-bottom:1mm; }
   </style>
 </head>
 <body>
   <!-- site-breadcrumb:start --><nav class="breadcrumb site-breadcrumb" aria-label="Brotkrumen / Breadcrumbs"><ol><li><a href="../index.html">GRG 23</a></li><li><a href="index.html">1A · DGB</a></li><li><span aria-current="page">8. Arbeiten mit dem iPad</span></li></ol></nav><!-- site-breadcrumb:end -->
   <section class="sheet">
     <h1>8. Arbeiten mit dem iPad</h1>
-    <p class="subtitle"><strong>1A · Digitale Grundbildung</strong> · Wir wiederholen heute einiges aus der letzten Stunde. Arbeite Schritt für Schritt – nur eine App auf einmal.</p>
+    <p class="subtitle"><strong>1A · Digitale Grundbildung</strong> · Wir wiederholen heute einiges aus der letzten Stunde. Arbeite Schritt für Schritt – vorerst nur eine App auf einmal. Zwei Apps nebeneinander lernen wir später.</p>
 
     <article class="step">
       <h2>1 · Unsere iPad-Regeln lesen</h2>
-      <div class="grid">
+      <div class="rule-top">
         <img class="qr" src="images/ipad-arbeit/ipad-regeln-qr.png" width="800" height="800" alt="QR-Code zu unseren iPad-Regeln">
-        <div>
-          <ol>
-            <li>Öffne die <strong>Kamera</strong> auf deinem iPad.</li>
-            <li>Halte diesen QR-Code in das Bild.</li>
-            <li>Warte unten in der Mitte auf die <strong>gelbe Blase</strong> mit Safari-Zeichen und <strong>pnorthup.me</strong>.</li>
-            <li><strong>Tippe auf die gelbe Blase.</strong> So öffnest du die Regeln.</li>
-          </ol>
-          <p class="single"><strong>Nur ein Fenster:</strong> Bleibe auf der Regeln-Seite, bis die Lehrperson weiter sagt.</p>
-        </div>
+        <ol>
+          <li>Öffne die <strong>Kamera</strong>. Halte diesen QR-Code in das Bild.</li>
+          <li>Warte unten auf die <strong>gelbe Blase</strong> mit Safari-Zeichen und <strong>pnorthup.me</strong>.</li>
+          <li><strong>Tippe auf die gelbe Blase.</strong> So öffnest du die Regeln. Bleibe dort, bis die Lehrperson weiter sagt.</li>
+        </ol>
+        <img class="scan" src="../1d-dgb/images/ipad-arbeit/qr-code-scan.png" width="1000" height="750" alt="Beispiel: gelbe Klammern um einen QR-Code und gelbe Safari-Linkblase unten">
       </div>
-      <div class="scan-grid">
-        <div><strong>Wichtig:</strong> Du musst kein Foto machen. Die gelben Ecken zeigen: Die Kamera hat den QR-Code erkannt. Die gelbe Blase ist der Link.</div>
-        <div class="scan-wrap"><img class="scan" src="../1d-dgb/images/ipad-arbeit/qr-code-scan.png" width="1000" height="750" alt="Beispiel: gelbe Klammern um einen QR-Code und gelbe Safari-Linkblase unten"></div>
-      </div>
+      <p class="small"><strong>Kein Foto nötig:</strong> Die gelben Ecken zeigen, dass der QR-Code erkannt wurde. Die gelbe Blase ist der Link.</p>
     </article>
 
     <article class="step">
@@ -105,20 +111,18 @@
         <img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-teilen.jpg" width="1200" height="900" alt="IMG 0031: Oben das Teilen-Symbol antippen.">
       </div>
       <p class="small">Die Bilder sind Beispiele. Verwende für deine Datei <strong>1a-ipad-</strong> und deinen Namen.</p>
-      <p class="small"><strong>Weiter auf der Rückseite:</strong> Dort speicherst du deine eigene Kopie.</p>
+      <div class="pair">
+        <figure><img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-mehr-anzeigen.jpg" width="1200" height="900" alt="IMG 0032: Mehr anzeigen und In Dateien sichern."><figcaption><strong>3.</strong> Im Teilen-Menü: <strong>Mehr anzeigen</strong> öffnen, dann <strong>In Dateien sichern</strong> antippen.</figcaption></figure>
+        <figure><img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-downloads-speichern.jpg" width="1200" height="900" alt="IMG 0033: Downloads, Dateiname und Sichern."><figcaption><strong>4.</strong> Tippe auf <strong>Downloads</strong>, dann ins Namensfeld. Tippe <strong class="filename">1a-ipad-vorname-nachname</strong> mit deinem eigenen Vor- und Nachnamen. Die Endung <strong>.pdf</strong> bleibt. Tippe auf <strong>Sichern</strong>.</figcaption></figure>
+      </div>
+      <p class="small"><strong>Weiter auf der Rückseite:</strong> Öffne dort deine gespeicherte PDF.</p>
     </article>
     <footer><span>1A · iPad-Anleitung</span><span>Seite 1 / 2</span></footer>
   </section>
   <section class="sheet">
-    <h1>Speichern, öffnen, ausfüllen</h1>
-    <p class="subtitle">Ein Fenster nach dem anderen. Deine Antworten kommen in deine eigene PDF-Datei.</p>
-    <article class="step">
-      <h2>3 · Speichern — weiter von der Vorderseite</h2>
-      <div class="pair">
-        <figure><img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-mehr-anzeigen.jpg" width="1200" height="900" alt="IMG 0032: Mehr anzeigen und In Dateien sichern."><figcaption><strong>3.</strong> Im Teilen-Menü: <strong>Mehr anzeigen</strong> öffnen, dann <strong>In Dateien sichern</strong> antippen.</figcaption></figure>
-        <figure><img src="../1d-dgb/images/ipad-arbeit/arbeitsblatt-downloads-speichern.jpg" width="1200" height="900" alt="IMG 0033: Downloads, Dateiname und Sichern."><figcaption><strong>4.</strong> Tippe auf <strong>Downloads</strong>, dann ins Namensfeld. Tippe <strong>1a-ipad-vorname-nachname</strong> mit deinem eigenen Vor- und Nachnamen. Die Endung <strong>.pdf</strong> bleibt. Tippe auf <strong>Sichern</strong>.</figcaption></figure>
-      </div>
-    </article>
+    <h1>PDF abgeben und OneNote üben</h1>
+    <p class="subtitle">Erst die gespeicherte PDF bearbeiten und abgeben. Danach folgt die neue OneNote-Aufgabe.</p>
+
     <article class="step">
       <h2>4 · Dateien ins Dock ziehen und PDF öffnen</h2>
       <div class="pair">
@@ -136,6 +140,11 @@
       <h2>6 · In Teams hochladen und abgeben</h2>
       <p>Öffne <strong>Teams → Aufgaben</strong> für <strong>1A</strong> und <strong>die von der Lehrperson genannte Aufgabe</strong>. Lies die Anweisungen dort und befolge sie, um deine <strong>ausgefüllte PDF anzuhängen</strong>.</p>
       <p><strong>Nicht vergessen: Danach auf Abgeben tippen!</strong> Prüfe den Status <strong>Abgegeben</strong>. Nur Anhängen reicht nicht.</p>
+    </article>
+    <article class="step onenote-step" id="onenote">
+      <h2><img class="onenote-icon" src="../general/images/ipad-symbols/onenote-app.png" width="148" height="147" alt="OneNote-App-Symbol">7 · OneNote: ein anderes Kursnotizbuch öffnen</h2>
+      <ol><li>Öffne die <strong>OneNote-App</strong>. Melde dich mit deiner Schul-E-Mail <strong>vorname.nachname@grg23vbs.ac.at</strong> und deinem <strong>Windows-Passwort</strong> an. Schon angemeldet? Prüfe, ob es dein eigenes Schulkonto ist.</li><li>Öffne unter <strong>Notizbücher</strong> ein <strong>Kursnotizbuch für ein anderes Fach als DGB</strong>, zum Beispiel Mathematik. Öffne darin einen Abschnitt und eine Seite. Fehlt das Heft? Suche, falls angezeigt, unter <strong>Weitere Notizbücher</strong> oder frage die Lehrperson.</li><li>Lass den <strong>Namen des Kursnotizbuchs</strong> sichtbar. Drücke die <strong>obere Taste und eine Lautstärketaste</strong> kurz gleichzeitig. Mit Home-Taste: <strong>Home + obere Taste</strong>. Speichere das Bildschirmfoto in <strong>Fotos</strong> oder <strong>Dateien</strong> – nicht nur kopieren.</li><li>Öffne in <strong>Teams → Aufgaben</strong> die <strong>OneNote-Aufgabe, die die Lehrperson nennt</strong>, nicht die bereits abgegebene PDF-Aufgabe. Lies dort die Anweisungen und <strong>hänge dein Bildschirmfoto an</strong>. Tippe auf <strong>Abgeben</strong> und prüfe <strong>Abgegeben</strong>.</li></ol>
+      <p class="small"><strong>Dein Passwort bleibt geheim.</strong> Zeige nur das Kursnotizbuch, keine privaten Inhalte.</p>
     </article>
     <footer><span>1A · iPad-Anleitung</span><span>Seite 2 / 2</span></footer>
   </section>
