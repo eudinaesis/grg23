@@ -12,7 +12,7 @@ test('1A adds a separate lesson 8, keeps lesson 7 and explicitly reviews the pre
 test('new instruction and answer pages remain German-only and use 1A filenames, class and assignment guidance',()=>{
  for(const h of [page,print,worksheet]){expect(h).toContain('1A');expect(h).not.toContain('data-lang="en"');expect(h).not.toContain('<script');expect(h).not.toContain('>1D');expect(h).not.toContain('>1C');}
  for(const h of [page,print]){
-  for(const label of ['1a-ipad-vorname-nachname','Mehr anzeigen','In Dateien sichern','Downloads','Dock','Markieren','Pencil','Abgeben','Abgegeben','die von der Lehrperson genannte Aufgabe'])expect(h).toContain(label);
+  for(const label of ['1a-dienstag-vorname-nachname','Mehr anzeigen','In Dateien sichern','Downloads','Dock','Markieren','Pencil','Abgeben','Abgegeben','die von der Lehrperson genannte Aufgabe'])expect(h).toContain(label);
   expect(h).not.toContain('1d-ipad');expect(h).not.toContain('1c-ipad');expect(h).not.toContain('iPad-Arbeit: PDF hier hochladen!');
  }
  expect(worksheet).toContain('Was passiert, wenn du dein iPad vergisst oder der Akku leer ist?');expect(worksheet).toContain('In welcher Position soll dein iPad beim Arbeiten sein?');
@@ -39,6 +39,22 @@ test('both new QR codes have correct 1A/German destinations and the three PDFs p
   const file='1a-dgb/'+f;const info=run('pdfinfo',[file]);expect(info).toMatch(new RegExp(`^Pages:\\s+${count}$`,'m'));expect(info).toMatch(/^Page size:.*\(A4\)$/m);
   const text=run('pdftotext',[file,'-']).replace(/\s+/g,' ');expect(text).toContain('1A');expect(text).not.toContain('1D');expect(text).not.toContain('1C');
   if(count===2){expect(text).toContain(review);expect(text).toContain('die von der Lehrperson genannte Aufgabe');expect(text).toContain('Abgegeben');}
+ }
+});
+test('Tuesday and Friday classroom filenames are explicit, lowercase and distinct',()=>{
+ for(const h of [page,print,worksheet]){
+  expect(h).toContain('1a-dienstag-vorname-nachname');expect(h).not.toContain('1a-ipad-');expect(h).not.toContain('1A-EVA-');
+ }
+ for(const h of [page,print]){
+  expect(h).toContain('1a-eva-vorname-nachname.pdf');expect(h).toContain('PDF vom Dienstag');expect(h).toContain('EVA-PDF vom Freitag');
+  expect(h).toContain('Keine neue leere PDF herunterladen');expect(h).toContain('überschreiben');
+ }
+});
+test('both exported PDFs name the Tuesday file and the instructions name Friday EVA separately',()=>{
+ for(const f of ['ipad-arbeit-Anleitung.pdf','ipad-arbeit-Arbeitsblatt.pdf']){
+  const text=run('pdftotext',['1a-dgb/'+f,'-']).replace(/\s+/g,' ');
+  expect(text).toContain('1a-dienstag-vorname-nachname');expect(text).not.toContain('1a-ipad-');expect(text).not.toContain('1A-EVA-');
+  if(f.includes('Anleitung')){expect(text).toContain('1a-eva-vorname-nachname.pdf');expect(text).toContain('PDF vom Dienstag');expect(text).toContain('EVA-PDF vom Freitag');}
  }
 });
 test('all new page resources and ancestor links resolve locally',()=>{

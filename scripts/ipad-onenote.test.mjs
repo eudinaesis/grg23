@@ -34,7 +34,7 @@ for(const cls of ['1a','1c','1d']){
   const info=run('pdfinfo',[pdf]);expect(info).toMatch(/^Pages:\s+2$/m);expect(info).toMatch(/^Page size:.*\(A4\)$/m);
   const front=run('pdftotext',['-f','1','-l','1',pdf,'-']).replace(/\s+/g,' ');
   const back=run('pdftotext',['-f','2','-l','2',pdf,'-']).replace(/\s+/g,' ');
-  expect(front).toContain(`${cls}-ipad-vorname-nachname`);expect(front).toContain('Seite 1 / 2');
+  expect(front).toContain(cls==='1a'?'1a-dienstag-vorname-nachname':`${cls}-ipad-vorname-nachname`);expect(front).toContain('Seite 1 / 2');
   for(const text of ['7 · OneNote','OneNote-App','anderes Fach als DGB','hänge dein Bildschirmfoto an','Dein Passwort bleibt geheim.','Seite 2 / 2'])expect(back).toContain(text);
   expect(front+back).not.toContain('Öffne nie zwei Apps nebeneinander');
  });
