@@ -1,0 +1,2 @@
+Original starter artwork/code: GRG23 material collection (2026). CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+Touch-catch contains original sprites/button controls only. Robot contains deliberate errors for a testing exercise. External linked resource cards retain their own terms and are not redistributed here.
