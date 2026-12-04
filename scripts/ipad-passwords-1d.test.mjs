@@ -25,6 +25,9 @@ test('Favorites task saves both class and Digbi to Favoriten, not another bookma
  const fav=h.match(/<article[^>]*id="favoriten"[^>]*>([\s\S]*?)<\/article>/)?.[1];
  for(const label of ['https://pnorthup.me/grg23/1d-dgb/','https://pro.digbi.net/','GRG23 – 1D DGB','Zu Favoriten hinzufügen','als Speicherort ausdrücklich <strong>Favoriten</strong>','Favorites (Favoriten)','Favoriten-Ansicht'])expect(fav).toContain(label);
 });
+test('Favorites are also accessible through the Safari left sidebar in DE and EN',()=>{
+ for(const label of ['id="safari-seitenleiste"','rechten Safari-Arbeitsfenster','Seitenleisten-Symbol','Lesezeichen</strong> (Buch-Symbol)','Gesichert','Ordner <strong>Favoriten</strong>','sidebar (Seitenleiste)','Bookmarks (Lesezeichen)','Saved (Gesichert)','start page or sidebar'])expect(h).toContain(label);
+});
 test('English preserves German UI labels and all local links/fragments resolve',()=>{
  for(const s of ['Files (Dateien)','Preview (Vorschau)','Save to Files (In Dateien sichern)','Turn in (Abgeben)'])expect(h).toContain(s);
  for(const m of h.matchAll(/(?:href|src)="([^"]+)"/g)){
