@@ -51,7 +51,7 @@ test('1C page, print and worksheet have working local resources', () => {
 test('1C index numbers the existing assignments 1–3 in both languages without reordering', () => {
   const index = read('1c-dgb/index.html');
   const entries = [...index.matchAll(/<li><a href="([^"]+)"><span data-lang="de">([^<]+)<\/span><span data-lang="en">([^<]+)<\/span><\/a><\/li>/g)];
-  expect(entries.map(entry => entry[1])).toEqual(['EVA-Prinzip.html', 'Biber-der-Informatik.html', 'ipad-arbeit.html']);
+  expect(entries.slice(0, 3).map(entry => entry[1])).toEqual(['EVA-Prinzip.html', 'Biber-der-Informatik.html', 'ipad-arbeit.html']);
   for (const [i, entry] of entries.entries()) {
     expect(entry[2]).toStartWith(`${i + 1}. `);
     expect(entry[3]).toStartWith(`${i + 1}. `);
