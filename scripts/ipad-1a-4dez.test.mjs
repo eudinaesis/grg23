@@ -18,6 +18,7 @@ test('task1 creates a page in pupils own DGB1A→personalarea→Aufgaben and avo
  expect(task(1)).toContain('nicht die Inhaltsbibliothek');expect(task(1)).toContain('deinem Schulkonto');
 });
 test('task2 teaches two windows with Safari instructions, screenshot and insertion into same page',()=>{
+ expect(task(2)).toContain('<li>Halte das iPad <strong>quer</strong>. <strong>Diese Seite soll die ganze Zeit in Safari geöffnet bleiben.</strong></li>');expect(task(2)).not.toContain('Öffne in Safari diese Seite:');
  for(const s of ['OneNote links','Safari rechts','Apps als Fenster','Safari-Symbol','rechten Bildschirmrand','Trennbalken','Screenshot 1','derselben OneNote-Seite','Einfügen → Bilder/Fotos','Einfügen'])expect(task(2)).toContain(s);
  expect(task(2)).not.toContain('Slide Over');expect(task(2)).toContain('Schema, kein echter iPad-Screenshot');
  expect(task(3)).toContain('zweites Safari-Arbeitsfenster');expect(task(3)).toContain('Ein neuer Tab allein ist noch kein zweites Fenster');
