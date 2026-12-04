@@ -48,6 +48,54 @@ test('1C page, print and worksheet have working local resources', () => {
     }
   }
 });
+test('1C index numbers the existing assignments 1–3 in both languages without reordering', () => {
+  const index = read('1c-dgb/index.html');
+  const entries = [...index.matchAll(/<li><a href="([^"]+)"><span data-lang="de">([^<]+)<\/span><span data-lang="en">([^<]+)<\/span><\/a><\/li>/g)];
+  expect(entries.map(entry => entry[1])).toEqual(['EVA-Prinzip.html', 'Biber-der-Informatik.html', 'ipad-arbeit.html']);
+  for (const [i, entry] of entries.entries()) {
+    expect(entry[2]).toStartWith(`${i + 1}. `);
+    expect(entry[3]).toStartWith(`${i + 1}. `);
+  }
+});
+test('1C part 7 links missing notebooks to the shared Teams guide in the correct language', () => {
+  const guide = '../general/OneNote-Kursnotizbuch-iPad.html';
+  const task = page.slice(page.indexOf('id="onenote"'));
+  for (const lang of ['de', 'en']) expect(task).toContain(`href="${guide}?lang=${lang}"`);
+  expect(task).toContain('Fehlt das gesuchte Notizbuch in der OneNote-App');
+  expect(task).toContain('Open it through Teams first');
+  expect(task).toContain('Fehlt es auch in Teams, frage die Lehrperson.');
+  expect(task).toContain('If it is missing in Teams too, ask your teacher.');
+  expect(task).toContain('mache mit Schritt 3 weiter');
+  expect(task).toContain('continue with step 3');
+  const printedTask = print.slice(print.indexOf('id="onenote"'));
+  expect(printedTask).toContain('href="https://pnorthup.me/grg23/general/OneNote-Kursnotizbuch-iPad.html?lang=de"');
+  expect(printedTask).toContain('Fehlt das Heft auch unter');
+  expect(printedTask).toContain('pnorthup.me/grg23 → Allgemeine Anleitungen → OneNote am iPad');
+  expect(printedTask).toContain('Danach weiter mit Schritt 3.');
+  for (const html of [task, printedTask]) {
+    expect(html).toContain('anderes Fach als DGB');
+    expect(html).toContain('Weitere Notizbücher');
+    expect(html).toContain('hänge dein Bildschirmfoto an');
+    expect(html).toContain('nicht die bereits abgegebene PDF-Aufgabe');
+  }
+});
+test('1C printed part 7 includes a working guide link and safe footer clearance on both sides', () => {
+  const pdf = '1c-dgb/ipad-arbeit-Anleitung.pdf';
+  const text = run('pdftotext', ['-f', '2', '-l', '2', pdf, '-']).replace(/\s+/g, ' ');
+  for (const label of ['Öffne es zuerst über Teams (Anleitung).', 'Allgemeine Anleitungen', 'OneNote am iPad', 'Danach weiter mit Schritt 3.']) expect(text).toContain(label);
+  expect(run('pdfinfo', ['-url', pdf])).toContain('https://pnorthup.me/grg23/general/OneNote-Kursnotizbuch-iPad.html?lang=de');
+  const pages = [...run('pdftotext', ['-bbox', pdf, '-']).matchAll(/<page\b[^>]*>([\s\S]*?)<\/page>/g)];
+  expect(pages).toHaveLength(2);
+  for (const [, page] of pages) {
+    const words = [...page.matchAll(/<word xMin="[^"]+" yMin="([^"]+)" xMax="[^"]+" yMax="([^"]+)">([^<]+)<\/word>/g)];
+    const footer = words.find(word => word[3] === 'Seite');
+    expect(footer).toBeDefined();
+    const footerTop = Number(footer[1]);
+    const body = words.filter(word => Math.abs(Number(word[1]) - footerTop) > 0.1);
+    const bodyBottom = Math.max(...body.map(word => Number(word[2])));
+    expect(footerTop - bodyBottom).toBeGreaterThan(14);
+  }
+});
 test('1C download QR targets 1C, instruction PDF is two A4 sides and worksheet is one A4 page', () => {
   expect(run('zbarimg', ['--quiet', '1c-dgb/images/ipad-arbeit/arbeitsblatt-qr.png']).trim()).toBe('QR-Code:https://pnorthup.me/grg23/1c-dgb/ipad-arbeit-Arbeitsblatt.pdf');
   for (const [file, count] of [['1c-dgb/ipad-arbeit-Anleitung.pdf', 2], ['1c-dgb/ipad-arbeit-Arbeitsblatt.pdf', 1]]) {
