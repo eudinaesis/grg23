@@ -8,7 +8,7 @@ test('new 1D lesson keeps split-screen, Control Centre, earlier page-2 worksheet
  let prior=-1;for(const id of ['fenster','kontrollzentrum','favoriten','passwoerter','abgeben']){const i=h.indexOf(`id="${id}"`);expect(i).toBeGreaterThan(prior);prior=i;}
  for(const label of ['Safari bleibt links','Dateien','Apps als Fenster','Steuerelement hinzufügen','Stromsparmodus','Fokus','Dunkelmodus','href="Passwoerter-Teil-1-Arbeitsblatt.pdf"','Seite 1 musst du heute nicht noch einmal bearbeiten','Aufgaben 4–7','Seite 2','Arbeit hinzufügen / Anfügen','Abgeben','Abgegeben','Keine echten Passwörter'])expect(h).toContain(label);
  expect(h).not.toContain('DGB 1A');expect(h).not.toContain('(NOR)');
- expect(fs.readFileSync(path.join(root,'1d-dgb/index.html'),'utf8')).toContain('8. More iPad work and passwords');
+ expect(fs.readFileSync(path.join(root,'1d-dgb/index.html'),'utf8')).toContain('8. iPad work (split-screen, control-centre, favorites) &amp; passwords');
 });
 test('every activity ends with screenshot upload to its matching Teams assignment and Abgeben',()=>{
  for(const id of ['fenster','kontrollzentrum','favoriten','passwoerter']){
