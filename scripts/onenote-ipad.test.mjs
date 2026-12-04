@@ -37,5 +37,5 @@ test('lesson9 self QR precedes header and decodes to this exact public page, wit
 });
 test('lesson9 missing-notebook help opens German guide and keeps its one-page OneNote assignment',()=>{
  const lesson=fs.readFileSync(path.join(root,'1a-dgb/ipad-arbeit-4dez.html'),'utf8');const first=lesson.match(/<article[^>]+id="aufgabe1"[\s\S]*?<\/article>/)[0];
- expect(first).toContain('DGB-Notizbuch nicht siehst');expect(first).toContain('href="../general/OneNote-Kursnotizbuch-iPad.html?lang=de"');expect(first).toContain('folge dieser Anleitung');expect(first).toContain('Kehre danach hierher zurück');expect(first).toContain('(4. Dez) iPad-Arbeit');
+ expect(first).toContain('DGB-Notizbuch nicht siehst');expect(first).toContain('href="../general/OneNote-Kursnotizbuch-iPad.html?lang=de"');expect(first).toContain('folge dieser Anleitung');expect(first).toContain('Kehre danach hierher zurück');expect(first).toContain('(4. Dez) iPad-Arbeit (NOR)');
 });
