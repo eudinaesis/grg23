@@ -6,7 +6,7 @@ const base=path.join(root,'2e-dgb/scratch');
 const slugs=['animation','story','counter','quiz','music','drawing','catch','debug'];
 const pages=[path.join(base,'index.html'),...slugs.map(s=>path.join(base,s,'index.html')),path.join(root,'general/Scratch-Start.html')];
 describe('2E Scratch alternatives',()=>{
- test('eight distinct routes, not numbered compulsory lessons',()=>{const h=fs.readFileSync(path.join(base,'index.html'),'utf8');for(const s of slugs)expect(h).toContain(`href="${s}/"`);expect(h).toContain('keine Pflichtliste');expect(h).toContain('not a compulsory sequence');expect(fs.readFileSync(path.join(root,'2e-dgb/index.html'),'utf8')).toContain('href="scratch/"');});
+ test('eight distinct routes, not numbered compulsory lessons',()=>{const h=fs.readFileSync(path.join(base,'index.html'),'utf8');for(const s of slugs)expect(h).toContain(`href="${s}/"`);expect(h).toContain('keine Pflichtliste');expect(h).toContain('not a compulsory sequence');expect(fs.readFileSync(path.join(root,'2e-dgb/index.html'),'utf8')).not.toContain('href="scratch/"');});
  for(const file of pages)test(path.relative(root,file)+' is bilingual, linked and private-key-free',()=>{
   const h=fs.readFileSync(file,'utf8');for(const lang of['de','en']){expect(h).toContain(`data-lang="${lang}"`);expect(h).toContain(`data-set-lang="${lang}"`);}
   expect(h).toContain('site-breadcrumb:start');expect(h).toContain('assets/breadcrumbs.css');expect(h).toContain('assets/scratch-lessons.css');
