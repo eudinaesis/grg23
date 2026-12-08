@@ -29,6 +29,11 @@ describe('3B TurboWarp Scratch entry guide',()=>{
   links.forEach(([,href,body],i)=>{for(const lang of ['de','en'])expect(body).toContain(`<span data-lang="${lang}">${i+1}. `);});
   expect(list).not.toContain('Heute:');expect(index).toContain('<h2 data-lang="de">Module</h2>');
  });
+ test('teacher checks Scratch familiarity before choosing shared or individual video viewing',()=>{
+  for(const phrase of ['wie vertraut ihr schon mit Scratch seid','alle gemeinsam anschauen oder ob ihr es euch selbstständig anseht','check how familiar you are with Scratch','watch the introduction video together or whether you should watch it on your own'])expect(lesson).toContain(phrase);
+  expect(lesson).not.toContain('Wir sehen uns das gemeinsame Einführungsvideo an.');
+  expect(lesson).toContain('while we watch together and while programming');
+ });
  test('bilingual page and generated breadcrumb ancestry',()=>{
   expect(lesson).toContain('site-breadcrumb:start');expect(lesson).toContain('site-breadcrumb:end');
   expect(lesson).toContain('assets/breadcrumbs.css');
