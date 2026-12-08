@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TurboWarp: Wiederherstellung und Speichern / TurboWarp: recovery and saving</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script src="../assets/language.js" defer></script>
+  <style>
+    .address-banner { display:block; padding:.8rem 5rem .8rem 1rem; background:white; color:var(--navy); text-decoration:none; overflow-wrap:anywhere; }
+    .step-copy li + li { margin-top:.55rem; }
+    .note.important { border-left-color:#e59b18; background:#fff8e8; }
+    figure { margin:1rem 0; }
+    figure a { display:block; }
+    figure img { display:block; width:100%; height:auto; max-width:100%; border-radius:.5rem; }
+    figcaption { margin-top:.4rem; }
+    a, strong, code { overflow-wrap:anywhere; }
+    @media print {
+      .address-banner,.language-switch { display:none !important; }
+      figure img { max-height:70mm; width:auto; max-width:100%; object-fit:contain; }
+    }
+  </style>
+<link rel="stylesheet" href="../assets/breadcrumbs.css">
+</head>
+<body>
+  <div class="language-switch" role="group" aria-label="Sprache / Language">
+    <button type="button" data-set-lang="de" aria-pressed="true">DE</button>
+    <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+  </div>
+  <a class="address-banner" href="../index.html"><strong>pnorthup.me/grg23</strong> → <span data-lang="de">Allgemeine Anleitungen</span><span data-lang="en">General guides</span> → TurboWarp</a>
+  <main class="site-shell">
+<!-- site-breadcrumb:start --><nav class="breadcrumb site-breadcrumb" aria-label="Brotkrumen / Breadcrumbs"><ol><li><a href="../index.html">GRG 23</a></li><li><a href="index.html"><span data-lang="de">Allgemeine Anleitungen</span><span data-lang="en">General guides</span></a></li><li><span aria-current="page"><span data-lang="de">TurboWarp: Wiederherstellung und sicher speichern</span><span data-lang="en">TurboWarp: recovery and safe saving</span></span></li></ol></nav><!-- site-breadcrumb:end -->
+    <header class="site-header">
+      <h1 data-lang="de">TurboWarp: Wiederherstellung und sicher speichern</h1>
+      <h1 data-lang="en">TurboWarp: recovery and safe saving</h1>
+      <p data-lang="de">Eine Anleitung für jedes eigene TurboWarp-Projekt: automatische Wiederherstellung einrichten und zusätzlich eine .sb3-Datei an einem auffindbaren Ort speichern.</p>
+      <p data-lang="en">A guide for any TurboWarp project: set up automatic recovery and also save an .sb3 file somewhere you can find it.</p>
+    </header>
+    <section class="tutorial">
+      <article class="tutorial-step"><div class="step-copy">
+        <h2 data-lang="de">1. TurboWarp öffnen</h2><h2 data-lang="en">1. Open TurboWarp</h2>
+        <p data-lang="de">Öffne den <a href="https://turbowarp.org/editor" target="_blank" rel="noopener">TurboWarp-Editor</a>. Ein Konto ist nicht erforderlich.</p>
+        <p data-lang="en">Open the <a href="https://turbowarp.org/editor" target="_blank" rel="noopener">TurboWarp editor</a>. No account is required.</p>
+        <p data-lang="de">Stelle die Oberfläche auf Deutsch. Verwende dafür das Globus-Symbol oder die Spracheinstellung, falls nötig. Die genaue Position kann sich je nach Oberfläche ändern.</p>
+        <p data-lang="en">Set the interface to German. Use the globe icon or language setting if needed. Its exact position may vary between interface versions.</p>
+        <p data-lang="de">Die Anleitung verwendet die deutschen Menünamen. Im englischen Text bleiben die TurboWarp-Bezeichnungen deshalb ebenfalls auf Deutsch.</p>
+        <p data-lang="en">This guide uses the German menu labels. The TurboWarp interface labels therefore remain in German in the English instructions too.</p>
+      </div></article>
+      <article class="tutorial-step" id="wiederherstellung"><div class="step-copy">
+        <h2 data-lang="de">2. Wiederherstellungspunkte einschalten</h2><h2 data-lang="en">2. Turn on recovery points</h2>
+        <ol>
+          <li><span data-lang="de">Öffne im Editor <strong>Datei → Wiederherstellpunkte</strong>.</span><span data-lang="en">In the editor, open <strong>Datei → Wiederherstellpunkte</strong> (File → recovery points).</span></li>
+          <li><span data-lang="de">Öffne im Dialog das Auswahlfeld für das Intervall und wähle <strong>jede Minute</strong>.</span><span data-lang="en">In the dialog, open the interval dropdown and select <strong>jede Minute</strong> (every minute).</span></li>
+          <li><span data-lang="de">Schließe den Dialog mit <strong>×</strong> und kehre zum Editor zurück. Die Einstellung gilt für diesen Browser und dieses Gerät. Prüfe sie erneut auf einem anderen Gerät oder in einem anderen Browserprofil.</span><span data-lang="en">Close the dialog with <strong>×</strong> and return to the editor. This setting applies to this browser and device. Check it again on another device or in another browser profile.</span></li>
+        </ol>
+        <figure><a href="images/turbowarp/wiederherstellpunkte.png" target="_blank" rel="noopener"><img src="images/turbowarp/wiederherstellpunkte.png" alt="TurboWarp-Dateimenü mit dem Eintrag „Wiederherstellpunkte“" data-lang="de" loading="lazy"></a><a href="images/turbowarp/wiederherstellpunkte.png" target="_blank" rel="noopener"><img src="images/turbowarp/wiederherstellpunkte.png" alt="TurboWarp File menu showing “Wiederherstellpunkte” (recovery points)" data-lang="en" loading="lazy"></a><figcaption data-lang="de">Im Menü „Datei“ den Eintrag „Wiederherstellpunkte“ öffnen. Zum Vergrößern anklicken.</figcaption><figcaption data-lang="en">Open “Wiederherstellpunkte” from the File menu. Click to enlarge.</figcaption></figure>
+        <figure><a href="images/turbowarp/jede-minute.png" target="_blank" rel="noopener"><img src="images/turbowarp/jede-minute.png" alt="Auswahlfeld für Wiederherstellungspunkte mit der Markierung jede Minute" data-lang="de" loading="lazy"></a><a href="images/turbowarp/jede-minute.png" target="_blank" rel="noopener"><img src="images/turbowarp/jede-minute.png" alt="Recovery interval dropdown; annotation highlights the one-minute option" data-lang="en" loading="lazy"></a><figcaption data-lang="de">Im Auswahlfeld „jede Minute“ wählen; die Markierung im Bild zeigt die Option. Zum Vergrößern anklicken.</figcaption><figcaption data-lang="en">Select “jede Minute” (every minute); the image annotation points out the option. Click to enlarge.</figcaption></figure>
+        <div class="note important"><p data-lang="de">Die Wiederherstellung speichert lokal im Browser. Sie ist <strong>keine Cloud-Sicherung</strong>, keine Sicherung in einem Scratch-Konto und speichert nicht automatisch eine Datei im Downloads-Ordner.</p><p data-lang="en">Recovery is stored locally in the browser. It is <strong>not a cloud backup</strong>, not a backup in a Scratch account, and does not automatically save a file to Downloads.</p></div>
+      </div></article>
+      <article class="tutorial-step"><div class="step-copy">
+        <h2 data-lang="de">3. Immer auch eine .sb3-Datei speichern</h2><h2 data-lang="en">3. Always save an .sb3 file as well</h2>
+        <ol>
+          <li><span data-lang="de">Wähle im Editor <strong>Datei → Auf deinem Computer speichern</strong>.</span><span data-lang="en">In the editor, choose <strong>Datei → Auf deinem Computer speichern</strong> (File → Save to your computer).</span></li>
+          <li><span data-lang="de">Verwende einen eigenen, verständlichen Projektnamen, zum Beispiel <code>mein-projekt.sb3</code>. Speichere die Datei in einem Ordner, den du wiederfindest.</span><span data-lang="en">Choose a clear name for your own project, for example <code>mein-projekt.sb3</code>. Save it in a folder you can find again.</span></li>
+          <li><span data-lang="de">Öffne den Ordner und prüfe, ob die Datei dort liegt. Sie muss mit <strong>.sb3</strong> enden.</span><span data-lang="en">Open the folder and check that the file is there. Its name must end in <strong>.sb3</strong>.</span></li>
+          <li><span data-lang="de">Prüfe die Sicherung: Öffne einen zweiten, leeren TurboWarp-Editor und lade dort die gespeicherte .sb3-Datei. Lasse dein ursprüngliches Projekt offen. Überschreibe es nicht.</span><span data-lang="en">Verify the backup: open a second, blank TurboWarp editor and load the saved .sb3 file there. Keep your original project open. Do not overwrite it.</span></li>
+        </ol>
+        <p data-lang="de">Speichere nach Änderungen erneut. Bevor du ein neues Projekt beginnst, speichere zuerst das aktuelle Projekt als .sb3.</p>
+        <p data-lang="en">Save again after making changes. Before starting a new project, first save the current one as an .sb3 file.</p>
+        <div class="note"><p data-lang="de">TurboWarp kann Projekte nicht in einem Scratch-Konto speichern. Ein Scratch-Konto ist nicht nötig und ersetzt keine eigene Datei.</p><p data-lang="en">TurboWarp cannot store projects in a Scratch account. A Scratch account is not needed and does not replace your own file.</p></div>
+      </div></article>
+      <article class="tutorial-step"><div class="step-copy">
+        <h2 data-lang="de">4. Wenn etwas schiefgeht</h2><h2 data-lang="en">4. If something goes wrong</h2>
+        <p data-lang="de">Wiederherstellungspunkte können helfen, wenn ein Tab oder Browser unerwartet geschlossen wird. Sie sind nur ein letzter Ausweg: Browserdaten, ein Browserprofil oder das Gerät können entfernt werden und damit auch lokale Wiederherstellungspunkte. Sichere deshalb regelmäßig eine .sb3-Datei an einem auffindbaren Ort.</p>
+        <p data-lang="en">Recovery points may help if a tab or browser closes unexpectedly. They are a last resort only: browser data, a browser profile, or the device can be removed, taking local recovery points with them. Regularly save an .sb3 file somewhere you can find it.</p>
+      </div></article>
+    </section>
+  </main>
+</body>
+</html>
