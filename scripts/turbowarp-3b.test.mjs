@@ -20,6 +20,15 @@ function assertLocalLinks(file,html){
 }
 function pathToUrl(file){return '/'+path.relative(root,file).split(path.sep).join('/');}
 describe('3B TurboWarp Scratch entry guide',()=>{
+ test('3B modules are numbered chronologically in both languages, Scratch latest',()=>{
+  const index=read(path.join(root,'3b-dgb/index.html'));
+  const list=index.match(/<ul class="lesson-list">([\s\S]*?)<\/ul>/)?.[1];
+  expect(list).toBeDefined();
+  const links=[...list.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  expect(links.map(m=>m[1])).toEqual(['faktencheck-mit-ki/','Biber-und-PowerPoint.html','faktencheck-mit-ki/stunde-2/','Einstieg-in-Scratch.html']);
+  links.forEach(([,href,body],i)=>{for(const lang of ['de','en'])expect(body).toContain(`<span data-lang="${lang}">${i+1}. `);});
+  expect(list).not.toContain('Heute:');expect(index).toContain('<h2 data-lang="de">Module</h2>');
+ });
  test('bilingual page and generated breadcrumb ancestry',()=>{
   expect(lesson).toContain('site-breadcrumb:start');expect(lesson).toContain('site-breadcrumb:end');
   expect(lesson).toContain('assets/breadcrumbs.css');
