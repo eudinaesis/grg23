@@ -37,15 +37,32 @@ test('lesson guides both languages through Scratch and Teams submission', () => 
   expect(lesson).toContain('Person neben dir'); expect(lesson).toContain('person next to you');
   for (const value of ['drei Screenshots', 'three screenshots', 'Katze, Ballon und Kuchen (Torte)', 'cat, balloon and cake', 'alle Code-Blöcke dieser Figur', 'all of that figure’s code blocks']) expect(lesson).toContain(value);
   expect(lesson).toContain('Datei → Auf deinem Computer speichern');
-  expect(lesson).toContain('Without a Scratch account, download the file to the iPad');
+  expect(lesson).toContain('Always download the .sb3 file both as a backup');
+  expect(lesson).not.toContain('Without a Scratch account, download the file to the iPad');
   expect((lesson.match(/scratch-kuchen-vorname1-vorname2\.sb3/g) || []).length).toBe(2);
   expect(lesson).toContain('Nachnamens-Anfangsbuchstaben'); expect(lesson).toContain('last-name initials');
   expect(lesson).toContain('nicht doppelt anhängen'); expect(lesson).toContain('do not add the extension twice');
-  expect(lesson).toContain('Lass den Scratch-Tab offen, bis du die heruntergeladene Datei gefunden hast.');
-  expect(lesson).toContain('Keep the Scratch tab open until you have found the downloaded file.');
+  expect(lesson).toContain('Lass den TurboWarp-Tab offen, bis du die heruntergeladene Datei gefunden hast.');
+  expect(lesson).toContain('Keep the TurboWarp tab open until you have found the downloaded file.');
   expect(lesson).toContain('alle vier Dateien'); expect(lesson).toContain('all four files');
   expect(lesson).toContain('Teams'); expect(lesson).toContain('Abgeben'); expect(lesson).toContain('Abgegeben');
   expect(lesson).toContain('Erst wenn alles fertig und abgegeben ist'); expect(lesson).toContain('Only after everything is finished and turned in');
+});
+
+test('visible dated TurboWarp updates preserve existing projects and partner work', () => {
+  const banner = lesson.match(/<aside id="turbowarp-update"[\s\S]*?<\/aside>/)?.[0] ?? '';
+  expect(banner).toContain('UPDATE · 8. Dezember: TurboWarp statt Scratch');
+  expect(banner).toContain('UPDATE · December 8: TurboWarp instead of Scratch');
+  expect(lesson.indexOf(banner)).toBeLessThan(lesson.indexOf('<section class="tutorial">'));
+  expect(banner).toContain('https://turbowarp.org/editor');
+  expect(banner).toContain('Speichert zuerst euer vorhandenes Scratch-Projekt als .sb3');
+  expect(banner).toContain('Do not start over or close the original tab');
+  expect(banner).toContain('../general/TurboWarp-Speichern.html#wiederherstellung');
+  expect(lesson.match(/<strong>UPDATE:<\/strong>/g)?.length).toBe(4);
+  expect(lesson).toContain('TurboWarp needs no account, but cannot save to a Scratch account');
+  expect(lesson).toContain('with a partner');
+  expect(lesson).not.toContain('Zauberwald');
+  expect(lesson).not.toMatch(/href="https?:\/\/(?:www\.)?scratch\.mit\.edu/);
 });
 
 test('breadcrumb and guide link use resolving relative paths', () => {
