@@ -74,5 +74,13 @@ describe('3B TurboWarp Scratch entry guide',()=>{
   expect(lesson).toMatch(/not a manual \.sb3 backup|not a cloud backup/i);
   expect(saving).toMatch(/lokal im Browser/);expect(saving).toMatch(/not a cloud backup/i);
  });
+ test('new navigation and download screenshots are in the matching steps with bilingual descriptions',()=>{
+  for(const [id,image] of [['lernkarten','appcamp-click2-instructions.png'],['herunterladen','TurboWarp-save-file.png']]){
+   const section=lesson.match(new RegExp(`<article class="tutorial-step" id="${id}">([\\s\\S]*?)<\\/article>`))?.[1];
+   expect(section).toBeDefined();expect(section).toContain(`href="images/${image}"`);
+   for(const lang of ['de','en'])expect([...section.matchAll(/<img\b[^>]*>/g)].some(([img])=>img.includes(`src="images/${image}"`)&&img.includes(`data-lang="${lang}"`)&&/alt="[^"]+"/.test(img))).toBe(true);
+  }
+  expect(lesson).not.toContain('Weitere Screenshots zum Wechsel');
+ });
  test('all internal href/src references and anchors resolve',()=>{assertLocalLinks(page,lesson);assertLocalLinks(guide,saving);});
 });
