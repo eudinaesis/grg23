@@ -29,6 +29,22 @@ test('review table has current Athens wording, a thin yes/no column and blank ce
  for(const row of t.rows)for(const c of row.slice(1))assert.deepEqual(c,{blank:1.1});
  assert.equal(t.headers[2].en,'How? (blank if “no”)');
 });
+test('Republic Activity 5 has explicit paired steps, a worked example and individual output in both languages',()=>{
+ const blocks=data.lessons.find(l=>l.id==='republik').pages.flat();
+ const start=blocks.findIndex(b=>b.kind==='h'&&b.text.en.startsWith('Activity 5 ·'));
+ const end=blocks.findIndex((b,i)=>i>start&&b.kind==='h');
+ const activity=blocks.slice(start,end);
+ assert.equal(activity.filter(b=>b.kind==='list').length,2);
+ assert.equal(activity.filter(b=>b.kind==='list')[1].items.length,3);
+ assert.deepEqual(activity.at(-1),{kind:'box',h:2});
+ for(const [lang,terms] of Object.entries({en:['Key question:','Choose two linked developments','because','Worked example','each write 2–3 sentences','do not copy the example','no single factor made collapse inevitable','a formal rule did not have to disappear'],de:['Leitfrage:','Wählt zwei zusammenhängende Entwicklungen','weil','Beispiel — Soldaten und Feldherren','schreibt jede und jeder 2–3 Sätze','schreibt das Beispiel nicht ab','kein einzelner Faktor machte den Zusammenbruch unausweichlich','Eine formale Regel musste nicht verschwinden']})){
+  const text=activity.map(b=>b.text?.[lang]??b.items?.map(x=>x[lang]).join(' ')??'').join(' ');
+  for(const term of terms)assert.ok(text.includes(term),lang+': '+term);
+  const html=read('republik.html');const section=html.split(`id="activity-5-${lang}"`)[1].split(`id="activity-6-${lang}"`)[0];
+  assert.ok(section.includes(lang==='en'?'Worked example':'Beispiel — Soldaten und Feldherren'));
+  assert.ok(section.includes('<ul>')&&section.includes('<strong>'));
+ }
+});
 test('full breadcrumbs, class index link and every local resource/fragment resolve',()=>{
  assert.match(fs.readFileSync(path.join(root,'5d-gpb/index.html'),'utf8'),/href="rom-macht\/index.html"/);
  for(const f of pages){const html=read(f);const nav=html.match(/<!-- site-breadcrumb:start -->([\s\S]*?)<!-- site-breadcrumb:end -->/)[1];assert.ok(nav.includes('href="../../index.html"'));assert.ok(nav.includes('href="../index.html"'));if(f!=='index.html')assert.ok(nav.includes('href="index.html"'));
