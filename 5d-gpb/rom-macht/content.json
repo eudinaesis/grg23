@@ -277,8 +277,8 @@
           {
             "kind": "p",
             "text": {
-              "en": "**Four developments to choose from (A–D):** Each labelled bullet is one development. Choose exactly two. This is a teacher summary, not a quotation.",
-              "de": "**Vier Entwicklungen zur Auswahl (A–D):** Jeder mit einem Buchstaben gekennzeichnete Punkt ist eine Entwicklung. Wählt genau zwei aus. Dies ist eine Zusammenfassung der Lehrkraft, kein Zitat."
+              "en": "**Five developments to choose from (A–E):** Each labelled bullet is one development. Choose exactly two. This is a teacher summary, not a quotation.",
+              "de": "**Fünf Entwicklungen zur Auswahl (A–E):** Jeder mit einem Buchstaben gekennzeichnete Punkt ist eine Entwicklung. Wählt genau zwei aus. Dies ist eine Zusammenfassung der Lehrkraft, kein Zitat."
             }
           },
           {
@@ -299,6 +299,10 @@
               {
                 "en": "**D · Generals’ growing personal power:** Some generals acquired strong personal followings and greater political influence.",
                 "de": "**D · Wachsende persönliche Macht von Feldherren:** Manche Feldherren gewannen eine starke persönliche Anhängerschaft und größeren politischen Einfluss."
+              },
+              {
+                "en": "**E · Repeated consulships:** Some late-Republican leaders were re-elected to the consulship in consecutive years. Marius held five consecutive one-year consulships in **104–100 BCE**.",
+                "de": "**E · Wiederholte Konsulate:** Manche führenden Politiker der späten Republik wurden in aufeinanderfolgenden Jahren erneut zu Konsuln gewählt. Marius bekleidete **104–100 v. Chr.** fünf einjährige Konsulate hintereinander."
               }
             ]
           },
@@ -320,8 +324,8 @@
             "kind": "list",
             "items": [
               {
-                "en": "**Choose exactly two of A, B, C and D.** Write their letters. For example, choose C + D (soldiers’ dependence and generals’ personal power), or A + B (unequal gains and political violence). You do not have to connect all four.",
-                "de": "**Wählt genau zwei aus A, B, C und D.** Notiert ihre Buchstaben. Wählt zum Beispiel C + D (Abhängigkeit der Soldaten und persönliche Macht der Feldherren) oder A + B (ungleiche Gewinne und politische Gewalt). Ihr müsst nicht alle vier verbinden."
+                "en": "**Choose exactly two of A, B, C, D and E.** Write their letters. For example, choose C + D (soldiers’ dependence and generals’ personal power), or A + B (unequal gains and political violence). You do not have to connect all five.",
+                "de": "**Wählt genau zwei aus A, B, C, D und E.** Notiert ihre Buchstaben. Wählt zum Beispiel C + D (Abhängigkeit der Soldaten und persönliche Macht der Feldherren) oder A + B (ungleiche Gewinne und politische Gewalt). Ihr müsst nicht alle fünf verbinden."
               },
               {
                 "en": "**Explain the connection using “because”.** What made the second development more likely or stronger? Do not just list two facts.",
@@ -350,8 +354,8 @@
           {
             "kind": "p",
             "text": {
-              "en": "**Keep the distinction:** a formal rule did not have to disappear to become harder to enforce. Not every general used force, and not every soldier always followed a commander.",
-              "de": "**Unterscheide:** Eine formale Regel musste nicht verschwinden, um sich schwerer durchsetzen zu lassen. Nicht jeder Feldherr setzte Gewalt ein, und nicht jeder Soldat folgte einem Befehlshaber immer."
+              "en": "**Keep the distinction:** a formal rule did not have to disappear to become harder to enforce. Not every general used force, and not every soldier always followed a commander. For E, re-election meant another one-year consulship, not one indefinitely extended term. Extended military commands were a different arrangement.",
+              "de": "**Unterscheide:** Eine formale Regel musste nicht verschwinden, um sich schwerer durchsetzen zu lassen. Nicht jeder Feldherr setzte Gewalt ein, und nicht jeder Soldat folgte einem Befehlshaber immer. Bei E bedeutete die Wiederwahl ein weiteres einjähriges Konsulat, nicht eine einzige unbegrenzt verlängerte Amtszeit. Verlängerte militärische Kommandos waren etwas anderes."
             }
           },
           {

@@ -36,15 +36,17 @@ test('Republic Activity 5 has explicit paired steps, a worked example and indivi
  const activity=blocks.slice(start,end);
  assert.equal(activity.filter(b=>b.kind==='list').length,2);
  const facts=activity.filter(b=>b.kind==='list')[0].items;
- assert.equal(facts.length,4,'Exactly four selectable developments');
+ assert.equal(facts.length,5,'Exactly five selectable developments');
  for(const lang of ['en','de']){
   facts.forEach((f,i)=>assert.ok(f[lang].startsWith('**'+String.fromCharCode(65+i)+' · '),'Each development has its own label'));
   assert.ok(!facts[2][lang].includes(lang==='en'?'personal following':'Anhängerschaft'),'C does not bundle in D');
   assert.ok(facts[3][lang].includes(lang==='en'?'political influence':'politischen Einfluss'),'D is a standalone development');
+  assert.ok(facts[4][lang].includes('104–100'),'E gives the dated consecutive-consulship example');
+  assert.ok(facts[4][lang].includes(lang==='en'?'five consecutive one-year consulships':'fünf einjährige Konsulate hintereinander'),'E is about repeated annual consulships, not a longer single term');
  }
  assert.equal(activity.filter(b=>b.kind==='list')[1].items.length,3);
  assert.deepEqual(activity.at(-1),{kind:'box',h:2});
- for(const [lang,terms] of Object.entries({en:['Key question:','Choose exactly two of A, B, C and D','Each labelled bullet is one development','context, not another choice','because','Worked example — C + D','each write 2–3 sentences','do not copy the example','no single factor made collapse inevitable','a formal rule did not have to disappear'],de:['Leitfrage:','Wählt genau zwei aus A, B, C und D','ist eine Entwicklung','keine weitere Auswahlmöglichkeit','weil','Beispiel — C + D','schreibt jede und jeder 2–3 Sätze','schreibt das Beispiel nicht ab','kein einzelner Faktor machte den Zusammenbruch unausweichlich','Eine formale Regel musste nicht verschwinden']})){
+ for(const [lang,terms] of Object.entries({en:['Key question:','Choose exactly two of A, B, C, D and E','another one-year consulship, not one indefinitely extended term','Each labelled bullet is one development','context, not another choice','because','Worked example — C + D','each write 2–3 sentences','do not copy the example','no single factor made collapse inevitable','a formal rule did not have to disappear'],de:['Leitfrage:','Wählt genau zwei aus A, B, C, D und E','ein weiteres einjähriges Konsulat, nicht eine einzige unbegrenzt verlängerte Amtszeit','ist eine Entwicklung','keine weitere Auswahlmöglichkeit','weil','Beispiel — C + D','schreibt jede und jeder 2–3 Sätze','schreibt das Beispiel nicht ab','kein einzelner Faktor machte den Zusammenbruch unausweichlich','Eine formale Regel musste nicht verschwinden']})){
   const text=activity.map(b=>b.text?.[lang]??b.items?.map(x=>x[lang]).join(' ')??'').join(' ');
   for(const term of terms)assert.ok(text.includes(term),lang+': '+term);
   const html=read('republik.html');const section=html.split(`id="activity-5-${lang}"`)[1].split(`id="activity-6-${lang}"`)[0];
