@@ -29,10 +29,14 @@ describe('3B TurboWarp Scratch entry guide',()=>{
   links.forEach(([,href,body],i)=>{for(const lang of ['de','en'])expect(body).toContain(`<span data-lang="${lang}">${i+1}. `);});
   expect(list).not.toContain('Heute:');expect(index).toContain('<h2 data-lang="de">Module</h2>');
  });
- test('teacher checks Scratch familiarity before choosing shared or individual video viewing',()=>{
-  for(const phrase of ['wie vertraut ihr schon mit Scratch seid','alle gemeinsam anschauen oder ob ihr es euch selbstständig anseht','check how familiar you are with Scratch','watch the introduction video together or whether you should watch it on your own'])expect(lesson).toContain(phrase);
-  expect(lesson).not.toContain('Wir sehen uns das gemeinsame Einführungsvideo an.');
-  expect(lesson).toContain('while we watch together and while programming');
+ test('teacher chooses working arrangements and intro viewing; later videos optional, headphones before sound',()=>{
+  for(const phrase of ['allein oder mit Partner/in','auch wenn auf einer Tafel oder Lernkarte etwas anderes steht','wie vertraut ihr schon mit Scratch seid','anseht, überspringt oder schneller abspielt','TON AUS, bis Kopfhörer angeschlossen sind','allen späteren Aufgaben','SOUND OFF until headphones are connected','all later activities'])expect(lesson).toContain(phrase);
+  expect(lesson).not.toContain('Programmiere allein,');
+ });
+ test('first DO NOW installs TurboWarp as an iPad Home Screen web app',()=>{
+  expect(lesson.match(/<article class="tutorial-step" id="([^"]+)"/)?.[1]).toBe('do-now');
+  for(const phrase of ['Teilen','Mehr anzeigen','Zum Home-Bildschirm','Nenne die Webapp einfach <strong>TurboWarp','Hinzufügen','images/turbowarp-add-to-home.png'])expect(lesson).toContain(phrase);
+  expect(lesson.indexOf('Heute verwenden wir TurboWarp statt Scratch')).toBeLessThan(lesson.indexOf('id="do-now"'));
  });
  test('bilingual page and generated breadcrumb ancestry',()=>{
   expect(lesson).toContain('site-breadcrumb:start');expect(lesson).toContain('site-breadcrumb:end');
@@ -41,21 +45,20 @@ describe('3B TurboWarp Scratch entry guide',()=>{
   for(const lang of ['de','en']){expect(lesson).toContain(`data-lang="${lang}"`);expect(lesson).toContain(`data-set-lang="${lang}"`);}
   expect(lesson).toContain('Einstieg in Scratch mit TurboWarp');expect(lesson).toContain('Getting started with Scratch in TurboWarp');
  });
- test('explicit TurboWarp editor; individual 3B instructions, no 2E labels',()=>{
-  expect(lesson).toContain('https://turbowarp.org/editor');expect(lesson).not.toMatch(/scratch\.mit\.edu/i);
-  expect(lesson).not.toMatch(/\b2E\b|2e-dgb/i);expect(lesson).not.toMatch(/zu zweit|with a partner/i);
-  expect(lesson).toContain('allein');expect(lesson).toContain('individually');
-  expect(lesson).toContain('vorname.sb3');expect(lesson).not.toContain('vorname1');expect(lesson).not.toContain('vorname2');
+ test('3B uses TurboWarp, not Moodle or Scratch-account sign-in',()=>{
+  expect(lesson).toContain('https://turbowarp.org/editor');expect(lesson).not.toMatch(/scratch\.mit\.edu|Moodle|DigBi-Anmeldung|Meine Kurse/i);
+  expect(lesson).not.toMatch(/\b2E\b|2e-dgb/i);expect(lesson).toContain('Ein Scratch-Konto ist nicht nötig');
  });
- test('four DigBi courses in order and experienced learners may skip without new permission',()=>{
-  const labels=['1 - Animierte Karte','2 - Unterwasserwelt','3 - Zauberwald','4 - Quiz'];
-  let prev=-1;for(const label of labels){const i=lesson.indexOf(label);expect(i).toBeGreaterThan(prev);prev=i;}
-  for(const phrase of ['Beginne mit 1','an 2, 3 und 4','may skip earlier courses'])expect(lesson).toContain(phrase);
-  expect(lesson).not.toMatch(/permission|Erlaubnis|Genehmigung/i);
+ test('four direct Tafel links, birthday first, free choice of 02–04 and learning-card navigation',()=>{
+  const urls=[...lesson.matchAll(/href="(https:\/\/app\.fobizz\.com\/teaching_board\/public_screens\/[^\"]+)"/g)].map(x=>x[1]);
+  expect(urls.length).toBe(4);
+  for(const id of ['69ccd062-0b33-4a1a-b07e-75a2b115fd85','5f86ef2c-a38f-4073-98dc-313c36ef2910','b7328714-96b7-4e2c-9b1e-53d02e4ee7f6','3a4bac9d-cc35-42d5-9d9a-53e7c42460a8'])expect(urls.some(x=>x.includes(id))).toBe(true);
+  for(const phrase of ['01 · Geburtstagskarte','02 · Unterwasserwelt','03 · Zauberwald','04 · Quiz','beliebigen der Aufgaben','02–04','Link unter dem QR-Code','Tippe unten auf <strong>2','Die 3 auf der Tafel ignorieren wir'])expect(lesson).toContain(phrase);
  });
- test('own project filenames, course-specific Teams submissions, evidence and status',()=>{
-  for(const name of ['scratch-kuchen-vorname.sb3','scratch-unterwasserwelt-vorname.sb3','scratch-zauberwald-vorname.sb3','scratch-quiz-vorname.sb3'])expect(lesson).toContain(name);
-  expect(lesson).toContain('passenden, eigenen Teams-Aufgabe');expect(lesson).toContain('matching Teams assignment');expect(lesson).toContain('nicht alle vier Projekte in eine Abgabe');
+ test('download, Safari confirmation, new filenames and main/Bonus routing replace course-specific assignments',()=>{
+  for(const name of ['name-scratch-karte.sb3','name-scratch-wasserwelt.sb3','name-scratch-zauberwald.sb3','name-scratch-quiz.sb3'])expect(lesson).toContain(name);
+  for(const phrase of ['Datei-Symbol / Datei-Menü → Auf deinem Computer speichern','Projekt.sb3','<strong>Laden</strong>','<strong>Umbenennen</strong>','erstes fertiges Projekt','Hauptaufgabe','zweites fertiges Projekt','mehr als zwei Projekte','alle weiteren ebenfalls in dieselbe Bonus-Aufgabe'])expect(lesson).toContain(phrase);
+  expect(lesson).not.toContain('passenden, eigenen Teams-Aufgabe');
   expect(lesson).toContain('Katze, Ballon und Kuchen');expect(lesson).toContain('cat, balloon and cake');
   expect(lesson).toContain('auch die Bühne, falls sie Code hat');expect(lesson).toContain('the stage if it has code');
   expect(lesson).toContain('Abgeben');expect(lesson).toContain('Abgegeben');
