@@ -64,3 +64,12 @@ test('A3 opens the signup link through OneNote and restores two windows',()=>{
  expect(h).toContain(suffix==='-OneNote-EN'?'half-size window':'halbgroßes Fenster');
  }
 });
+
+test('A4 shows the saved-account example and simple opaque Markup instructions',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A4'+suffix+'.html');
+ expect(h).toContain('images/password-manager/saved-edclub.png');
+ expect(h).not.toContain('Example image coming soon');expect(h).not.toContain('Beispielbild folgt');
+ for(const text of suffix==='-OneNote-EN'?['Markup','thick pen','highlighter','+ → Add Shape','filled rectangle']:['Markieren','dicken Stift','Textmarker','+ → Form hinzufügen','ausgefülltes Rechteck'])expect(h).toContain(text);
+ }
+});
