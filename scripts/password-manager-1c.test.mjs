@@ -9,7 +9,7 @@ test('index links numbered lesson and all five tasks exist',()=>{
 });
 test('task content and privacy safeguards',()=>{
  for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Logout','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','Nur den gespeicherten Eintrag zu ändern, reicht nicht','eigenen Handy','Kein sichtbares Passwort']]]){
- const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');if(i>1)expect(h).toContain('Nie Passwörter oder geheime Codes teilen!');expect(h).not.toContain('öffentliche Website');
+ const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');if(i>2)expect(h).toContain('Nie Passwörter oder geheime Codes teilen!');expect(h).not.toContain('öffentliche Website');
  }
 });
 test('all local links and images resolve; copy pages have absolute links',()=>{
@@ -41,5 +41,15 @@ test('A1 uses bullets without double numbering in both languages and copy pages'
  expect(h).toContain('<ul><li>');expect(h).not.toMatch(/screenshot/i);expect(h).not.toContain('geheime Codes');expect(h).not.toContain('secret codes');
  expect(h).not.toMatch(/<ol><li>(?:Schau mit uns|Watch)/);
  expect(h).toContain('<strong>1. ');expect(h).toContain('<strong>2. ');
+ }
+});
+
+test('A2 qualifies optional browsers and asks for no screenshot submission',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A2'+suffix+'.html');
+ expect(h).not.toMatch(/screenshot|geheime Codes|secret codes/i);
+ expect(h).not.toMatch(/<h2>(Meine Arbeit|My work)<\/h2>/);
+ expect(h).toContain(suffix==='-OneNote-EN'?'Chrome and Firefox (if installed)':'Chrome und Firefox (falls installiert)');
+ expect(h).toContain('images/password-manager/autofill.png');
  }
 });
