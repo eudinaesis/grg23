@@ -53,3 +53,14 @@ test('A2 qualifies optional browsers and asks for no screenshot submission',()=>
  expect(h).toContain('images/password-manager/autofill.png');
  }
 });
+
+test('A3 opens the signup link through OneNote and restores two windows',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A3'+suffix+'.html');
+ for(const term of ['<strong>Öffnen</strong>','Sign up | Gymnasium Draschestraße','Dock','OneNote','Safari'])expect(h).toContain(term);
+ expect(h).not.toContain('Already have one?');expect(h).not.toContain('Du hast schon eines?');
+ const text=suffix==='-OneNote-EN'?'this link here':'diesen Link hier';
+ expect(h).toContain('href="https://grg23vbs-1.edclub.com/signup/LGGFE4Y"><strong>'+text+'</strong></a>');
+ expect(h).toContain(suffix==='-OneNote-EN'?'half-size window':'halbgroßes Fenster');
+ }
+});
