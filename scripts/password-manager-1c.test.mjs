@@ -8,8 +8,8 @@ test('index links numbered lesson and all five tasks exist',()=>{
  const h=read('ipad-password-manager.html');for(let i=1;i<=5;i++)expect(h).toContain(`ipad-password-manager-A${i}.html`);
 });
 test('task content and privacy safeguards',()=>{
- for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Logout','Touch ID']],[4,['grg23vbs-1.edclub.com','KEIN sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','ändert dein Untis-Passwort noch nicht','eigenen Handy','KEIN sichtbares Passwort']]]){
- const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');expect(h).toContain('persönlichen Aufgabenbereich');
+ for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Logout','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','Nur den gespeicherten Eintrag zu ändern, reicht nicht','eigenen Handy','Kein sichtbares Passwort']]]){
+ const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');expect(h).toContain('Nie Passwörter oder geheime Codes teilen!');expect(h).not.toContain('öffentliche Website');
  }
 });
 test('all local links and images resolve; copy pages have absolute links',()=>{
@@ -18,6 +18,19 @@ test('all local links and images resolve; copy pages have absolute links',()=>{
  if(u.startsWith('https://pnorthup.me/grg23/'))expect(fs.existsSync(path.join(root,u.split('/grg23/')[1]))).toBe(true);
  else if(!u.startsWith('https:'))expect(fs.existsSync(path.resolve(dir,u))).toBe(true);
  if(f.includes('OneNote'))expect(u).toStartWith('https:');
+ }
+ }
+});
+
+test('short warning and matching copy instructions on every page',()=>{
+ for(let i=0;i<=5;i++){
+ const name='ipad-password-manager'+(i?'-A'+i:'');const h=read(name+'.html');
+ expect(h).not.toContain('Geheim bleibt geheim');expect(h).not.toContain('upload form');
+ for(const [lang,suffix] of [['de',''],['en','-EN']]){
+ const section=h.match(new RegExp('<section data-lang="'+lang+'">([\\s\\S]*?)</section>'))[1];
+ const copy=read(name+'-OneNote'+suffix+'.html');
+ const list=section.match(/<ol>[\s\S]*?<\/ol>/)?.[0];if(list)expect(copy).toContain(list);
+ expect(copy).not.toContain('public website');expect(copy).not.toContain('persönlichen Aufgabenbereich');
  }
  }
 });
