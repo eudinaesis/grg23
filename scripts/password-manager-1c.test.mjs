@@ -29,8 +29,17 @@ test('short warning and matching copy instructions on every page',()=>{
  for(const [lang,suffix] of [['de',''],['en','-EN']]){
  const section=h.match(new RegExp('<section data-lang="'+lang+'">([\\s\\S]*?)</section>'))[1];
  const copy=read(name+'-OneNote'+suffix+'.html');
- const list=section.match(/<ol>[\s\S]*?<\/ol>/)?.[0];if(list)expect(copy).toContain(list);
+ const list=section.match(/<(?:ol|ul)>[\s\S]*?<\/(?:ol|ul)>/)?.[0];if(list)expect(copy).toContain(list);
  expect(copy).not.toContain('public website');expect(copy).not.toContain('persönlichen Aufgabenbereich');
  }
+ }
+});
+
+test('A1 uses bullets without double numbering in both languages and copy pages',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A1'+suffix+'.html');
+ expect(h).toContain('<ul><li>');
+ expect(h).not.toMatch(/<ol><li>(?:Schau mit uns|Watch)/);
+ expect(h).toContain('<strong>1. ');expect(h).toContain('<strong>2. ');
  }
 });
