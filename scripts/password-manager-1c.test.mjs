@@ -73,3 +73,12 @@ test('A4 shows the saved-account example and simple opaque Markup instructions',
  for(const text of suffix==='-OneNote-EN'?['Markup','thick pen','highlighter','+ → Add Shape','filled rectangle']:['Markieren','dicken Stift','Textmarker','+ → Form hinzufügen','ausgefülltes Rechteck'])expect(h).toContain(text);
  }
 });
+
+test('A4 includes the numbered Markup screenshot in web and copy versions',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A4'+suffix+'.html');
+ expect(h).toContain('images/password-manager/markup-cover.png');
+ expect(h).toContain('width="600" height="450" style="width:600px;height:450px;"');
+ expect(h).toContain(suffix==='-OneNote-EN'?'1 Markup → 2 plus → 3 rectangle':'1 Markieren → 2 Plus → 3 Rechteck');
+ }
+});
