@@ -12,10 +12,12 @@ const text = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ').re
 test('index adds Scratch as lesson four and preserves earlier links', () => {
   const list = index.match(/<ul class="lesson-list">([\s\S]*?)<\/ul>/)?.[1] ?? '';
   const links = [...list.matchAll(/<li>\s*<a href="([^"]+)">([\s\S]*?)<\/a>\s*<\/li>/g)];
-  expect(links).toHaveLength(4);
+  expect(links).toHaveLength(5);
   expect(links.slice(0, 3).map(x => x[1])).toEqual(['Biber-der-Informatik.html', 'faktencheck-mit-ki/stunde-2/', 'DigBi-Algorithmen-1.html']);
   expect(links[3][1]).toBe('Einstieg-in-Scratch.html');
   expect(text(links[3][2])).toContain('4. Einstieg in Scratch');
+  expect(links[4][1]).toBe('Scratch-2-mit-TurboWarp.html');
+  expect(text(links[4][2])).toContain('5. Scratch #2: mit TurboWarp!');
   expect(index).not.toContain('scratch/');
   expect(lesson).not.toContain('scratch/');
   for (const file of ['Biber-der-Informatik.html', 'DigBi-Algorithmen-1.html', 'scratch/index.html', 'faktencheck-mit-ki/index.html', 'faktencheck-mit-ki/stunde-2/index.html']) {
