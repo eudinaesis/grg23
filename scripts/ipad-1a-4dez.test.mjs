@@ -53,6 +53,20 @@ test('task6 saves pro.digbi to Home Screen and proves the icon rather than a boo
  for(const s of ['https://pro.digbi.net/','Zum Home-Bildschirm','pro.digbi','Hinzufügen','Screenshot 5','Home-Bildschirm mit deinem pro.digbi-Symbol','nicht nur die geöffnete Website','6 · Home-Bildschirm'])expect(task(6)).toContain(s);
  expect(task(6)).toContain('keinen App-Store-Download');
 });
+test('bonus moves the complete existing page to the exact new group notebook with opening help and copyable title',()=>{
+ const bonus=html.match(/<article[^>]+id="bonus-notizbuch"[\s\S]*?<\/article>/)[0];
+ expect(html).toContain('href="#bonus-notizbuch"');
+ expect(html.indexOf('id="bonus-notizbuch"')).toBeGreaterThan(html.indexOf('id="aufgabe6"'));
+ expect(html.indexOf('id="bonus-notizbuch"')).toBeLessThan(html.indexOf('id="kontrolle"'));
+ for(const s of ['DGB - 1A - NORTHUP-GRUPPE','../general/OneNote-Kursnotizbuch-iPad.html?lang=de','Northup-Gruppe','synchronisieren','deinen persönlichen Bereich → Aufgaben','Seitenliste auf Bearbeiten','nur diese eine Seite','nicht Kopieren','mit allen Bildern und Antworten','Keine neue leere Seite','kopiere den Text unten','ersetze den bisherigen Titel durch Einfügen','Nichts löschen','im alten Ganzklassen-Notizbuch nicht mehr'])expect(bonus).toContain(s);
+ expect(bonus).toContain('<code class="page-title">(4. Dez) iPad-Arbeit (NOR)</code>');
+ expect(bonus).toContain('DGB - 1A - NORTHUP-GRUPPE → dein persönlicher Bereich → Aufgaben');
+ expect(bonus).toContain('Ist die Seite schon im neuen Gruppen-Notizbuch?');
+ expect(task(1)).toContain('Lege im alten Notizbuch keine neue Seite an');
+ const finish=html.match(/<section class="finish"[\s\S]*?<\/section>/)[0];
+ expect(finish).toContain('nach dem Bonus im neuen Notizbuch <strong>DGB - 1A - NORTHUP-GRUPPE</strong>');
+ expect(finish).toContain('sonst noch im bisherigen DGB-1A-Kursnotizbuch');
+});
 test('new page is German-only with local passive resources, accessible images and ancestor navigation',()=>{
  expect(html).toContain('<html lang="de">');expect(html).not.toContain('data-lang="en"');expect(html).toContain('site-breadcrumb:start');
  for(const h of ['../index.html','index.html'])expect(html).toContain(`href="${h}"`);
