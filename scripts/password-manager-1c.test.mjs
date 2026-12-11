@@ -78,8 +78,8 @@ test('A4 includes the numbered Markup screenshot in web and copy versions',()=>{
  for(const suffix of ['', '-OneNote', '-OneNote-EN']){
  const h=read('ipad-password-manager-A4'+suffix+'.html');
  expect(h).toContain('images/password-manager/markup-cover.png');
- expect(h).toContain('width="600" height="450" style="width:600px;height:450px;"');
- expect(h).toContain(suffix==='-OneNote-EN'?'1 Markup → 2 plus → 3 rectangle':'1 Markieren → 2 Plus → 3 Rechteck');
+ expect(h).toContain('width="600" height="451" style="width:600px;height:451px;"');
+ expect(h).toContain(suffix==='-OneNote-EN'?'Markup → plus → rectangle':'Markieren → Plus → Rechteck');
  }
 });
 
@@ -97,5 +97,15 @@ test('A3 has a separate second step for novice window users and four new screens
  expect(items[1][1]).toContain('Dock');expect(items[1][1]).toContain('onenote-left-window.png');
  for(const name of ['onenote-open-link','onenote-left-window','edclub-logout','edclub-autofill'])expect(h).toContain(name+'.png');
  expect(items[5][1]).toContain('Passwort ausfüllen');expect(items[5][1]).toContain('Log In');
+ }
+});
+
+test('A4 uses four steps with app search and editing last',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ let h=read('ipad-password-manager-A4'+suffix+'.html');if(!suffix)h=h.split('<section data-lang="de">')[1];
+ const list=h.match(/<ol>([\s\S]*?)<\/ol>/)[1];const items=[...list.matchAll(/<li>([\s\S]*?)<\/li>/g)];expect(items.length).toBe(4);
+ expect(items[0][1]).toContain('passwörter');expect(items[1][1]).toContain('passwords-interface.png');
+ expect(items[2][1]).toBe(suffix==='-OneNote-EN'?'Take a screenshot of the EdClub entry.':'Mache einen Screenshot des EdClub-Eintrags.');
+ expect(items[3][1].indexOf('markup-cover.png')).toBeLessThan(items[3][1].indexOf('saved-edclub.png'));
  }
 });
