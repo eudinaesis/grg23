@@ -1,6 +1,7 @@
 import {test,expect} from 'bun:test';import fs from 'node:fs';import path from 'node:path';
 const root=path.resolve(import.meta.dir,'..'),file='1a-dgb/ipad-arbeit-4dez.html';const html=fs.readFileSync(path.join(root,file),'utf8');const index=fs.readFileSync(path.join(root,'1a-dgb/index.html'),'utf8');
 const task=n=>html.match(new RegExp(`<article[^>]+id="aufgabe${n}"[\\s\\S]*?<\\/article>`))[0];
+const evaBonus=html.match(/<article[^>]+id="bonus-eva"[\s\S]*?<\/article>/)[0];
 test('1A adds numbered lesson9 with date/group while preserving7and8',()=>{
  expect(html).toContain('<title>9. Arbeiten mit iPad (4.12 &amp; 11.12, Northup-Gruppe) – 1A</title>');expect(html).toContain('4.12 &amp; 11.12 · Northup-Gruppe · 1A');
  expect(index).toContain('9. Arbeiten mit iPad (4.12 &amp; 11.12, Northup-Gruppe)');
@@ -9,10 +10,12 @@ test('1A adds numbered lesson9 with date/group while preserving7and8',()=>{
 });
 test('all six tasks are core and evidence goes to one exact named page, not PDF or Teams upload',()=>{
  expect([...html.matchAll(/data-task="(\d+)"/g)].map(m=>Number(m[1]))).toEqual([1,2,3,4,5,6]);
- expect(html).toContain('(4. Dez) iPad-Arbeit (NOR)');expect(html).toContain('Ohne Papier und ohne PDF');
- expect(html).toContain('Nichts in Teams hochladen');
+ expect(html).toContain('(4. Dez) iPad-Arbeit (NOR)');expect(html).toContain('<strong>Aufgaben 1–6:</strong>');
+ expect(html).toContain('Dafür brauchst du keine PDF');
+ expect(html).toContain('Die Bilder aus Aufgaben 1–6 musst du nicht in Teams hochladen');
  for(const n of [1,2,3,4,5])expect(html).toContain(`Screenshot ${n}:`);
- expect(html).not.toMatch(/href="[^"]*\.pdf(?:[?#"][^>]*)?|<script|<form|<input|localStorage|fetch\(/i);
+ for(const n of [1,2,3,4,5,6])expect(task(n)).not.toMatch(/href="[^"]*\.pdf(?:[?#"][^>]*)?/i);
+ expect(html).not.toMatch(/<script|<form|<input|localStorage|fetch\(/i);
 });
 test('task1 creates a page in pupils own DGB1A→personalarea→Aufgaben and avoids a new notebook',()=>{
  for(const s of ['DGB 1A','dein persönlicher Bereich','Aufgaben','Seite hinzufügen','(4. Dez) iPad-Arbeit (NOR)','Lege kein neues Notizbuch an','Seite schon da?'])expect(task(1)).toContain(s);
@@ -68,14 +71,32 @@ test('bonus moves the complete existing page to the exact new group notebook wit
  expect(task(1)).toContain('Lege keine zweite Seite an');
  expect(task(1)).toContain('href="#aufgabe2"');
  const finish=html.match(/<section class="finish"[\s\S]*?<\/section>/)[0];
- expect(finish).toContain('Nach dem Bonus:');
+ expect(finish).toContain('Nach Bonus 1:');
  expect(finish).toContain('DGB - 1A - NORTHUP-GRUPPE → dein Name → Aufgaben');
  expect(finish).toContain('Sonst bleibt sie noch im alten Notizbuch');
 });
-test('language stays short: under 1500 words, short steps and explained technical words',()=>{
+test('second bonus repeats EVA work here, finds the saved file first, and only offers a guarded missing-file download',()=>{
+ expect(html).toContain('href="#bonus-eva"');
+ expect(html.indexOf('id="bonus-eva"')).toBeGreaterThan(html.indexOf('id="bonus-notizbuch"'));
+ expect(html.indexOf('id="bonus-eva"')).toBeLessThan(html.indexOf('id="kontrolle"'));
+ const steps=[...evaBonus.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(m=>m[1]);
+ for(const t of ['Dateien','Downloads','Schulordner'])expect(steps[0]).toContain(t);
+ for(const t of ['Suche nach','eva','1a-eva-vorname-nachname.pdf'])expect(steps[1]).toContain(t);
+ for(const t of ['bisherigen Antworten','dieser Datei'])expect(steps[2]).toContain(t);
+ const missing=evaBonus.match(/<details>[\s\S]*?<\/details>/)[0];
+ for(const t of ['Zuletzt benutzt','Frage dann die Lehrperson','Nur wenn du wirklich keine Datei hast','href="EVA-iPad-Teams-Arbeitsblatt.pdf"','Teilen → In Dateien sichern','Keine vorhandene Datei ersetzen'])expect(missing).toContain(t);
+ for(const t of ['1a-dienstag-vorname-nachname.pdf','Dann lade keine neue leere PDF herunter','Fertige Felder musst du nicht neu machen','Markieren','Text hinzufügen','Pencil','Feld A','Feld B','Feld C','Feld D','href="../tasks/eva-prinzip/"','Karte auswählen → Hier zuordnen','Was ist das?','Zuordnung prüfen','… / 16','sofort in Feld A','Gerät – Kategorie – Warum?','nicht notiert','QR-Code','Tastatur, Pencil, Touchscreen und Prozessor (CPU)','Eingabe, Verarbeitung oder Ausgabe? Warum?','dieselbe Datei','beiden Seiten','EVA-Aufgabe, die die Lehrperson nennt','ausgefüllte EVA-PDF','Arbeit hinzufügen / Anfügen','Abgeben','Abgegeben'])expect(evaBonus).toContain(t);
+ expect(evaBonus).toContain('Rechts wechselst du zwischen PDF und Übung');
+ expect(evaBonus).not.toContain('href="ipad-arbeit.html');expect(evaBonus).not.toContain('href="EVA-iPad-Teams.html');
+ expect([...html.matchAll(/href="([^"]*\.pdf)"/g)].map(m=>m[1])).toEqual(['EVA-iPad-Teams-Arbeitsblatt.pdf']);
+ expect(fs.readFileSync(path.join(root,'1a-dgb/ipad-arbeit.html'),'utf8')).toContain('1a-eva-vorname-nachname.pdf');
+ expect(fs.readFileSync(path.join(root,'1a-dgb/EVA-iPad-Teams-Arbeitsblatt.pdf')).subarray(0,5).toString()).toBe('%PDF-');
+});
+test('language stays short: original text under 1500 words, new bonus under 400, short steps and explained technical words',()=>{
  const plain=s=>s.replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
  const words=s=>plain(s).split(/\s+/).filter(w=>/[\p{L}\d]/u.test(w));
- expect(words(html.replace(/<head>[\s\S]*?<\/head>/,'')).length).toBeLessThan(1500);
+ expect(words(html.replace(/<head>[\s\S]*?<\/head>/,'').replace(evaBonus,'')).length).toBeLessThan(1500);
+ expect(words(evaBonus).length).toBeLessThan(400);
  for(const m of html.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g))expect(words(m[1]).length).toBeLessThanOrEqual(26);
  for(const word of ['Nachweise','Fensteranordnung','Synchronisierungsfehler','ggf.','zugeordnet'])expect(plain(html)).not.toContain(word);
  expect(task(2)).toContain('App-Leiste: das <strong>Dock</strong>');
