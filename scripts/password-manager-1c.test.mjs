@@ -1,0 +1,84 @@
+import {test,expect} from 'bun:test';
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dir,'..'),dir=path.join(root,'1c-dgb');
+const read=n=>fs.readFileSync(path.join(dir,n),'utf8');
+test('index links numbered lesson and all five tasks exist',()=>{
+ expect(read('index.html')).toContain('5. iPad password manager');
+ const h=read('ipad-password-manager.html');for(let i=1;i<=5;i++)expect(h).toContain(`ipad-password-manager-A${i}.html`);
+});
+test('task content and privacy safeguards',()=>{
+ for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Logout','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','Nur den gespeicherten Eintrag zu ändern, reicht nicht','eigenen Handy','Kein sichtbares Passwort']]]){
+ const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');if(i>2)expect(h).toContain('Nie Passwörter oder geheime Codes teilen!');expect(h).not.toContain('öffentliche Website');
+ }
+});
+test('all local links and images resolve; copy pages have absolute links',()=>{
+ for(const f of fs.readdirSync(dir).filter(f=>f.startsWith('ipad-password-manager')&&f.endsWith('.html'))){
+ const h=read(f);for(const [,u] of h.matchAll(/(?:href|src)="([^"]+)"/g)){
+ if(u.startsWith('https://pnorthup.me/grg23/'))expect(fs.existsSync(path.join(root,u.split('/grg23/')[1]))).toBe(true);
+ else if(!u.startsWith('https:'))expect(fs.existsSync(path.resolve(dir,u))).toBe(true);
+ if(f.includes('OneNote'))expect(u).toStartWith('https:');
+ }
+ }
+});
+
+test('short warning and matching copy instructions on every page',()=>{
+ for(let i=0;i<=5;i++){
+ const name='ipad-password-manager'+(i?'-A'+i:'');const h=read(name+'.html');
+ expect(h).not.toContain('Geheim bleibt geheim');expect(h).not.toContain('upload form');
+ for(const [lang,suffix] of [['de',''],['en','-EN']]){
+ const section=h.match(new RegExp('<section data-lang="'+lang+'">([\\s\\S]*?)</section>'))[1];
+ const copy=read(name+'-OneNote'+suffix+'.html');
+ const list=section.match(/<(?:ol|ul)>[\s\S]*?<\/(?:ol|ul)>/)?.[0];if(list)expect(copy).toContain(list);
+ expect(copy).not.toContain('public website');expect(copy).not.toContain('persönlichen Aufgabenbereich');
+ }
+ }
+});
+
+test('A1 uses bullets without double numbering in both languages and copy pages',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A1'+suffix+'.html');
+ expect(h).toContain('<ul><li>');expect(h).not.toMatch(/screenshot/i);expect(h).not.toContain('geheime Codes');expect(h).not.toContain('secret codes');
+ expect(h).not.toMatch(/<ol><li>(?:Schau mit uns|Watch)/);
+ expect(h).toContain('<strong>1. ');expect(h).toContain('<strong>2. ');
+ }
+});
+
+test('A2 qualifies optional browsers and asks for no screenshot submission',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A2'+suffix+'.html');
+ expect(h).not.toMatch(/screenshot|geheime Codes|secret codes/i);
+ expect(h).not.toMatch(/<h2>(Meine Arbeit|My work)<\/h2>/);
+ expect(h).toContain(suffix==='-OneNote-EN'?'Chrome and Firefox (if installed)':'Chrome und Firefox (falls installiert)');
+ expect(h).toContain('images/password-manager/autofill.png');
+ }
+});
+
+test('A3 opens the signup link through OneNote and restores two windows',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A3'+suffix+'.html');
+ for(const term of ['<strong>Öffnen</strong>','Sign up | Gymnasium Draschestraße','Dock','OneNote','Safari'])expect(h).toContain(term);
+ expect(h).not.toContain('Already have one?');expect(h).not.toContain('Du hast schon eines?');
+ const text=suffix==='-OneNote-EN'?'this link here':'diesen Link hier';
+ expect(h).toContain('href="https://grg23vbs-1.edclub.com/signup/LGGFE4Y"><strong>'+text+'</strong></a>');
+ expect(h).toContain(suffix==='-OneNote-EN'?'half-size window':'halbgroßes Fenster');
+ }
+});
+
+test('A4 shows the saved-account example and simple opaque Markup instructions',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A4'+suffix+'.html');
+ expect(h).toContain('images/password-manager/saved-edclub.png');
+ expect(h).not.toContain('Example image coming soon');expect(h).not.toContain('Beispielbild folgt');
+ for(const text of suffix==='-OneNote-EN'?['Markup','thick pen','highlighter','+ → Add Shape','filled rectangle']:['Markieren','dicken Stift','Textmarker','+ → Form hinzufügen','ausgefülltes Rechteck'])expect(h).toContain(text);
+ }
+});
+
+test('A4 includes the numbered Markup screenshot in web and copy versions',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A4'+suffix+'.html');
+ expect(h).toContain('images/password-manager/markup-cover.png');
+ expect(h).toContain('width="600" height="450" style="width:600px;height:450px;"');
+ expect(h).toContain(suffix==='-OneNote-EN'?'1 Markup → 2 plus → 3 rectangle':'1 Markieren → 2 Plus → 3 Rechteck');
+ }
+});
