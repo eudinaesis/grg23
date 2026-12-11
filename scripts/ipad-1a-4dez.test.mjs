@@ -2,7 +2,8 @@ import {test,expect} from 'bun:test';import fs from 'node:fs';import path from '
 const root=path.resolve(import.meta.dir,'..'),file='1a-dgb/ipad-arbeit-4dez.html';const html=fs.readFileSync(path.join(root,file),'utf8');const index=fs.readFileSync(path.join(root,'1a-dgb/index.html'),'utf8');
 const task=n=>html.match(new RegExp(`<article[^>]+id="aufgabe${n}"[\\s\\S]*?<\\/article>`))[0];
 test('1A adds numbered lesson9 with date/group while preserving7and8',()=>{
- expect(html).toContain('<title>9. Arbeiten mit iPad (4.12., Northup-Gruppe) – 1A</title>');expect(html).toContain('4.12. · Northup-Gruppe · 1A');
+ expect(html).toContain('<title>9. Arbeiten mit iPad (4.12 &amp; 11.12, Northup-Gruppe) – 1A</title>');expect(html).toContain('4.12 &amp; 11.12 · Northup-Gruppe · 1A');
+ expect(index).toContain('9. Arbeiten mit iPad (4.12 &amp; 11.12, Northup-Gruppe)');
  for(const [href,num]of [['EVA-iPad-Teams.html',7],['ipad-arbeit.html',8],['ipad-arbeit-4dez.html',9]])expect(index).toContain(`href="${href}">${num}.`);
  expect(index.indexOf('href="ipad-arbeit-4dez.html"')).toBeGreaterThan(index.indexOf('href="ipad-arbeit.html"'));
 });
