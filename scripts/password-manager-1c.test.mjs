@@ -8,7 +8,7 @@ test('index links numbered lesson and all five tasks exist',()=>{
  const h=read('ipad-password-manager.html');for(let i=1;i<=5;i++)expect(h).toContain(`ipad-password-manager-A${i}.html`);
 });
 test('task content and privacy safeguards',()=>{
- for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Logout','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','Nur den gespeicherten Eintrag zu ändern, reicht nicht','eigenen Handy','Kein sichtbares Passwort']]]){
+ for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Log out','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','Nur den gespeicherten Eintrag zu ändern, reicht nicht','eigenen Handy','Kein sichtbares Passwort']]]){
  const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');if(i>2)expect(h).toContain('Nie Passwörter oder geheime Codes teilen!');expect(h).not.toContain('öffentliche Website');
  }
 });
@@ -61,7 +61,7 @@ test('A3 opens the signup link through OneNote and restores two windows',()=>{
  expect(h).not.toContain('Already have one?');expect(h).not.toContain('Du hast schon eines?');
  const text=suffix==='-OneNote-EN'?'this link here':'diesen Link hier';
  expect(h).toContain('href="https://grg23vbs-1.edclub.com/signup/LGGFE4Y"><strong>'+text+'</strong></a>');
- expect(h).toContain(suffix==='-OneNote-EN'?'half-size window':'halbgroßes Fenster');
+ expect(h).toContain(suffix==='-OneNote-EN'?'half-size window':'LINKEN Bildschirmrand');
  }
 });
 
@@ -80,5 +80,22 @@ test('A4 includes the numbered Markup screenshot in web and copy versions',()=>{
  expect(h).toContain('images/password-manager/markup-cover.png');
  expect(h).toContain('width="600" height="450" style="width:600px;height:450px;"');
  expect(h).toContain(suffix==='-OneNote-EN'?'1 Markup → 2 plus → 3 rectangle':'1 Markieren → 2 Plus → 3 Rechteck');
+ }
+});
+
+test('dated headings and direct OneNote task links',()=>{
+ for(const f of fs.readdirSync(dir).filter(f=>f.startsWith('ipad-password-manager')&&f.endsWith('.html'))){
+ const h=read(f);expect(h).toContain('<title>(11. Dez., passwords) ');
+ for(const m of h.matchAll(/<h1(?: [^>]*)?>([^<]*)/g))expect(m[1]).toStartWith('(11. Dez., passwords) ');
+ }
+ const h=read('ipad-password-manager.html');for(let i=1;i<=5;i++)for(const suffix of ['','-EN'])expect(h).toContain('href="ipad-password-manager-A'+i+'-OneNote'+suffix+'.html"');
+});
+test('A3 has a separate second step for novice window users and four new screenshots',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A3'+suffix+'.html');
+ const material=h.includes('<section data-lang="de">')?h.split('<section data-lang="de">')[1]:h;const list=material.match(/<ol>([\s\S]*?)<\/ol>/)[1];const items=[...list.matchAll(/<li>([\s\S]*?)<\/li>/g)];expect(items.length).toBe(6);
+ expect(items[1][1]).toContain('Dock');expect(items[1][1]).toContain('onenote-left-window.png');
+ for(const name of ['onenote-open-link','onenote-left-window','edclub-logout','edclub-autofill'])expect(h).toContain(name+'.png');
+ expect(items[5][1]).toContain('Passwort ausfüllen');expect(items[5][1]).toContain('Log In');
  }
 });
