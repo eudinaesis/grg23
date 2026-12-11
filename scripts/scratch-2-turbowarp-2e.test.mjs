@@ -21,8 +21,8 @@ test('finished greeting card is not repeated; next activities lead and catch-up/
  const labels=[...s.matchAll(/<span data-lang="de">(\d{2}) ·/g)].map(x=>x[1]);expect(labels).toEqual(['02','03','04','01']);
  expect(s).not.toContain('Beginne mit <strong>01');
 });
-test('unchanged setup instructions match 3B, including sound, recovery and downloads',()=>{
- for(const id of ['do-now','startregeln','wiederherstellung','herunterladen']){
+test('unchanged setup instructions match 3B, including sound and recovery',()=>{
+ for(const id of ['do-now','startregeln','wiederherstellung']){
   const actual=section(lesson,id);expect(actual,`missing ${id}`).toBeDefined();
   const expected=section(source,id).replace('auf einer Tafel oder Lernkarte','auf einer Lernkarte').replace('a board or learning card','a learning card');
   expect(actual.replaceAll('images/scratch-2/','images/')).toBe(expected);
@@ -60,6 +60,13 @@ test('learning cards are exact copies of the six supplied PDFs',()=>{
 });
 test('main/Bonus counting still starts with this new assignment',()=>{
  const s=section(lesson,'teams');for(const text of ['Für diese neue Aufgabe','Eine bereits abgegebene Grußkarte musst du nicht noch einmal abgeben','Hauptaufgabe','Bonus-Aufgabe','alle weiteren ebenfalls in dieselbe Bonus-Aufgabe'])expect(s).toContain(text);
+});
+test('step 6 uses scratch-project-first-names filenames and retains download instructions',()=>{
+ const s=section(lesson,'herunterladen');
+ const names=[...s.matchAll(/<code>([^<]+)<\/code>/g)].map(x=>x[1]);
+ expect(names).toEqual(['scratch-karte-vorname1-vorname2.sb3','scratch-unterwasser-vorname1-vorname2.sb3','scratch-zauberwald-vorname1-vorname2.sb3','scratch-quiz-vorname1-vorname2.sb3']);
+ for(const text of ['Ersetze „vorname1“ und „vorname2“','Arbeitest du allein, lass „-vorname2“ weg','Replace “vorname1” and “vorname2”','If you work alone, leave out “-vorname2”','Auf deinem Computer speichern','Projekt.sb3','Downloads','Umbenennen','Keep the <strong>.sb3</strong> extension'])expect(s).toContain(text);
+ expect(lesson).not.toContain('name-scratch-');
 });
 test('steps 7 and 8 require complete editable projects, not code screenshots',()=>{
  const check=section(lesson,'projekt-pruefen');
