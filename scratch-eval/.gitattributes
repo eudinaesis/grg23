@@ -1,0 +1,2 @@
+# Preserve generated/upstream vendor bytes, including significant template strings.
+vendor/** -whitespace

@@ -1,0 +1,7 @@
+{
+  "name": "grg23-scratch-eval",
+  "private": true,
+  "type": "module",
+  "scripts": {"build":"bun build.mjs", "test":"bun test tests", "serve":"bun serve.mjs"},
+  "devDependencies": {"@turbowarp/jszip":"4.0.0"}
+}

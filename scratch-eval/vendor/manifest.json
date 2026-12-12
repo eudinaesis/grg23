@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "assets": {
+    "scaffolding.js": {
+      "sha256": "3d123013b08b5ce3323827616fb74e82804cf6f8cccd46f865604aaca6c044e8",
+      "repository": "https://github.com/TurboWarp/packager",
+      "revision": "0ca82399f90c5e5a7e8c29a91aca904f5a33a66c",
+      "license": "MPL-2.0 and embedded upstream notices",
+      "build": "Pinned sources, complete unminified webpack development bundle; see SOURCE-BUILD.md"
+    },
+    "blocks.js": {
+      "sha256": "68a4a73c95a86cec23a0069bc87a4b347d18bc0bd9f6f81b50abb9bbebb45286",
+      "sourceArchive": "blocks-source.tar.gz",
+      "sourceArchiveSha256": "7d015164a0cd54d6a193919ac043cfad9225acce729f6faba27940a6f6f074de",
+      "repository": "https://github.com/TurboWarp/scratch-blocks",
+      "revision": "6ea4e33f72cff4f25c69b014e59d091a8619a33e",
+      "license": "GPL-3.0"
+    },
+    "block-menus.js": {
+      "sha256": "1d92371ff3190ca3d6d25d5532c6a00de1a0eba7b5cb0c8bace53947a1224b06",
+      "repository": "https://github.com/TurboWarp/scratch-gui",
+      "revision": "4dfc88243d751c8cb9cd824f386b224ec8b944ee",
+      "upstreamPath": "src/lib/blocks.js",
+      "change": "Replaced upstream first import line with local lazy window.Blockly accessor",
+      "license": "GPL-3.0"
+    },
+    "scaffolding.js.LICENSE.txt": {
+      "sha256": "08b709638fb3e4c4553ae27b20060e04f5858bc9d2016b135ec23b3ee59bcf1d"
+    },
+    "blocks.LICENSE.txt": {
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "sources": {
+    "scratch-vm-fedeaee83a5c9d6cd39788232b91efa769181b3b.tar.gz": "7126de75f060d74d146039a9d11dd7b22b44fdb9bbaa1a0b4f7da3df2740be3b",
+    "scratch-render-32e381df6bcd0ff78bf3a8fa3b5b71f4e4e4d543.tar.gz": "080428e81adf102c507fe1ad254c778b6412d9db98fe342ae066e74034dbfaa4",
+    "scratch-audio-dc47bf3bc177289531ed8a4fb616fed895dc303a.tar.gz": "b1c883dc7d4f2c122252035a480e0cc6561bd2d4ac877895de3cbd2f18b161f7",
+    "packager-0ca82399.tar.gz": "ca0e0031a35cb02a7e30d5ebe1be772943563d7d1b276af52291a7c8d87e14bb"
+  }
+}

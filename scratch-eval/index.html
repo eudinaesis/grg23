@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2372d9c0%27/%3E%3Ctext x=%2714%27 y=%2747%27 font-size=%2740%27%3ES%3C/text%3E%3C/svg%3E">
+  <title>Scratch Review · Local project viewer</title>
+  <link rel="stylesheet" href="app.css"><script defer src="app.js"></script>
+</head>
+<body>
+  <input id="file-input" type="file" accept=".sb3" multiple hidden>
+  <section id="welcome" class="welcome">
+    <div class="welcome-card">
+      <p class="eyebrow">TEACHER TOOL · LOCAL FILES ONLY</p><h1>Scratch Review</h1>
+      <p class="intro">Less opening files. More seeing how they work.</p>
+      <div id="drop-zone" class="drop-zone" role="button" tabindex="0" aria-label="Choose or drop Scratch project files">
+        <span class="drop-symbol" aria-hidden="true">⇣</span><h2>Drop your .sb3 files here</h2>
+        <p>A whole class at once. Or choose them from your computer.</p><button id="choose-files" type="button" class="primary">Choose files</button>
+      </div>
+      <div class="privacy"><strong>Nothing uploaded. Nothing saved.</strong><p>Projects and temporary edits stay in this tab’s memory. No account, analytics, browser storage or automatic downloads. Refresh or clear the session to discard everything.</p></div>
+      <p class="welcome-small">Read-only by default · German or English blocks · Previous + next two projects preloaded in RAM</p>
+      <p class="welcome-small"><a href="README.md" target="_blank" rel="noopener">About, limitations &amp; source</a> · <a href="THIRD-PARTY.md" target="_blank" rel="noopener">Open-source credits</a></p>
+    </div>
+  </section>
+  <main id="review" class="review" hidden>
+    <aside class="file-sidebar" aria-label="Project files">
+      <div class="brand"><strong>Scratch Review</strong><span>RAM only</span></div>
+      <div class="file-actions"><button id="add-files" type="button">＋ Files</button><button id="clear-session" type="button">Clear session</button></div>
+      <label class="search-label" for="file-search">Find a file</label><input id="file-search" type="search" placeholder="Name…" autocomplete="off">
+      <div class="list-heading"><span id="file-count">0 projects</span><span id="cache-count" title="Fully loaded runtimes, not just file bytes">0 warm</span></div>
+      <ol id="file-list" class="file-list"></ol>
+      <p class="sidebar-note">Drop more files anywhere.<br>No file is overwritten.</p>
+    </aside>
+    <section class="work-area">
+      <header class="topbar">
+        <div class="file-title"><span id="position">—</span><h1 id="current-name">Choose a project</h1></div>
+        <div class="toolbar">
+          <div class="button-group"><button id="previous-file" title="Previous file · Alt+Left" aria-label="Previous file">←</button><button id="next-file" title="Next file · Alt+Right" aria-label="Next file">→</button></div>
+          <div class="button-group"><button id="run" class="run" title="Green flag · Alt+G">⚑ Run</button><button id="stop" class="stop" title="Stop · Alt+S">■ Stop</button></div>
+          <button id="maximize" title="Expand preview · Alt+Enter" aria-pressed="false">⛶ Preview</button>
+          <button id="edit" class="edit" aria-pressed="false" title="Temporary edits in memory; no saving">Edit: off</button>
+          <button id="reset-project" title="Discard this project’s temporary edits and reload its original file">Reset original</button>
+          <label class="language-label">Blocks <select id="block-language" aria-label="Block language"><option value="de">Deutsch</option><option value="en">English</option></select></label>
+          <button id="help" title="Keyboard shortcuts">? Keys</button>
+        </div>
+      </header>
+      <div class="statusbar"><span id="project-status" role="status" aria-live="polite">Ready</span><span id="load-time"></span></div>
+      <div id="frame-area" class="frame-area">
+        <div id="loading" class="loading" hidden><span class="spinner"></span><p id="loading-message">Preparing project…</p></div>
+        <div id="project-error" class="project-error" hidden><h2>Couldn’t open this project</h2><p id="error-message"></p><button id="retry">Try again</button><button id="skip-error">Next file →</button></div>
+      </div>
+      <footer class="shortcut-bar">Alt + ← / → <span>file</span> · ↑ / ↓ <span>sprite</span> · [ / ] <span>backdrop</span> · G <span>run</span> · S <span>stop</span> · Enter <span>preview</span><span class="session-note">Temporary edits only. No saving.</span></footer>
+    </section>
+  </main>
+  <div id="drop-overlay" class="drop-overlay" hidden><strong>Drop .sb3 files to add them</strong></div>
+  <div id="notice" class="notice" role="status" hidden></div>
+  <dialog id="help-dialog"><button id="close-help" class="close-dialog" aria-label="Close">×</button><h2>Keyboard shortcuts</h2><p>Hold <strong>Alt</strong> (Option on Mac) with:</p><dl><dt>← / →</dt><dd>Previous / next file</dd><dt>↑ / ↓</dt><dd>Previous / next sprite (including the stage)</dd><dt>[ / ]</dt><dd>Previous / next backdrop asset</dd><dt>G</dt><dd>Green flag</dd><dt>S</dt><dd>Stop all scripts and sounds</dd><dt>Enter</dt><dd>Expand / restore preview</dd></dl><p><strong>Escape</strong> restores the preview or closes this help.</p><p>Click the preview to send normal keys to the project. Click code to inspect it. Shortcuts do not intercept typing in fields. Some OS shortcuts may take priority; every action also has a button.</p><p><strong>Edit</strong> enables temporary block changes. They stay in RAM for this session, even when a runtime leaves the warm cache. No changes are written to your files.</p><p>Costumes, backdrops and sounds are browse-only. Unsupported custom extensions are not loaded. Camera, microphone, cloud and external network access are disabled.</p><p><a href="README.md" target="_blank" rel="noopener">Full documentation</a> · <a href="THIRD-PARTY.md" target="_blank" rel="noopener">Credits &amp; licenses</a></p></dialog>
+</body>
+</html>
