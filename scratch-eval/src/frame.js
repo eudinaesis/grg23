@@ -1,6 +1,7 @@
 import connect from './block-menus.js';
 const $=s=>document.querySelector(s), B=window.Blockly;
 let token,sc,vm,workspace,active=false,editing=false,dirty=false,disposed=false,targetIndex=0,language='de',tab='code',assetIndex=0,urls=[],loadingWorkspace=false;
+B.Blocks.defaultToolbox=B.Blocks.defaultToolbox.replaceAll('../media/',new URL('vendor/media/',location.href).href);
 const held=new Map();
 const send=(event,extra={})=>parent.postMessage({type:'scratch-eval',event,token,...extra},location.origin);
 const targets=()=>vm?.runtime.targets.filter(t=>t.isOriginal)||[];
