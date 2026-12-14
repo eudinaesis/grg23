@@ -125,3 +125,13 @@ test('A5 has eight simple steps with saved-old-password and login checks',()=>{
  expect(h).not.toContain('Example image coming soon');expect(h).not.toContain('Beispielbild folgt');
  }
 });
+
+test('A5 captions point up to their images and use step labels',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ const h=read('ipad-password-manager-A5'+suffix+'.html');
+ const languages=suffix?[(suffix==='-OneNote-EN'?'Image':'Bild')]:['Bild','Image'];
+ for(const lang of languages)for(const label of ['2','3a','3b','4a','4b','5','6','7'])expect(h).toContain('</a></p><p>↑ '+lang+' '+label+': ');
+ }
+ expect(read('ipad-password-manager-A5-OneNote-EN.html')).toContain('↑ Image 3a: Key icon for “Neues Passwort”.');
+ expect(read('ipad-password-manager-A5-OneNote-EN.html')).toContain('↑ Image 3b: No key icon: long-press the field → Automatisch ausfüllen → Passwörter.');
+});
