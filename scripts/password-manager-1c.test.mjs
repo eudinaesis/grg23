@@ -8,7 +8,7 @@ test('index links numbered lesson and all five tasks exist',()=>{
  const h=read('ipad-password-manager.html');for(let i=1;i<=5;i++)expect(h).toContain(`ipad-password-manager-A${i}.html`);
 });
 test('task content and privacy safeguards',()=>{
- for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Log out','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','ⓘ → Bearbeiten','Nur den gespeicherten Eintrag zu ändern, reicht nicht','eigenen Handy','Kein sichtbares Passwort']]]){
+ for(const [i,terms] of [[1,['Welches Problem','einfache Liste']],[2,['Chrome und Firefox','Starke Passwörter vorschlagen','Codes konfigurieren in:']],[3,['signup/LGGFE4Y','@grg23vbs.ac.at','Sichern &amp; eingeben','Log out','Touch ID']],[4,['grg23vbs-1.edclub.com','Kein sichtbares Passwort']],[5,['Aktuelles Passwort','Schlüssel-Symbol','Passwort kopieren','Nur in Passwörter zu speichern, ändert dein Untis-Passwort noch nicht','eigenen Handy','Kein sichtbares Passwort']]]){
  const h=read(`ipad-password-manager-A${i}.html`);for(const t of terms)expect(h).toContain(t);expect(h).toContain('data-lang="en"');if(i>2)expect(h).toContain('Nie Passwörter oder geheime Codes teilen!');expect(h).not.toContain('öffentliche Website');
  }
 });
@@ -107,5 +107,21 @@ test('A4 uses four steps with app search and editing last',()=>{
  expect(items[0][1]).toContain('passwörter');expect(items[1][1]).toContain('passwords-interface.png');
  expect(items[2][1]).toBe(suffix==='-OneNote-EN'?'Take a screenshot of the EdClub entry.':'Mache einen Screenshot des EdClub-Eintrags.');
  expect(items[3][1].indexOf('markup-cover.png')).toBeLessThan(items[3][1].indexOf('saved-edclub.png'));
+ }
+});
+
+test('A5 has eight simple steps with saved-old-password and login checks',()=>{
+ for(const suffix of ['', '-OneNote', '-OneNote-EN']){
+ let h=read('ipad-password-manager-A5'+suffix+'.html');if(!suffix)h=h.split('<section data-lang="de">')[1];
+ const list=h.match(/<ol>([\s\S]*?)<\/ol>/)[1];const items=[...list.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(m=>m[1]);expect(items.length).toBe(8);
+ expect(items[0]).toContain('Untis (App)');expect(items[1]).toContain('untis-fill-old.png');
+ for(const term of ['Bluetooth','Automatisch ausfüllen','Passwörter','Touch ID','untis-key-icon.png','untis-autofill-menu.png'])expect(items[2]).toContain(term);
+ for(const term of ['ⓘ','Passwort kopieren','Bearbeiten','Neues Passwort erstellen','untis-mini-password-window.png','untis-copy-password.png'])expect(items[3]).toContain(term);
+ for(const term of ['Notizen','Einsetzen','untis-save-old.png'])expect(items[4]).toContain(term);
+ expect(items[5]).toContain('untis-new-suggestion.png');expect(items[5]).toContain('✓');
+ for(const term of ['Passwort kopieren','‹','×','Neues Passwort','Passwort bestätigen','Aktualisieren','untis-paste-twice.png'])expect(items[6]).toContain(term);
+ for(const term of ['Passwörter','Untis/WebUntis','Abmelden'])expect(items[7]).toContain(term.replace('Untis/WebUntis',suffix==='-OneNote-EN'?'Untis/WebUntis':'Untis-/WebUntis'));
+ expect(items[7]).toContain(suffix==='-OneNote-EN'?'no password or notes':'kein Passwort und keine Notizen');
+ expect(h).not.toContain('Example image coming soon');expect(h).not.toContain('Beispielbild folgt');
  }
 });
