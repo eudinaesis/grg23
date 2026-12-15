@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 export const root=path.resolve(import.meta.dir,'..');
 export const slug='sketchbook-dateien-onedrive';
-export const title='10. (NORTHUP GROUP) sketchbook/dateien/onedrive';
+export const title='10. (NORTHUP GROUP) Sketchbook, Dateien, OneDrive';
 const base='https://pnorthup.me/grg23/1a-dgb/';
 const dims=JSON.parse(fs.readFileSync(path.join(root,'1a-dgb/images/sketchbook-10/dimensions.json'),'utf8'));
 const dim=name=>{const d=dims.find(x=>x.out===name);if(!d)throw Error('Missing image '+name);return d;};
@@ -19,11 +19,14 @@ if(de)return `
   <p><strong>Beginne gleich. Du brauchst Dateien, Sketchbook und OneDrive.</strong></p>
   <ol>
     <li>Öffne <strong>Dateien</strong> einmal. Das ist die App mit dem blauen Ordner.</li>
-    <li>Öffne <strong>Sketchbook</strong>. Fehlt die App? Lade sie über das <strong>Unt.Portal</strong>. Warte, bis sie sich öffnen lässt.</li>
-    <li>Öffne <strong>OneDrive</strong>. Fehlt die App? Lade auch sie über das <strong>Unt.Portal</strong>.</li>
-    <li>Prüfe in OneDrive das <strong>Profil</strong>. Melde dich mit <strong>deinem Microsoft-Schulkonto</strong> an, falls nötig. Kein privates Konto.</li>
+    <li>Prüfe <strong>Sketchbook</strong>. Fehlt die App? Starte den Download im <strong>Unt.Portal</strong>. <strong>Nicht warten: Weiter mit OneDrive!</strong></li>
+    <li>Prüfe <strong>OneDrive</strong>. Fehlt die App? Starte auch diesen Download im <strong>Unt.Portal</strong>.</li>
+    <li>Stelle die <strong>App-Symbole auf normale Farben</strong>. So erkennen wir deine Apps schneller und können dir besser helfen.</li>
     <li>Lege <strong>alle drei Apps ins Dock</strong>: Halte ein App-Symbol gedrückt und ziehe es in die Leiste unten.</li>
+    <li><strong>Gehe danach zu den Downloads zurück.</strong> Öffne Sketchbook und OneDrive, wenn sie bereit sind. Noch nicht fertig? Melde dich.</li>
+    <li>Prüfe in OneDrive das <strong>Profil</strong>. Melde dich mit <strong>deinem Microsoft-Schulkonto</strong> an, falls nötig. Kein privates Konto.</li>
   </ol>
+  <details><summary>So werden die App-Symbole wieder bunt</summary><p>Halte auf dem <strong>Home-Bildschirm</strong> eine freie Stelle gedrückt. Tippe auf <strong>Bearbeiten → Anpassen → Hell</strong>. Nicht „Eingefärbt“.</p></details>
   <p class="dock-check"><strong>Im Dock:</strong> Dateien · Sketchbook · OneDrive</p>
   <p>Schon dort? Lass die App dort. App, Anmeldung oder Platz im Dock fehlen? Melde dich. Keine Apps löschen und keine privaten Konten anlegen.</p>
 </section>
@@ -122,7 +125,8 @@ if(de)return `
 return `
 <section class="lesson-step do-now" id="do-now-a-en">
   <h2>Do Now A · Get three apps ready</h2><p><strong>Start now. You need Dateien, Sketchbook and OneDrive.</strong></p>
-  <ol><li>Open <strong>Dateien</strong> once. It is the blue folder app.</li><li>Open <strong>Sketchbook</strong>. Missing app? Download it through <strong>Unt.Portal</strong>. Wait until it opens.</li><li>Open <strong>OneDrive</strong>. If missing, download it through <strong>Unt.Portal</strong> too.</li><li>Check your OneDrive <strong>profile</strong>. Sign in with <strong>your Microsoft school account</strong> if needed. No private account.</li><li>Put <strong>all three apps in the Dock</strong>: hold an app icon and drag it to the bar at the bottom.</li></ol>
+  <ol><li>Open <strong>Dateien</strong> once. It is the blue folder app.</li><li>Check <strong>Sketchbook</strong>. Missing app? Start its download in <strong>Unt.Portal</strong>. <strong>Do not wait: check OneDrive next!</strong></li><li>Check <strong>OneDrive</strong>. If missing, start its download in <strong>Unt.Portal</strong> too.</li><li>Set <strong>app icons to their normal colours</strong>. This helps us recognise your apps and help you faster.</li><li>Put <strong>all three apps in the Dock</strong>: hold an app icon and drag it to the bar at the bottom.</li><li><strong>Then return to the downloads.</strong> Open Sketchbook and OneDrive when ready. Still downloading? Ask for help.</li><li>Check your OneDrive <strong>profile</strong>. Sign in with <strong>your Microsoft school account</strong> if needed. No private account.</li></ol>
+  <details><summary>Restore coloured app icons</summary><p>Touch and hold an empty space on the <strong>Home Screen</strong>. Tap <strong>Bearbeiten → Anpassen → Hell</strong>. Do not choose Eingefärbt.</p></details>
   <p class="dock-check"><strong>In the Dock:</strong> Dateien · Sketchbook · OneDrive</p><p>Already there? Leave it there. Missing app, sign-in or Dock space? Ask for help. Do not delete apps or create private accounts.</p>
 </section>
 <section class="lesson-step do-now" id="do-now-b-en">
