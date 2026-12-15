@@ -40,7 +40,7 @@ test('first real task hides only practice layer, waits for explanation, then ask
  expect(html).not.toContain('Den USA-Satz aus dem Beispiel');expect(html).not.toContain('Do not copy the example’s USA statement');
 });
 test('file journey reuses DGB folders, records two distinct storage locations and hands in three files to Teams',()=>{
- for(const v of ['Galerie / Gallery','PNG','Mindmap-Dateien-1A.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht','zwei Ansichten','anderer Computer wurde damit noch nicht getestet'])expect(html).toContain(v);
+ for(const v of ['Galerie / Gallery','PNG','vorname-nachname-mindmap-dateien-1a.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht','zwei Ansichten','anderer Computer wurde damit noch nicht getestet'])expect(html).toContain(v);
  expect(html).not.toContain('DGB-Datei-Test');expect(html).not.toContain('DGB-test');expect(html).not.toContain('keine neue Teams-Abgabe');
  const local=section('dateien'),cloud=section('onedrive'),finish=section('abschluss');
  for(const v of ['Auf meinem iPad → DGB','Ordner schon da? Nutze ihn','Sonst lege einen Ordner','Screenshot 1','Auf meinem iPad</strong> und den Ordner <strong>DGB','OneDrive in der Dateien-App ist kein lokaler Speicherort','Seitenleiste','Informationen','Fotos'])expect(local).toContain(v);
@@ -48,6 +48,15 @@ test('file journey reuses DGB folders, records two distinct storage locations an
  for(const v of ['In Teams abgeben','Diese drei Dateien','exportierte Datei','nicht nur ein Screenshot','Screenshot 1','Screenshot 2','Teams → Aufgaben','Aufgabe, die ich nenne','Arbeit hinzufügen / Anfügen','Mindmap-PNG aus Dateien','beide Screenshots aus Fotos','alle drei Dateien','Öffne jeden Anhang','Abgeben','Abgegeben','Nur Anhängen reicht nicht','Nicht nur in einen Chat senden','bevor du abgibst'])expect(finish).toContain(v);
  expect(html).toContain('href="#abschluss-de"');expect(section('abschluss','en')).toContain('hand in through Teams');
  expect(section('dateien','en')).toContain('Folder already there? Use it');expect(section('onedrive','en')).toContain('Screenshot 2');
+});
+test('personalised lowercase PNG filename is consistent in export, both screenshots, upload and submission',()=>{
+ const filename='vorname-nachname-mindmap-dateien-1a.png';
+ for(const name of [file,'1a-dgb/'+slug+'-OneNote.html','1a-dgb/'+slug+'-OneNote-EN.html']){
+  const s=read(name);expect(s.split(filename).length-1).toBe(name===file?10:5);
+  expect(s).not.toMatch(/Mindmap-Dateien-1A\.png/);
+ }
+ expect(section('dateien')).toContain('Ersetze vorname und nachname durch deinen Namen');
+ expect(section('dateien','en')).toContain('your own first and last name');
 });
 test('all resources and anchors resolve; native copy dimensions match all PNG derivatives; copies are static',()=>{
  const names=[file,'1a-dgb/'+slug+'-OneNote.html','1a-dgb/'+slug+'-OneNote-EN.html'];
