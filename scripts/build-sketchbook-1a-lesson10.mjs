@@ -41,17 +41,17 @@ if(de)return `
   <details><summary>So sieht „New Sketch“ aus</summary>
     ${figure('neues-bild.png','Offizieller Sketchbook-Screenshot: New Sketch, Querformat-Vorschau und Create','Beispiel auf Englisch: Das Blatt liegt quer. Unten steht <strong>Create</strong>. Bild antippen = größer.',copy)}
   </details>
-  <h3>2. Pencil oder Finger?</h3>
-  <p class="finger"><strong>Kein Pencil dabei?</strong> Schreibe mit dem Finger. Lass den <strong>Stiftmodus ausgeschaltet</strong>.</p>
-  <details class="pencil-help" open><summary>Mit Apple Pencil: Stiftmodus einschalten</summary>
+  <h3>2. iPad-Stift oder Finger?</h3>
+  <p class="finger"><strong>Kein iPad-Stift dabei?</strong> Schreibe mit dem Finger. Lass den <strong>Stiftmodus ausgeschaltet</strong>.</p>
+  <details class="pencil-help" open><summary>Mit iPad-Stift: Stiftmodus einschalten</summary>
     <ol>
       <li>Öffne <strong>in Sketchbook</strong> das Menü ${menu} → <strong>Einstellungen / Settings</strong> ${settings} (Preferences).</li>
-      <li>Wähle <strong>Stift</strong> (Pen Connection) → <strong>Apple Pencil</strong>.</li>
+      <li>Wähle <strong>Stift</strong> (Pen Connection) → <strong>Apple Pencil</strong>. Auch dein iPad-Stift heißt dort so.</li>
       <li>Schalte <strong>Stiftmodus / Pen Mode</strong> ein. Lass <strong>Mehrfinger-Gesten</strong> (Enable Multi-touch Gestures) eingeschaltet.</li>
       <li>Gehe mit <strong>Fertig / Done</strong> zurück zum Blatt.</li>
     </ol>
-    <p><strong>Pencil:</strong> schreiben. <strong>Finger:</strong> Werkzeuge wählen; mit zwei Fingern das Blatt bewegen oder zoomen. Finger zeichnen dann nicht.</p>
-    <p>Deine Menüs sehen anders aus oder der Pencil schreibt nicht? Melde dich. Nicht die App zurücksetzen.</p>
+    <p><strong>Stift:</strong> schreiben &amp; skizzieren/malen. <strong>Finger:</strong> Werkzeuge wählen; mit zwei Fingern das Blatt bewegen oder zoomen. Finger zeichnen dann nicht.</p>
+    <p>Deine Menüs sehen anders aus oder der Stift schreibt nicht? Melde dich. Nicht die App zurücksetzen.</p>
   </details>
   <h3>3. Schreibe mit der Hand auf dein Blatt</h3>
   <p>Wähle links einen Stift. Schreibe mit deinem <strong>Pencil</strong> oder deinem <strong>Finger</strong>:</p>
@@ -78,7 +78,6 @@ if(de)return `
   </ol>
   <p><strong>Das Bild unten ist nur ein Beispiel.</strong> Nicht abzeichnen. Deine Mindmap darf ganz anders aussehen.</p>
   ${figure('mindmap-beispiel.png','Von der Lehrperson bereitgestellte Beispiel-Mindmap: iPad, Dateien-App, OneDrive und Schulcomputer mit Z-Laufwerk','Beispiel aus der anderen Gruppe. <strong>Zeichne deine eigene Lösung.</strong> Antippen = größer.',copy)}
-  <p class="example-note">Den USA-Satz aus dem Beispiel übernehmen wir nicht: Wo unser Schul-OneDrive Daten speichert, ist hier nicht geprüft.</p>
   <p><strong>Dateien</strong> zeigt verschiedene Orte. <strong>OneDrive Schule</strong> nutzt dein Microsoft-Schulkonto. <strong>Z:</strong> ist ein anderer Schul-Speicherort.</p>
   <p>Eine Datei auf dem iPad oder in Z: landet <strong>nicht automatisch</strong> in OneDrive. Das testen wir mit deinem Bild.</p>
 </section>
@@ -88,22 +87,36 @@ if(de)return `
     <li>Sichere dein Original: Menü → <strong>Galerie / Gallery</strong>. Wenn gefragt: <strong>Speichern</strong>. Öffne deine Zeichnung wieder.</li>
     <li>Wähle im Menü <strong>Teilen/Exportieren → In Dateien exportieren</strong> (Share/Export → Export to Files).</li>
     <li>Wähle <strong>PNG</strong>. Nenne das Bild <strong>Mindmap-Dateien-1A.png</strong>.</li>
-    <li>Wähle einen erlaubten Ordner, möglichst <strong>Auf meinem iPad → DGB-Datei-Test</strong>. Fehlt er? Frage nach dem erlaubten Ort.</li>
-    <li>Öffne <strong>Dateien</strong>. Finde das PNG und öffne es. Zeige: <strong>Ort → Ordner → Dateiname</strong>.</li>
+    <li>Öffne <strong>Auf meinem iPad → DGB</strong>. Ordner schon da? Nutze ihn. Sonst lege einen Ordner <strong>DGB</strong> an.</li>
+    <li>Speichere das PNG dort. Öffne es in <strong>Dateien</strong>. Sind Titel und Mindmap da? Die Probe-Linien sollen ausgeblendet sein.</li>
   </ol>
   <p><strong>Keine alte Datei ersetzen.</strong> Gibt es den Namen schon? Frage zuerst. Lass die Endung <strong>.png</strong> stehen.</p>
-  <p class="proof"><strong>Prüfe:</strong> Sind dein Titel und die Mindmap sichtbar? Die Probe-Linien sollen ausgeblendet sein.</p>
+  <p>„Auf meinem iPad“ fehlt oder ist gesperrt? Melde dich. <strong>OneDrive in der Dateien-App ist kein lokaler Speicherort.</strong></p>
+  <h3>Screenshot 1 · Auf meinem iPad</h3>
+  <ol>
+    <li>Gehe zum Ordner <strong>DGB</strong> zurück. Dein Bild mit dem Namen <strong>Mindmap-Dateien-1A.png</strong> muss sichtbar sein.</li>
+    <li>Zeige auch den Ort <strong>Auf meinem iPad</strong> und den Ordner <strong>DGB</strong>: etwa in der Seitenleiste oder im Pfad.</li>
+    <li>Mache einen <strong>Screenshot</strong>. Sichere ihn in <strong>Fotos</strong>.</li>
+  </ol>
+  <details><summary>Ort zeigen und Screenshot machen</summary><p>Zeige Dateien kurz im Vollbild. Blende die Seitenleiste ein. Du kannst auch die Datei gedrückt halten und <strong>Informationen</strong> öffnen.</p><p>Der Ort ist noch unklar? Frage nach Hilfe. Ein Bild der geöffneten Mindmap allein zeigt den Speicherort nicht.</p><p><strong>Screenshot:</strong> obere Taste + eine Lautstärketaste kurz gleichzeitig drücken. Mit Home-Taste: Home + obere Taste.</p></details>
   <p>Das <strong>PNG</strong> ist ein flaches Bild. Dein Original mit Ebenen bleibt in Sketchbook. „Downloads“ allein sagt noch nicht, wo die Datei liegt.</p>
 </section>
 <section class="lesson-step" id="onedrive-de">
   <h2>3 · Eine Kopie in dein Schul-OneDrive</h2>
   <ol>
     <li>Öffne <strong>OneDrive</strong>. Prüfe noch einmal: <strong>dein Microsoft-Schulkonto</strong>?</li>
-    <li>Öffne deine eigenen Dateien. Lege den Ordner <strong>DGB-Datei-Test</strong> an oder nutze ihn, wenn er schon da ist.</li>
+    <li>Öffne in deinem Schul-OneDrive den Ordner <strong>DGB</strong>. Schon da? Nutze ihn. Sonst lege <strong>DGB</strong> an.</li>
     <li>Tippe auf <strong>+ → Hochladen → Dateien / Durchsuchen</strong>. Wähle dein <strong>Mindmap-Dateien-1A.png</strong>.</li>
     <li>Warte, bis das Hochladen fertig ist. Öffne das Bild in OneDrive. Prüfe Titel, Inhalt und Ordner.</li>
   </ol>
-  <p class="proof"><strong>Zeige:</strong> Die Datei in Dateien und die hochgeladene Kopie in OneDrive. Ein kleines Vorschaubild allein reicht nicht.</p>
+  <p class="proof"><strong>Prüfe:</strong> Ein kleines Vorschaubild allein reicht nicht. Öffne die hochgeladene Kopie und prüfe den Inhalt.</p>
+  <h3>Screenshot 2 · Schul-OneDrive</h3>
+  <ol>
+    <li>Gehe in <strong>OneDrive → DGB</strong> zurück. <strong>Mindmap-Dateien-1A.png</strong> muss sichtbar sein.</li>
+    <li><strong>OneDrive</strong> als App oder Ort und der Ordner <strong>DGB</strong> müssen erkennbar sein. Öffne dafür nicht dein Profil.</li>
+    <li>Mache den zweiten <strong>Screenshot</strong>. Sichere ihn in <strong>Fotos</strong>.</li>
+  </ol>
+  <p><strong>Auf beiden Screenshots:</strong> Keine Passwörter, Kontodaten oder privaten Nachrichten. Ort, DGB und Dateiname müssen sichtbar bleiben.</p>
   <p>Falsches Konto, fehlender Upload oder gleicher Dateiname? Melde dich. Nichts löschen, nicht abmelden und keine alte Datei ersetzen.</p>
 </section>
 <section class="lesson-step" id="zweiter-weg-de">
@@ -111,16 +124,24 @@ if(de)return `
   <p>iPad quer: <strong>diese Anleitung links</strong>, Arbeits-App rechts. Kopiere Links ins rechte Safari-Fenster, wie in Lektion 9.</p>
   <ol>
     <li>Öffne <a href="https://www.microsoft365.com/" target="_blank" rel="noopener">Microsoft 365</a> in Safari. Prüfe dein <strong>eigenes Schulkonto</strong>. Öffne dort OneDrive.</li>
-    <li>Öffne <strong>DGB-Datei-Test</strong>. Lade die Ansicht neu. Öffne deine Mindmap.</li>
+    <li>Öffne <strong>DGB</strong>. Lade die Ansicht neu. Öffne deine Mindmap.</li>
     <li>Vergleiche App und Browser. Sind Name und Inhalt gleich?</li>
     <li>Sage: <strong>„Ich habe mein Bild am iPad in zwei Ansichten gefunden.“</strong></li>
   </ol>
   <p>Ein anderer Computer wurde damit noch nicht getestet. Kein Computer da? Du musst keinen zweiten Gerätetest behaupten.</p>
 </section>
 <section class="lesson-step" id="abschluss-de">
-  <h2>Zum Schluss: Zeig es mir</h2>
-  <ul><li>Deine drei Apps sind im Dock.</li><li>Dein Titel steht auf dem Blatt.</li><li>Du zeigst das PNG in seinem Ordner und in deinem Schul-OneDrive – soweit es geklappt hat.</li><li>Du erklärst: <strong>App – Ort – Ordner – Kontoart</strong>. Sage kein Passwort.</li></ul>
-  <p><strong>Etwas fehlt?</strong> Sage, was du getestet hast und wo du Hilfe brauchst. Keine öffentliche Freigabe und keine neue Teams-Abgabe.</p>
+  <h2>Zum Schluss: In Teams abgeben</h2>
+  <p><strong>Diese drei Dateien gibst du ab:</strong></p>
+  <ul><li><strong>Deine Mindmap:</strong> die exportierte Datei <strong>Mindmap-Dateien-1A.png</strong>, nicht nur ein Screenshot davon.</li><li><strong>Screenshot 1:</strong> zeigt dein Bild in <strong>Auf meinem iPad → DGB</strong>.</li><li><strong>Screenshot 2:</strong> zeigt dein Bild in <strong>Schul-OneDrive → DGB</strong>.</li></ul>
+  <ol>
+    <li>Öffne in <strong>Teams → Aufgaben</strong> die <strong>Aufgabe, die ich nenne</strong>.</li>
+    <li>Tippe auf <strong>Arbeit hinzufügen / Anfügen</strong>. Wähle deine <strong>Mindmap-PNG aus Dateien</strong> und <strong>beide Screenshots aus Fotos</strong>.</li>
+    <li>Lass alle drei Dateien hochladen. Öffne jeden Anhang: deine eigene Mindmap und die zwei richtigen Speicherorte?</li>
+    <li>Tippe auf <strong>Abgeben</strong>. Prüfe die Bestätigung: <strong>Abgegeben</strong>.</li>
+  </ol>
+  <p><strong>Nur Anhängen reicht nicht!</strong> Nicht nur in einen Chat senden. Keine öffentliche Freigabe.</p>
+  <p>Eine Datei oder ein Screenshot fehlt? Melde dich, bevor du abgibst. Nichts erfinden.</p>
 </section>`;
 return `
 <section class="lesson-step do-now" id="do-now-a-en">
@@ -134,13 +155,13 @@ return `
   <ol><li>Open <strong>Sketchbook</strong>. Tap the menu ${menu} at the top.</li><li>Choose <strong>Neue Skizze / New Sketch</strong>. Use a <strong>landscape</strong> canvas. Tap <strong>Erstellen / Create</strong>.</li></ol>
   <p>Leave the sizes as they are. An old drawing is open? Choose <strong>Speichern / Save</strong> if asked; do not discard it.</p>
   <details><summary>This is the New Sketch screen</summary>${figure('neues-bild.png','Official Sketchbook screenshot: New Sketch, landscape preview and Create','English example: the page is landscape. <strong>Create</strong> is at the bottom. Tap the image to enlarge.',copy)}</details>
-  <h3>2. Pencil or finger?</h3><p class="finger"><strong>No Pencil today?</strong> Write with your finger. Leave <strong>Stiftmodus / Pen Mode off</strong>.</p>
-  <details class="pencil-help" open><summary>With Apple Pencil: turn on Pen Mode</summary><ol>
+  <h3>2. iPad stylus or finger?</h3><p class="finger"><strong>No iPad stylus today?</strong> Write with your finger. Leave <strong>Stiftmodus / Pen Mode off</strong>.</p>
+  <details class="pencil-help" open><summary>With an iPad stylus: turn on Pen Mode</summary><ol>
     <li><strong>In Sketchbook</strong>, open the menu ${menu} → <strong>Einstellungen / Settings</strong> ${settings} (Preferences).</li>
-    <li>Choose <strong>Stift</strong> (Pen Connection) → <strong>Apple Pencil</strong>.</li>
+    <li>Choose <strong>Stift</strong> (Pen Connection) → <strong>Apple Pencil</strong>. Your iPad stylus appears under this name too.</li>
     <li>Turn on <strong>Stiftmodus / Pen Mode</strong>. Leave <strong>Enable Multi-touch Gestures</strong> on.</li>
     <li>Return to the page with <strong>Fertig / Done</strong>.</li></ol>
-    <p><strong>Pencil:</strong> write. <strong>Fingers:</strong> select tools; use two fingers to move or zoom the canvas. Fingers no longer draw.</p><p>Different menus, or the Pencil does not write? Ask for help. Do not reset the app.</p>
+    <p><strong>Stylus:</strong> write &amp; sketch/paint. <strong>Fingers:</strong> select tools; use two fingers to move or zoom the canvas. Fingers no longer draw.</p><p>Different menus, or the stylus does not write? Ask for help. Do not reset the app.</p>
   </details>
   <h3>3. Write by hand on your page</h3><p>Choose a pen on the left. Write with your <strong>Pencil</strong> or your <strong>finger</strong>:</p>
   <ul class="write-list"><li><strong>your name</strong></li><li><strong>today’s date</strong></li><li><strong>1a</strong></li><li><strong>Mindmap - Dateien/OneDrive/Schule</strong></li></ul>
@@ -154,21 +175,25 @@ return `
   <li>Return to <strong>your drawing in Sketchbook</strong>.</li><li>Hide the <strong>practice layer</strong> with its <strong>eye icon</strong>. Keep your title visible.</li><li><strong>Put the Pencil down. Listen now.</strong> I will explain where files can live. Do not draw yet.</li><li>After the explanation, tap <strong>+</strong> for a new layer. Draw <strong>your OWN mind map</strong> with your pictures and words.</li><li>Show the locations and connections: <strong>iPad / Dateien</strong>, <strong>OneDrive</strong>, <strong>school computer / Z:</strong>. Which account do you need?</li></ol>
   <p><strong>The image below is only an example.</strong> Do not copy it. Your mind map can look completely different.</p>
   ${figure('mindmap-beispiel.png','Teacher-supplied example mind map: iPad, Files app, OneDrive and school computer with Z drive','Example from the other group. <strong>Draw your own version.</strong> Tap to enlarge.',copy)}
-  <p class="example-note">Do not copy the example’s USA statement: our school OneDrive data region has not been checked here.</p>
   <p><strong>Dateien</strong> shows different locations. <strong>School OneDrive</strong> uses your Microsoft school account. <strong>Z:</strong> is another school storage location.</p><p>A file on the iPad or in Z: does <strong>not automatically</strong> appear in OneDrive. We will test this with your image.</p></section>
 <section class="lesson-step" id="dateien-en"><h2>2 · Find your image in Dateien</h2><ol>
-  <li>Save the original: menu → <strong>Galerie / Gallery</strong>. Choose <strong>Speichern / Save</strong> if asked. Reopen your drawing.</li><li>Choose <strong>Teilen/Exportieren → In Dateien exportieren</strong> (Share/Export → Export to Files) in the menu.</li><li>Choose <strong>PNG</strong>. Name the image <strong>Mindmap-Dateien-1A.png</strong>.</li><li>Choose an allowed folder, preferably <strong>Auf meinem iPad → DGB-Datei-Test</strong>. Missing? Ask for an allowed location.</li><li>Open <strong>Dateien</strong>. Find and open the PNG. Show: <strong>location → folder → filename</strong>.</li></ol>
-  <p><strong>Do not replace an old file.</strong> If the name already exists, ask first. Keep the <strong>.png</strong> extension.</p><p class="proof"><strong>Check:</strong> are your title and mind map visible? Hide the practice lines before export.</p><p><strong>PNG</strong> is a flat image. Keep the layered original in Sketchbook. Downloads alone does not tell you the storage location.</p></section>
+  <li>Save the original: menu → <strong>Galerie / Gallery</strong>. Choose <strong>Speichern / Save</strong> if asked. Reopen your drawing.</li><li>Choose <strong>Teilen/Exportieren → In Dateien exportieren</strong> (Share/Export → Export to Files) in the menu.</li><li>Choose <strong>PNG</strong>. Name the image <strong>Mindmap-Dateien-1A.png</strong>.</li><li>Open <strong>Auf meinem iPad → DGB</strong>. Folder already there? Use it. Otherwise create <strong>DGB</strong>.</li><li>Save the PNG there. Open it in <strong>Dateien</strong>. Are title and mind map visible? Hide the practice lines before export.</li></ol>
+  <p><strong>Do not replace an old file.</strong> If the name already exists, ask first. Keep the <strong>.png</strong> extension.</p><p>Auf meinem iPad missing or blocked? Ask for help. <strong>OneDrive inside Dateien is not local storage.</strong></p>
+  <h3>Screenshot 1 · On My iPad</h3><ol><li>Return to <strong>DGB</strong>. Your image named <strong>Mindmap-Dateien-1A.png</strong> must be visible.</li><li>Also show <strong>Auf meinem iPad</strong> and <strong>DGB</strong>, for example in the sidebar or path.</li><li>Take a <strong>screenshot</strong>. Save it in <strong>Fotos</strong>.</li></ol>
+  <details><summary>Show the location and take a screenshot</summary><p>Show Dateien briefly in full screen. Open its sidebar. You can also hold the file and open <strong>Informationen</strong>.</p><p>Location still unclear? Ask for help. The opened mind map alone does not prove its location.</p><p><strong>Screenshot:</strong> briefly press the top button and a volume button together. With a Home button: Home + top button.</p></details>
+  <p><strong>PNG</strong> is a flat image. Keep the layered original in Sketchbook. Downloads alone does not tell you the storage location.</p></section>
 <section class="lesson-step" id="onedrive-en"><h2>3 · A copy in your school OneDrive</h2><ol>
-  <li>Open <strong>OneDrive</strong>. Check again: <strong>your Microsoft school account</strong>?</li><li>Open your own files. Create <strong>DGB-Datei-Test</strong>, or use it if it already exists.</li><li>Tap <strong>+ → Hochladen → Dateien / Durchsuchen</strong>. Choose your <strong>Mindmap-Dateien-1A.png</strong>.</li><li>Wait for upload to finish. Open the image in OneDrive. Check title, contents and folder.</li></ol>
-  <p class="proof"><strong>Show:</strong> the file in Dateien and the uploaded copy in OneDrive. A small thumbnail alone is not enough.</p><p>Wrong account, missing upload or duplicate name? Ask for help. Do not delete, sign out or replace old work.</p></section>
+  <li>Open <strong>OneDrive</strong>. Check again: <strong>your Microsoft school account</strong>?</li><li>Open <strong>DGB</strong> in your school OneDrive. Already there? Use it. Otherwise create <strong>DGB</strong>.</li><li>Tap <strong>+ → Hochladen → Dateien / Durchsuchen</strong>. Choose your <strong>Mindmap-Dateien-1A.png</strong>.</li><li>Wait for upload to finish. Open the image in OneDrive. Check title, contents and folder.</li></ol>
+  <p class="proof"><strong>Check:</strong> a small thumbnail alone is not enough. Open the uploaded copy and check its contents.</p>
+  <h3>Screenshot 2 · School OneDrive</h3><ol><li>Return to <strong>OneDrive → DGB</strong>. <strong>Mindmap-Dateien-1A.png</strong> must be visible.</li><li><strong>OneDrive</strong> as the app or location and folder <strong>DGB</strong> must be recognisable. Do not open your profile for this.</li><li>Take the second <strong>screenshot</strong>. Save it in <strong>Fotos</strong>.</li></ol>
+  <p><strong>Both screenshots:</strong> no passwords, account details or private messages. Keep the location, DGB and filename visible.</p><p>Wrong account, missing upload or duplicate name? Ask for help. Do not delete, sign out or replace old work.</p></section>
 <section class="lesson-step" id="zweiter-weg-en"><h2>4 · Find your image by a second route</h2><p>iPad landscape: <strong>these instructions on the left</strong>, working app on the right. Copy links into the right Safari window, as in lesson 9.</p><ol>
-  <li>Open <a href="https://www.microsoft365.com/" target="_blank" rel="noopener">Microsoft 365</a> in Safari. Check <strong>your own school account</strong>. Open OneDrive there.</li><li>Open <strong>DGB-Datei-Test</strong>. Refresh the view. Open your mind map.</li><li>Compare app and browser. Do the name and contents match?</li><li>Say: <strong>“I found my image in two views on the iPad.”</strong></li></ol>
+  <li>Open <a href="https://www.microsoft365.com/" target="_blank" rel="noopener">Microsoft 365</a> in Safari. Check <strong>your own school account</strong>. Open OneDrive there.</li><li>Open <strong>DGB</strong>. Refresh the view. Open your mind map.</li><li>Compare app and browser. Do the name and contents match?</li><li>Say: <strong>“I found my image in two views on the iPad.”</strong></li></ol>
   <p>This has not tested another computer. No computer available? You do not need to claim a second-device test.</p></section>
-<section class="lesson-step" id="abschluss-en"><h2>Finish: show me</h2><ul><li>Your three apps are in the Dock.</li><li>Your title is written on the page.</li><li>Show the PNG in its folder and in school OneDrive, as far as you managed.</li><li>Explain: <strong>app – location – folder – account type</strong>. Never say a password.</li></ul><p><strong>Something missing?</strong> Say what you tested and where you need help. No public sharing or new Teams submission.</p></section>`;
+<section class="lesson-step" id="abschluss-en"><h2>Finish: hand in through Teams</h2><p><strong>Hand in these three files:</strong></p><ul><li><strong>Your mind map:</strong> the exported <strong>Mindmap-Dateien-1A.png</strong>, not only a screenshot of it.</li><li><strong>Screenshot 1:</strong> shows your image in <strong>Auf meinem iPad → DGB</strong>.</li><li><strong>Screenshot 2:</strong> shows your image in <strong>school OneDrive → DGB</strong>.</li></ul><ol><li>Open <strong>Teams → Aufgaben</strong> and the <strong>assignment named by your teacher</strong>.</li><li>Tap <strong>Arbeit hinzufügen / Anfügen</strong>. Choose your <strong>mind map PNG from Dateien</strong> and <strong>both screenshots from Fotos</strong>.</li><li>Let all three files upload. Open each attachment: your own mind map and the two correct locations?</li><li>Tap <strong>Abgeben</strong>. Check the confirmation: <strong>Abgegeben</strong>.</li></ol><p><strong>Attaching alone is not enough!</strong> Do not send only to a chat. No public sharing.</p><p>Missing a file or screenshot? Ask for help before handing in. Do not invent evidence.</p></section>`;
 }
-function footer(l){return `<details class="sources"><summary>${l==='de'?'Bildquellen und Hilfe':'Image sources and help'}</summary><p>${l==='de'?'Mindmap-Beispiel: von der Lehrperson bereitgestellte Vorlage. Offizielle Sketchbook-Screenshots und Symbole: © Sketchbook, Inc. Für diese Anleitung proportional verkleinert; Ebenenbild zugeschnitten. Die Bilder sind Beispiele, keine Aufnahmen unserer Schul-iPads. Antippen öffnet das Original.':'Mind map example: supplied by the teacher. Official Sketchbook screenshots and icons: © Sketchbook, Inc. Proportionally resized for this lesson; layer image cropped. These are examples, not school-iPad captures. Tap to open originals.'}</p><ul><li><a href="https://help.sketchbook.com/docs/introduction-to-sketchbook#mobile">Sketchbook: Introduction (mobile)</a></li><li><a href="https://help.sketchbook.com/docs/preferences-in-sketchbook#mobile">Sketchbook: Preferences / Apple Pencil</a></li><li><a href="https://help.sketchbook.com/docs/adding-layers#mobile">Sketchbook: Neue Ebene / new layer</a></li><li><a href="https://help.sketchbook.com/docs/creating-a-canvas#mobile">Sketchbook: New Sketch</a></li><li><a href="https://help.sketchbook.com/docs/exporting-images">Sketchbook: Export</a></li><li><a href="images/sketchbook-10/SOURCES.md">${l==='de'?'Bildnachweise':'Image credits'}</a></li></ul><p>${l==='de'?'OneDrive-Anmeldung, Unt.Portal und Apple-Pencil-Menüs müssen am Schulgerät geprüft werden. Keine Käufe und keine neuen Privatkonten nötig.':'OneDrive sign-in, Unt.Portal and Apple Pencil menus need a school-device check. No purchases or new private accounts required.'}</p></details><details class="teacher"><summary>${l==='de'?'Für die Lehrperson':'For the teacher'}</summary><p>${l==='de'?'Do Now A und B stehen zuerst. Die Lernenden zeigen ihren Daumen und warten mit der Probe-Ebene auf das gemeinsame Startsignal. Danach folgen Mindmap, PNG in Dateien, OneDrive-Kopie und Browser-Test. Anmeldung, Installation und Pencil-Verbindung vorher prüfen.':'Do Now A and B come first. Pupils show thumbs up and experiment on a separate layer until the class start signal. Then: mind map, PNG in Files, OneDrive copy and browser test. Check sign-in, installation and Pencil connection beforehand.'}</p><p><a href="${slug}-OneNote${l==='en'?'-EN':''}.html">${l==='de'?'Optionale Kopieransicht (Deutsch)':'Optional copy view (English)'}</a></p></details><p><a href="index.html">← 1A</a></p>`;}
-export function build(){const dir=path.join(root,'1a-dgb');const sections=['de','en'].map(l=>`<section data-lang="${l}"><header class="site-header"><h1>${title}</h1><p>${l==='de'?'Beginne mit Do Now A und B.':'Start with Do Now A and B.'}</p></header><nav class="task-nav" aria-label="${l==='de'?'Aufgaben':'Tasks'}">${[['do-now-a','Do Now A'],['do-now-b','Do Now B'],['mindmap',l==='de'?'Gemeinsam weiter':'Continue together'],['dateien','Dateien'],['onedrive','OneDrive']].map(([id,label])=>`<a href="#${id}-${l}">${label}</a>`).join('')}</nav>${content(l)}${footer(l)}</section>`).join('\n');
+function footer(l){return `<details class="sources"><summary>${l==='de'?'Bildquellen und Hilfe':'Image sources and help'}</summary><p>${l==='de'?'Mindmap-Beispiel: von der Lehrperson bereitgestellte Vorlage. Offizielle Sketchbook-Screenshots und Symbole: © Sketchbook, Inc. Für diese Anleitung proportional verkleinert; Ebenenbild zugeschnitten. Die Bilder sind Beispiele, keine Aufnahmen unserer Schul-iPads. Antippen öffnet das Original.':'Mind map example: supplied by the teacher. Official Sketchbook screenshots and icons: © Sketchbook, Inc. Proportionally resized for this lesson; layer image cropped. These are examples, not school-iPad captures. Tap to open originals.'}</p><ul><li><a href="https://help.sketchbook.com/docs/introduction-to-sketchbook#mobile">Sketchbook: Introduction (mobile)</a></li><li><a href="https://help.sketchbook.com/docs/preferences-in-sketchbook#mobile">Sketchbook: Preferences / Apple Pencil</a></li><li><a href="https://help.sketchbook.com/docs/adding-layers#mobile">Sketchbook: Neue Ebene / new layer</a></li><li><a href="https://help.sketchbook.com/docs/creating-a-canvas#mobile">Sketchbook: New Sketch</a></li><li><a href="https://help.sketchbook.com/docs/exporting-images">Sketchbook: Export</a></li><li><a href="images/sketchbook-10/SOURCES.md">${l==='de'?'Bildnachweise':'Image credits'}</a></li></ul><p>${l==='de'?'OneDrive-Anmeldung, Unt.Portal und Apple-Pencil-Menüs müssen am Schulgerät geprüft werden. Keine Käufe und keine neuen Privatkonten nötig.':'OneDrive sign-in, Unt.Portal and Apple Pencil menus need a school-device check. No purchases or new private accounts required.'}</p></details><details class="teacher"><summary>${l==='de'?'Für die Lehrperson':'For the teacher'}</summary><p>${l==='de'?'Do Now A und B stehen zuerst. Die Lernenden zeigen ihren Daumen und warten mit der Probe-Ebene auf das gemeinsame Startsignal. Danach folgen Mindmap, PNG in Dateien, OneDrive-Kopie und Browser-Test. Am Ende werden PNG und zwei Speicherort-Screenshots in der genannten Teams-Aufgabe abgegeben. Anmeldung, Installation und Stift-Verbindung vorher prüfen.':'Do Now A and B come first. Pupils show thumbs up and experiment on a separate layer until the class start signal. Then: mind map, PNG in Files, OneDrive copy and browser test. Finally submit the PNG and two location screenshots to the teacher-named Teams assignment. Check sign-in, installation and stylus connection beforehand.'}</p><p><a href="${slug}-OneNote${l==='en'?'-EN':''}.html">${l==='de'?'Optionale Kopieransicht (Deutsch)':'Optional copy view (English)'}</a></p></details><p><a href="index.html">← 1A</a></p>`;}
+export function build(){const dir=path.join(root,'1a-dgb');const sections=['de','en'].map(l=>`<section data-lang="${l}"><header class="site-header"><h1>${title}</h1><p>${l==='de'?'Beginne mit Do Now A und B.':'Start with Do Now A and B.'}</p></header><nav class="task-nav" aria-label="${l==='de'?'Aufgaben':'Tasks'}">${[['do-now-a','Do Now A'],['do-now-b','Do Now B'],['mindmap',l==='de'?'Gemeinsam weiter':'Continue together'],['dateien','Dateien'],['onedrive','OneDrive'],['abschluss','Teams']].map(([id,label])=>`<a href="#${id}-${l}">${label}</a>`).join('')}</nav>${content(l)}${footer(l)}</section>`).join('\n');
 fs.writeFileSync(path.join(dir,slug+'.html'),`<!doctype html>\n<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title} – 1A</title><link rel="stylesheet" href="../assets/styles.css"><link rel="stylesheet" href="../assets/breadcrumbs.css"><link rel="stylesheet" href="${slug}.css"><script src="../assets/language.js" defer></script></head><body><div class="language-switch" role="group" aria-label="Sprache / Language"><button data-set-lang="de" aria-pressed="true">DE</button><button data-set-lang="en" aria-pressed="false">EN</button></div><main class="site-shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">GRG23</a> › <a href="index.html">1A</a> › 10</nav>${sections}</main></body></html>\n`);
 for(const l of ['de','en']){let s=content(l,true).replace(/<details[^>]*>/g,'<section>').replace(/<\/details>/g,'</section>').replace(/<summary>/g,'<h3>').replace(/<\/summary>/g,'</h3>').replace(/href="([^"]+)"/g,(_,v)=>`href="${new URL(v,base).href}"`).replace(/src="([^"]+)"/g,(_,v)=>`src="${new URL(v,base).href}"`).replace(/<h2>/g,'<h2 style="font-family:\'Times New Roman\',Times,serif;font-size:16pt;">').replace(/<h3>/g,'<h3 style="font-family:\'Times New Roman\',Times,serif;font-size:14pt;">');
 s=s.replace(/<h2 style="([^"]+)">Do Now A/g,'<h2 style="$1background-color:#ffff00;">Do Now A');

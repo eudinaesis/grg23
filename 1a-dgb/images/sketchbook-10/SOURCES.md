@@ -1,6 +1,6 @@
 # Images for 1A lesson 10
 
-The mind-map example (`mindmap-beispiel-original.png`) is the teacher-supplied attachment 478, published at the teacher's request. `mindmap-beispiel.png` and `mindmap-beispiel-copy.png` are proportionate 920px and 600px-wide derivatives. The original is unchanged. The lesson explicitly treats it as an example to learn from, not a tracing template, and does not adopt its unverified statement about OneDrive's data region.
+The mind-map example (`mindmap-beispiel-original.png`) is the teacher-supplied attachment 478, published at the teacher's request. `mindmap-beispiel.png` and `mindmap-beispiel-copy.png` are proportionate 920px and 600px-wide derivatives. The original is unchanged. The lesson treats it as an example to learn from, not a tracing template.
 
 Source images and interface icons: © Sketchbook, Inc., from the official Sketchbook Help documentation. Used as attributed interface examples for classroom instruction. No school-device or pupil screenshots are included. Retrieved 15 December 2026.
 

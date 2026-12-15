@@ -22,17 +22,32 @@ test('Do Now A starts both downloads before checking back and restores recognisa
  for(const v of ['Do not wait: check OneDrive next!','Then return to the downloads','normal colours','help you faster'])expect(en).toContain(v);
 });
 test('novice sketch setup includes Pencil and finger branches, handwritten exact title and a separate experiment layer with thumbs up',()=>{
- const s=section('do-now-b');for(const v of ['Neue Skizze / New Sketch','Erstellen / Create','Kein Pencil dabei?','Stiftmodus ausgeschaltet','in Sketchbook','Einstellungen / Settings','Stift','Apple Pencil','Stiftmodus / Pen Mode','Enable Multi-touch Gestures','zwei Fingern','deinen Namen','das heutige Datum','<strong>1a</strong>','Mindmap - Dateien/OneDrive/Schule','NEUE EBENE','oben auf +','blaue Umrandung','👍 Zeige mir einen Daumen nach oben','neuen Ebene','Titel bleibt darunter','gemeinsames Startsignal'])expect(s).toContain(v);
+ const s=section('do-now-b');for(const v of ['Neue Skizze / New Sketch','Erstellen / Create','Kein iPad-Stift dabei?','Stiftmodus ausgeschaltet','in Sketchbook','Einstellungen / Settings','Stift','Apple Pencil','Stiftmodus / Pen Mode','Enable Multi-touch Gestures','zwei Fingern','deinen Namen','das heutige Datum','<strong>1a</strong>','Mindmap - Dateien/OneDrive/Schule','NEUE EBENE','oben auf +','blaue Umrandung','👍 Zeige mir einen Daumen nach oben','neuen Ebene','Titel bleibt darunter','gemeinsames Startsignal'])expect(s).toContain(v);
  expect(s.indexOf('Mindmap - Dateien/OneDrive/Schule')).toBeLessThan(s.indexOf('NEUE EBENE'));
  expect(s).toContain('oberflaeche.png');expect(s).toContain('neue-ebene.png');
 });
+test('B2 names the generic iPad stylus while preserving the actual Apple Pencil settings label',()=>{
+ const s=section('do-now-b').match(/<h3>2\.[\s\S]*?(?=<h3>3\.)/)[0];
+ for(const v of ['iPad-Stift oder Finger','Mit iPad-Stift: Stiftmodus einschalten','<strong>Stift</strong> (Pen Connection) → <strong>Apple Pencil</strong>','Auch dein iPad-Stift heißt dort so','<strong>Stift:</strong> schreiben &amp; skizzieren/malen'])expect(s).toContain(v);
+ expect(s).not.toContain('Mit Apple Pencil');expect(s).not.toContain('<strong>Pencil:</strong>');
+ const en=section('do-now-b','en').match(/<h3>2\.[\s\S]*?(?=<h3>3\.)/)[0];
+ expect(en).toContain('With an iPad stylus');expect(en).toContain('<strong>Apple Pencil</strong>');expect(en).toContain('write &amp; sketch/paint');
+});
 test('first real task hides only practice layer, waits for explanation, then asks for own mind map and shows supplied example',()=>{
- const s=section('mindmap');for(const v of ['deinem Bild in Sketchbook','Übungsebene','Auge-Symbol','Dein Titel bleibt sichtbar','Pencil ablegen. Höre jetzt zu.','Zeichne noch nicht','Nach der Erklärung','deine EIGENE Mindmap','deinen Bildern und Wörtern','nur ein Beispiel','Nicht abzeichnen','mindmap-beispiel.png','USA-Satz','nicht geprüft'])expect(s).toContain(v);
+ const s=section('mindmap');for(const v of ['deinem Bild in Sketchbook','Übungsebene','Auge-Symbol','Dein Titel bleibt sichtbar','Pencil ablegen. Höre jetzt zu.','Zeichne noch nicht','Nach der Erklärung','deine EIGENE Mindmap','deinen Bildern und Wörtern','nur ein Beispiel','Nicht abzeichnen','mindmap-beispiel.png'])expect(s).toContain(v);
  expect(s.indexOf('Auge-Symbol')).toBeLessThan(s.indexOf('Höre jetzt zu'));expect(s.indexOf('Höre jetzt zu')).toBeLessThan(s.indexOf('<strong>deine EIGENE Mindmap'));
  expect(section('mindmap','en')).toContain('your OWN mind map');
+ expect(html).not.toContain('Den USA-Satz aus dem Beispiel');expect(html).not.toContain('Do not copy the example’s USA statement');
 });
-test('file journey preserves original, uses PNG and own account; only two views are claimed',()=>{
- for(const v of ['Galerie / Gallery','PNG','Mindmap-Dateien-1A.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht','zwei Ansichten','anderer Computer wurde damit noch nicht getestet','keine neue Teams-Abgabe'])expect(html).toContain(v);
+test('file journey reuses DGB folders, records two distinct storage locations and hands in three files to Teams',()=>{
+ for(const v of ['Galerie / Gallery','PNG','Mindmap-Dateien-1A.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht','zwei Ansichten','anderer Computer wurde damit noch nicht getestet'])expect(html).toContain(v);
+ expect(html).not.toContain('DGB-Datei-Test');expect(html).not.toContain('DGB-test');expect(html).not.toContain('keine neue Teams-Abgabe');
+ const local=section('dateien'),cloud=section('onedrive'),finish=section('abschluss');
+ for(const v of ['Auf meinem iPad → DGB','Ordner schon da? Nutze ihn','Sonst lege einen Ordner','Screenshot 1','Auf meinem iPad</strong> und den Ordner <strong>DGB','OneDrive in der Dateien-App ist kein lokaler Speicherort','Seitenleiste','Informationen','Fotos'])expect(local).toContain(v);
+ for(const v of ['Schul-OneDrive','Ordner <strong>DGB','Schon da? Nutze ihn','Screenshot 2','OneDrive → DGB','als App oder Ort','Öffne dafür nicht dein Profil','Keine Passwörter, Kontodaten oder privaten Nachrichten','Fotos'])expect(cloud).toContain(v);
+ for(const v of ['In Teams abgeben','Diese drei Dateien','exportierte Datei','nicht nur ein Screenshot','Screenshot 1','Screenshot 2','Teams → Aufgaben','Aufgabe, die ich nenne','Arbeit hinzufügen / Anfügen','Mindmap-PNG aus Dateien','beide Screenshots aus Fotos','alle drei Dateien','Öffne jeden Anhang','Abgeben','Abgegeben','Nur Anhängen reicht nicht','Nicht nur in einen Chat senden','bevor du abgibst'])expect(finish).toContain(v);
+ expect(html).toContain('href="#abschluss-de"');expect(section('abschluss','en')).toContain('hand in through Teams');
+ expect(section('dateien','en')).toContain('Folder already there? Use it');expect(section('onedrive','en')).toContain('Screenshot 2');
 });
 test('all resources and anchors resolve; native copy dimensions match all PNG derivatives; copies are static',()=>{
  const names=[file,'1a-dgb/'+slug+'-OneNote.html','1a-dgb/'+slug+'-OneNote-EN.html'];
