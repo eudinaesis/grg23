@@ -1,0 +1,98 @@
+[
+  {
+    "src": "mindmap-beispiel-original.png",
+    "out": "mindmap-beispiel.png",
+    "width": 920,
+    "height": 594,
+    "sourceSize": [
+      1116,
+      720
+    ]
+  },
+  {
+    "src": "mindmap-beispiel-original.png",
+    "out": "mindmap-beispiel-copy.png",
+    "width": 600,
+    "height": 387,
+    "sourceSize": [
+      1116,
+      720
+    ]
+  },
+  {
+    "src": "oberflaeche-original.jpg",
+    "out": "oberflaeche.png",
+    "width": 920,
+    "height": 639,
+    "sourceSize": [
+      2360,
+      1640
+    ]
+  },
+  {
+    "src": "oberflaeche-original.jpg",
+    "out": "oberflaeche-copy.png",
+    "width": 600,
+    "height": 417,
+    "sourceSize": [
+      2360,
+      1640
+    ]
+  },
+  {
+    "src": "ebenen-original.png",
+    "out": "neue-ebene.png",
+    "width": 550,
+    "crop": [
+      190,
+      0,
+      550,
+      400
+    ],
+    "height": 400,
+    "sourceSize": [
+      1452,
+      1026
+    ]
+  },
+  {
+    "src": "neues-bild-original.jpg",
+    "out": "neues-bild.png",
+    "width": 220,
+    "height": 450,
+    "sourceSize": [
+      462,
+      945
+    ]
+  },
+  {
+    "src": "menue.png",
+    "out": "menue-klein.png",
+    "width": 28,
+    "height": 25,
+    "sourceSize": [
+      60,
+      54
+    ]
+  },
+  {
+    "src": "einstellungen.png",
+    "out": "einstellungen-klein.png",
+    "width": 28,
+    "height": 29,
+    "sourceSize": [
+      54,
+      56
+    ]
+  },
+  {
+    "src": "plus.png",
+    "out": "plus-klein.png",
+    "width": 28,
+    "height": 28,
+    "sourceSize": [
+      60,
+      60
+    ]
+  }
+]
