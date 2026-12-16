@@ -1,0 +1,8 @@
+{
+  "event": "Wenn @greenFlag angeklickt wird\nsage [Hallo!] für (2) Sekunden",
+  "variable": "Wenn @greenFlag angeklickt wird\nsetze [Punkte v] auf (2)\nändere [Punkte v] um (3)\nsage (Punkte) für (2) Sekunden",
+  "forever": "Wenn @greenFlag angeklickt wird\nwiederhole fortlaufend\n  nächstes Kostüm\n  warte (1) Sekunden\nEnde",
+  "if": "Wenn @greenFlag angeklickt wird\nsetze [Punkte v] auf (5)\nfalls <(Punkte) > (3)>, dann\n  sage [Geschafft!] für (2) Sekunden\nEnde\nsage [Weiter!] für (2) Sekunden",
+  "until": "Wenn @greenFlag angeklickt wird\nsetze [Zahl v] auf (0)\nwiederhole bis <(Zahl) = (3)>\n  ändere [Zahl v] um (1)\n  warte (1) Sekunden\nEnde\nsage [Fertig!] für (2) Sekunden",
+  "otherwise": "Wenn @greenFlag angeklickt wird\nsetze [Punkte v] auf (2)\nfalls <(Punkte) > (3)>, dann\n  sage [Viele!] für (2) Sekunden\nsonst\n  sage [Wenige!] für (2) Sekunden\nEnde"
+}

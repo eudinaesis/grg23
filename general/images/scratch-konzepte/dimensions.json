@@ -1,0 +1,26 @@
+{
+  "event": {
+    "width": 421,
+    "height": 183
+  },
+  "variable": {
+    "width": 437,
+    "height": 327
+  },
+  "forever": {
+    "width": 304,
+    "height": 363
+  },
+  "if": {
+    "width": 491,
+    "height": 459
+  },
+  "until": {
+    "width": 443,
+    "height": 531
+  },
+  "otherwise": {
+    "width": 470,
+    "height": 507
+  }
+}
