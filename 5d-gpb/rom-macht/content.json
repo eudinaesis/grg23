@@ -345,8 +345,8 @@
         "en": "Republican Rome: institutional collapse"
       },
       "subtitle": {
-        "de": "Unser Unterrichtsweg: Mechanismen A–E → Rubikon → Gracchen",
-        "en": "Our class sequence: mechanisms A–E → Rubicon → Gracchi"
+        "de": "Mechanismen A–E → Eroberungen und Abhängigkeit → Rubikon → Gracchen",
+        "en": "Mechanisms A–E → conquests and dependence → Rubicon → Gracchi"
       },
       "pdf": "institutioneller-zusammenbruch-arbeitsblatt.pdf",
       "notice": {
@@ -439,8 +439,29 @@
           {
             "kind": "h",
             "text": {
-              "de": "4 · Gemeinsam besprochen: Caesar am Rubikon, 49 v. Chr.",
-              "en": "4 · Class discussion: Caesar at the Rubicon, 49 BCE"
+              "de": "4 · Römische Eroberungen, Ungleichheit und Abhängigkeit der Soldaten",
+              "en": "4 · Roman conquests, inequality, and soldier dependence"
+            }
+          },
+          {
+            "kind": "p",
+            "text": {
+              "de": "**Wie hing A mit C zusammen?** Lange Kriegsdienste konnten einer kleinen Bauernfamilie entscheidende Arbeitskraft entziehen: Wenn der als Soldat dienende Bauer fehlte, ließen sich Felder und Ernte schwerer bewirtschaften. Die übrige Familie musste trotzdem ihren Lebensunterhalt bestreiten. Geringere Erträge und Schulden konnten dazu führen, dass sie ihr Land verkaufen musste. Wohlhabende Grundbesitzer konnten solche Flächen kaufen und ihre Güter vergrößern; manche profitierten zugleich von Kriegsbeute und versklavter Arbeitskraft. So konnten Eroberungen den Reichtum großer Besitzer mehren, während manche Bauernfamilien landlos wurden (**A**).",
+              "en": "**How did A connect to C?** Long military absences could deprive a small farming household of essential labour: with the farmer away serving as a soldier, tending fields and bringing in the harvest became harder. The remaining family still had to support itself. Lower yields and debts could force it to sell its land. Wealthy landholders could buy these plots and expand their estates; some also benefited from war booty and enslaved labour. Conquests could thus enrich large owners while some farming families became landless (**A**)."
+            }
+          },
+          {
+            "kind": "p",
+            "text": {
+              "de": "Wer kein eigenes Land mehr hatte, konnte nach dem Militärdienst nicht einfach auf den eigenen Hof zurückkehren. Mit der zunehmenden Anwerbung landloser Männer wurde die Aussicht auf Belohnungen und eine Landzuteilung besonders wichtig. Wenn ein Feldherr solche Ansprüche politisch durchsetzen konnte, waren Soldaten für ihre spätere Existenz stärker auf ihn angewiesen (**C**). **A → C:** ungleiche Gewinne und Landverlust konnten die Abhängigkeit verstärken. Das betraf nicht alle Bauern oder Soldaten; nicht jeder Landlose ging ins Heer, und nicht jede Landkonzentration hatte dieselbe Ursache.",
+              "en": "Someone who no longer owned land could not simply return to their own farm after military service. As recruitment increasingly included landless men, prospects of rewards and a land settlement became especially important. If a commander could secure these benefits politically, soldiers depended more heavily on him for their future livelihood (**C**). **A → C:** unequal gains and loss of land could deepen dependence. This did not apply to all farmers or soldiers; not every landless person joined the army, and land concentration had more than one cause."
+            }
+          },
+          {
+            "kind": "h",
+            "text": {
+              "de": "5 · Gemeinsam besprochen: Caesar am Rubikon, 49 v. Chr.",
+              "en": "5 · Class discussion: Caesar at the Rubicon, 49 BCE"
             }
           },
           {
@@ -453,22 +474,8 @@
           {
             "kind": "p",
             "text": {
-              "de": "Unsere Fragen: Warum war das mehr als eine Flussüberquerung? Warum folgten Soldaten ihm trotz des Handelns gegen die republikanische Ordnung? Verknüpfe **A, C und D**: ungleiche Gewinne, Abhängigkeit und persönliche Macht.",
-              "en": "Our questions: why was this more than crossing a river? Why did soldiers follow him despite this challenge to republican government? Connect **A, C and D**: unequal gains, dependence and personal power."
-            }
-          },
-          {
-            "kind": "h",
-            "text": {
-              "de": "5 · Wie konnten Eroberungskriege Bauernfamilien schaden?",
-              "en": "5 · How could wars of conquest hurt farming families?"
-            }
-          },
-          {
-            "kind": "p",
-            "text": {
-              "de": "Wir haben den Mechanismus genauer besprochen: Lange Kriegsdienste konnten einer kleinen Bauernfamilie entscheidende Arbeitskraft entziehen. Ernteausfälle oder Schulden konnten den Verkauf von Land erzwingen. Große Grundbesitzer konnten zugleich von Beute, versklavter Arbeitskraft und Landkäufen profitieren. Das geschah nicht jeder Familie und erklärt nicht jede Landkonzentration.",
-              "en": "We unpacked the mechanism: long military absences could deprive a small farming household of essential labour. Poor harvests or debts could force land sales. Large landholders could meanwhile benefit from booty, enslaved labour and land purchases. This did not happen to every family and does not explain every concentration of land."
+              "de": "Unsere Fragen: Warum war das mehr als eine Flussüberquerung? Warum folgten Soldaten ihm trotz des Handelns gegen die republikanische Ordnung? Hier ging es um **C → D**: Die Abhängigkeit von einem Befehlshaber konnte persönliche Loyalität und damit seine politische Macht stärken. Mit loyalen Truppen konnte er politische Gegner unter Druck setzen und sich über Begrenzungen hinwegsetzen.",
+              "en": "Our questions: why was this more than crossing a river? Why did soldiers follow him despite this challenge to republican government? Here we focused on **C → D**: dependence on a commander could strengthen personal loyalty and thereby his political power. With loyal troops he could pressure political opponents and defy constraints."
             }
           },
           {

@@ -10,3 +10,11 @@ test('all content strings have both languages',()=>{function walk(x){if(Array.is
 test('no links to Augustus or old prompts in current pages or class index',()=>{for(const f of pages){expect(read(f)).not.toMatch(/href="(?:augustus|impulse)(?:\.html|-arbeitsblatt\.pdf)"/);}let idx=fs.readFileSync(path.join(dir,'../index.html'),'utf8');expect(idx).not.toContain('Republic and Augustus');});
 test('local resources and fragment targets exist',()=>{for(const f of pages)for(const m of read(f).matchAll(/(?:href|src)="([^"]+)"/g)){let u=m[1];if(/^https?:/.test(u))continue;let [file,hash]=u.split('#');let target=file?path.resolve(dir,file):path.join(dir,f);expect(fs.existsSync(target),`${f}: ${u}`).toBe(true);if(hash)expect(fs.readFileSync(target,'utf8')).toContain(`id="${hash}"`);}});
 test('generation is deterministic',()=>{const before=pages.map(read);execFileSync('bun',['scripts/build-rome.mjs'],{cwd:path.join(dir,'../..')});expect(pages.map(read)).toEqual(before);});
+test('land loss explains A to C before Rubicon applies C to D',()=>{
+ const blocks=data.lessons[1].pages.flat();const text=JSON.stringify(blocks);
+ const farming=blocks.findIndex(b=>b.text?.en==='4 · Roman conquests, inequality, and soldier dependence');
+ const rubicon=blocks.findIndex(b=>b.text?.en==='5 · Class discussion: Caesar at the Rubicon, 49 BCE');
+ expect(farming).toBeGreaterThan(-1);expect(rubicon).toBeGreaterThan(farming);
+ for(const term of ['A → C','C → D','Lower yields and debts','expand their estates','future livelihood','nicht jeder Landlose'])expect(text).toContain(term);
+ expect(text).not.toContain('A, C and D');
+});
