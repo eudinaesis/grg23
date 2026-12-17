@@ -1,0 +1,26 @@
+[
+  {
+    "id": "A",
+    "code": "Wenn Taste [Leertaste v] gedrückt wird\nsage [Los geht's!] für (1) Sekunden"
+  },
+  {
+    "id": "B",
+    "code": "Wenn @greenFlag angeklickt wird\nsetze [Münzen v] auf (9)\nändere [Münzen v] um (-4)\nsage (Münzen) für (1) Sekunden"
+  },
+  {
+    "id": "C",
+    "code": "Wenn @greenFlag angeklickt wird\nwiederhole fortlaufend\n  gehe (3) er Schritt\n  warte (2) Sekunden\nEnde"
+  },
+  {
+    "id": "D",
+    "code": "Wenn @greenFlag angeklickt wird\nsetze [Temperatur v] auf (12)\nfalls <(Temperatur) < (10)>, dann\n  sage [Kalt!] für (1) Sekunden\nEnde\ndrehe dich nach rechts um (15) Grad"
+  },
+  {
+    "id": "E",
+    "code": "Wenn @greenFlag angeklickt wird\nsetze [Energie v] auf (6)\nfalls <(Energie) > (6)>, dann\n  ändere [Energie v] um (2)\nsonst\n  ändere [Energie v] um (-1)\nEnde\nsage (Energie) für (1) Sekunden"
+  },
+  {
+    "id": "F",
+    "code": "Wenn @greenFlag angeklickt wird\nsetze [Vorrat v] auf (9)\nwiederhole bis <(Vorrat) < (4)>\n  ändere [Vorrat v] um (-2)\nEnde\nsage (Vorrat) für (1) Sekunden"
+  }
+]
