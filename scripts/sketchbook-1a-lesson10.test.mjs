@@ -75,4 +75,20 @@ test('all resources and anchors resolve; native copy dimensions match all PNG de
  }
  expect(read('1a-dgb/images/sketchbook-10/SOURCES.md')).toContain('Sketchbook, Inc.');
 });
+test('important portrait rescue precedes the mind map, preserves originals and shrinks pasted headings in Transform',()=>{
+ for(const l of ['de','en']){
+  const s=section('portrait-hilfe',l);
+  expect(html.indexOf(`id="portrait-hilfe-${l}"`)).toBeLessThan(html.indexOf(`id="mindmap-${l}"`));
+  expect(html).toContain(`href="#portrait-hilfe-${l}"`);
+  for(const v of ['Copy','Paste','Copy Merged','Lasso','Done'])expect(s).toContain(v);
+  expect(s.match(/<li>/g)).toHaveLength(8);
+  const copy=read('1a-dgb/'+slug+'-OneNote'+(l==='en'?'-EN':'')+'.html');
+  expect(copy).toContain(`id="portrait-hilfe-${l}"`);
+  for(const v of ['Copy','Paste','Copy Merged'])expect(copy).toContain(v);
+ }
+ const de=section('portrait-hilfe');
+ for(const v of ['WICHTIG','Hochformat','Lass viel Platz für deine Mindmap','nicht Ausschneiden','neuen Querformat-Bild','Ziehe zwei Finger zusammen','Nicht nur zoomen','nur im Transformieren-Modus','Lösche das alte Bild nicht','hat schon Äste','Stoppe und frage nach Hilfe'])expect(de).toContain(v);
+ const en=section('portrait-hilfe','en');
+ for(const v of ['IMPORTANT','Leave plenty of room','not Cut','new landscape drawing','Pinch two fingers together','only in Transform mode','Do not delete the old drawing','Already started the mind map'])expect(en).toContain(v);
+});
 test('build is deterministic',()=>{const before=read(file);build();expect(read(file)).toBe(before);});
