@@ -1,0 +1,5 @@
+[
+  "setze [Sterne v] auf (1)\nändere [Sterne v] um (2)",
+  "setze [Sterne v] auf (0)\nwiederhole (3) mal\n  ändere [Sterne v] um (1)\nEnde",
+  "setze [Sterne v] auf (3)\nfalls <(Sterne) > (2)>, dann\n  sage [Prima!] für (1) Sekunden\nEnde"
+]
