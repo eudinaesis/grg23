@@ -47,7 +47,7 @@ describe('3B TurboWarp Scratch entry guide',()=>{
  });
  test('3B uses TurboWarp, not Moodle or Scratch-account sign-in',()=>{
   expect(lesson).toContain('https://turbowarp.org/editor');expect(lesson).not.toMatch(/scratch\.mit\.edu|Moodle|DigBi-Anmeldung|Meine Kurse/i);
-  expect(lesson).not.toMatch(/\b2E\b|2e-dgb/i);expect(lesson).toContain('Ein Scratch-Konto ist nicht nötig');
+  expect(lesson.replaceAll('../2e-dgb/Scratch-Lernkarten-18-Dez.html','')).not.toMatch(/\b2E\b|2e-dgb/i);expect(lesson).toContain('Ein Scratch-Konto ist nicht nötig');
  });
  test('direct PDFs and videos replace boards; dated continuation update',()=>{
   expect(lesson).not.toMatch(/app\.fobizz\.com|Tafel öffnen|appcamp-click2-instructions/);
@@ -81,6 +81,15 @@ describe('3B TurboWarp Scratch entry guide',()=>{
    for(const lang of ['de','en'])expect([...section.matchAll(/<img\b[^>]*>/g)].some(([img])=>img.includes(`src="images/${image}"`)&&img.includes(`data-lang="${lang}"`)&&/alt="[^"]+"/.test(img))).toBe(true);
   }
   expect(lesson).not.toContain('Weitere Screenshots zum Wechsel');
+ });
+ test('optional learning cards follow the OneNote DO NOW and copy pages match',()=>{
+  const target='../2e-dgb/Scratch-Lernkarten-18-Dez.html';
+  expect(lesson).toContain(`href="${target}"`);
+  expect(lesson).toContain('Erst nach deinem DO NOW in OneNote');
+  expect(lesson).toContain('Keine Eingabe und keine zusätzliche Abgabe nötig');
+  expect(lesson).toContain('Ändere deine ursprünglichen DO-NOW-Antworten danach nicht');
+  expect(lesson.indexOf('id="bonus-lernkarte"')).toBeLessThan(lesson.indexOf('Für die gemeinsame Besprechung nach dem DO NOW'));
+  for(const suffix of ['', '-EN'])expect(read(path.join(root,`3b-dgb/Einstieg-in-Scratch-OneNote${suffix}.html`))).toContain('href="https://pnorthup.me/grg23/2e-dgb/Scratch-Lernkarten-18-Dez.html"');
  });
  test('all internal href/src references and anchors resolve',()=>{assertLocalLinks(page,lesson);assertLocalLinks(guide,saving);});
 });
