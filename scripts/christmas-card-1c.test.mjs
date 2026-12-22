@@ -11,7 +11,7 @@ test('lesson follows permission -> download -> import -> design -> export -> ema
  for(const n of names){const h=read(n);for(const t of ['Pixabay','CC0','CC BY','Wilfredo Rodríguez','New from Image','Import Image','Text Tool','Export to Files','PNG','JPG','Outlook','Attach file','1c-weihnachtskarte-vorname.png','Gesendet'])expect(h).toContain(t);expect(h).toContain('https://creativecommons.org/publicdomain/zero/1.0/');expect(h).toMatch(/Pixabay Content License|Pixabay-Inhaltslizenz/);}
 });
 test('specific CC0 evidence, local download and safe account/address fallbacks',()=>{
- for(const n of names){const h=read(n);expect(h).toContain('Snow-covered_park_at_night_in_Quebec_City.jpg');expect(h).toContain('images/christmas-card/winter-park-cc0.jpg');expect(h).toContain('download="winterbild.jpg"');expect(h).toMatch(/nicht Creative Commons|not Creative Commons/);expect(h).toMatch(/Kein Konto erstellen|Do not create an account/);expect(h).toMatch(/Entwurf|draft/);expect(h).toMatch(/Nicht raten|Do not guess/);expect(h).toMatch(/keine private E-Mail-Adresse|no private email address/);expect(h).toMatch(/nicht nur einen iCloud-Link|not just an iCloud link/);}
+ for(const n of names){const h=read(n);expect(h).toContain('Snow-covered_park_at_night_in_Quebec_City.jpg');expect(h).toContain('images/christmas-card/winter-park-cc0.jpg');expect(h).toContain('download="winterbild.jpg"');expect(h).toMatch(/kein Konto erstellen|Do not buy anything or create an account/);expect(h).toMatch(/Entwurf|draft/);expect(h).toMatch(/Nicht raten|Do not guess/);expect(h).toMatch(/keine private E-Mail-Adresse|no private email address/);expect(h).toMatch(/nicht nur einen iCloud-Link|not just an iCloud link/);}
 });
 test('copy pages match pupil content apart from heading styles and editable whitespace',()=>{
  const h=read(names[0]);const normalize=s=>s.replace(/<p>&nbsp;<\/p>/g,'').replace(/ style="font-family:[^"]*"/g,'');
@@ -32,7 +32,7 @@ test('Pixabay search is default, optional cookies rejected, free licence allowed
  for(const n of names){const h=read(n);
  expect(h).not.toContain('Quick start:');expect(h).not.toContain('Schnellstart:');
  expect(h).toMatch(/dein eigenes Bild|your own picture/);expect(h).toMatch(/Ablehnen \/ Alle ablehnen|Reject \/ Reject all/);
- expect(h).toMatch(/Pixabay-Lizenz ist für deine Karte heute erlaubt|free Pixabay licence is fine for today/);
+ expect(h).toMatch(/Dann ist es für deine Karte erlaubt|Then you may use it for your card/);
  expect(h).toMatch(/Bildnachweis freiwillig, aber gute Übung|Credit is optional under the Pixabay Content License, but good practice/);
  expect(h).toMatch(/Ersatzbild: nur wenn|Fallback: only if/);
  expect(h.indexOf('https://pixabay.com/images/search/christmas/')).toBeLessThan(h.indexOf('winter-park-cc0-preview.png'));
@@ -44,4 +44,9 @@ test('Pixabay search is default, optional cookies rejected, free licence allowed
 
 test('fallback is a non-religious winter landscape with current source and credit',()=>{
  for(const name of names){const h=read(name);expect(h).toContain('winter-park-cc0-preview.png');expect(h).toContain('Wilfredo Rodríguez (Wilfredor)');expect(h).toContain('Snow-covered_park_at_night_in_Quebec_City.jpg');expect(h).toMatch(/ohne religiöse Motive|no religious themes/);expect(h).not.toContain('teadrinker');expect(h).not.toContain('pixabay-angels');expect(h).not.toContain('Engel-Foto');expect(h).not.toContain('angel photo');expect(h).not.toContain('1852827');expect(h).toContain('width="600" height="372" style="width:600px;height:372px;"');}
+});
+
+test('pupil instructions stay short in both languages',()=>{
+ const words=s=>s.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').trim().split(/\s+/).filter(Boolean);
+ for(const name of names.slice(1)){const body=read(name).match(/<body[^>]*>([\s\S]*?)<\/body>/)[1];expect(words(body).length).toBeLessThan(500);for(const [,item] of body.matchAll(/<li>([\s\S]*?)<\/li>/g))expect(words(item).length).toBeLessThanOrEqual(45);}
 });
