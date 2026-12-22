@@ -1,0 +1,29 @@
+import {test,expect} from 'bun:test';import fs from 'node:fs';import path from 'node:path';
+const root=path.resolve(import.meta.dir,'..'),dir=path.join(root,'1c-dgb'),read=n=>fs.readFileSync(path.join(dir,n),'utf8');
+const names=['weihnachtskarte-22dez.html','weihnachtskarte-22dez-OneNote.html','weihnachtskarte-22dez-OneNote-EN.html'];
+test('1C registers dated lesson 6, both language versions and OneNote links',()=>{
+ const index=read('index.html');expect(index.match(/href="weihnachtskarte-22dez.html"/g)?.length).toBe(1);expect(index).toContain('6. (22. Dez.)');
+ const h=read(names[0]);for(const l of ['de','en'])expect(h).toContain('section data-lang="'+l+'"');for(const copy of names.slice(1))expect(h).toContain('href="'+copy+'"');
+ for(const name of names)expect(read(name)).toContain('(22. Dez.)');
+});
+test('lesson follows permission -> download -> import -> design -> export -> email',()=>{
+ const h=read(names[0]);for(const lang of ['de','en']){const part=h.match(new RegExp('<section data-lang="'+lang+'">([\\s\\S]*?)</section>'))[1];let pos=-1;for(const id of ['bild','download','sketchbook','gestalten','export','outlook']){const current=part.indexOf('id="'+id+'-'+lang+'"');expect(current).toBeGreaterThan(pos);pos=current;}}
+ for(const n of names){const h=read(n);for(const t of ['Pixabay','CC0','CC BY','Pixabay Content License','teadrinker','New from Image','Import Image','Text Tool','Export to Files','PNG','JPG','Outlook','Attach file','1c-weihnachtskarte-vorname.png','Gesendet'])expect(h).toContain(t);expect(h).toContain('https://creativecommons.org/publicdomain/zero/1.0/');}
+});
+test('specific CC0 evidence, local download and safe account/address fallbacks',()=>{
+ for(const n of names){const h=read(n);expect(h).toContain('Decoration_Christmas_Toy_Sculpture_Angel_Festival_1172312.jpg');expect(h).toContain('images/christmas-card/pixabay-angels-cc0.jpg');expect(h).toContain('download="winterbild.jpg"');expect(h).toMatch(/nicht<\/strong> Creative Commons|not<\/strong> Creative Commons/);expect(h).toMatch(/Kein Konto erstellen|Do not create an account/);expect(h).toMatch(/Entwurf|draft/);expect(h).toMatch(/Nicht raten|Do not guess/);expect(h).toMatch(/keine private E-Mail-Adresse|no private email address/);expect(h).toMatch(/nicht nur einen iCloud-Link|not just an iCloud link/);}
+});
+test('copy pages match pupil content apart from heading styles and editable whitespace',()=>{
+ const h=read(names[0]);const normalize=s=>s.replace(/<p>&nbsp;<\/p>/g,'').replace(/ style="font-family:[^"]*"/g,'');
+ for(const [lang,name] of [['de',names[1]],['en',names[2]]]){const section=h.match(new RegExp('<section data-lang="'+lang+'">([\\s\\S]*?)</section>'))[1];const copy=read(name);expect(copy).toContain('html lang="'+lang+'"');expect(normalize(copy)).toContain(normalize(section));expect(copy).not.toContain('<script');expect(copy).not.toContain('<link');expect(copy).toContain('<p>&nbsp;</p>'.repeat(16));}
+});
+test('every local link/resource resolves and copy links survive pasting',()=>{
+ for(const n of names)for(const [,url] of read(n).matchAll(/(?:href|src)="([^"]+)"/g)){
+ if(url.startsWith('https://pnorthup.me/grg23/'))expect(fs.existsSync(path.join(root,url.split('/grg23/')[1]))).toBe(true);
+ else if(!url.startsWith('https:'))expect(fs.existsSync(path.resolve(dir,url))).toBe(true);
+ if(n.includes('OneNote'))expect(url).toStartWith('https:');
+ }
+});
+test('all 1C password titles have revised dates and 1D remains unchanged',()=>{
+ for(const n of fs.readdirSync(dir).filter(n=>n.startsWith('ipad-password-manager')&&n.endsWith('.html'))){expect(read(n)).toContain('(11./15./18. Dez., passwords)');expect(read(n)).not.toContain('(11. Dez., passwords)');expect(fs.readFileSync(path.join(root,'1d-dgb',n),'utf8')).toContain('(11. Dez., passwords)');}
+});

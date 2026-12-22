@@ -86,8 +86,8 @@ test('A4 includes the numbered Markup screenshot in web and copy versions',()=>{
 
 test('dated headings and direct OneNote task links',()=>{
  for(const f of fs.readdirSync(dir).filter(f=>f.startsWith('ipad-password-manager')&&f.endsWith('.html'))){
- const h=read(f);expect(h).toContain('<title>(11. Dez., passwords) ');
- for(const m of h.matchAll(/<h1(?: [^>]*)?>([^<]*)/g))expect(m[1]).toStartWith('(11. Dez., passwords) ');
+ const h=read(f);expect(h).toContain('<title>(11./15./18. Dez., passwords) ');
+ for(const m of h.matchAll(/<h1(?: [^>]*)?>([^<]*)/g))expect(m[1]).toStartWith('(11./15./18. Dez., passwords) ');
  }
  const h=read('ipad-password-manager.html');for(let i=1;i<=5;i++)for(const suffix of ['','-EN'])expect(h).toContain('href="ipad-password-manager-A'+i+'-OneNote'+suffix+'.html"');
 });
