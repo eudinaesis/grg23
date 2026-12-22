@@ -8,10 +8,10 @@ test('1C registers dated lesson 6, both language versions and OneNote links',()=
 });
 test('lesson follows permission -> download -> import -> design -> export -> email',()=>{
  const h=read(names[0]);for(const lang of ['de','en']){const part=h.match(new RegExp('<section data-lang="'+lang+'">([\\s\\S]*?)</section>'))[1];let pos=-1;for(const id of ['bild','download','sketchbook','gestalten','export','outlook']){const current=part.indexOf('id="'+id+'-'+lang+'"');expect(current).toBeGreaterThan(pos);pos=current;}}
- for(const n of names){const h=read(n);for(const t of ['Pixabay','CC0','CC BY','Pixabay Content License','teadrinker','New from Image','Import Image','Text Tool','Export to Files','PNG','JPG','Outlook','Attach file','1c-weihnachtskarte-vorname.png','Gesendet'])expect(h).toContain(t);expect(h).toContain('https://creativecommons.org/publicdomain/zero/1.0/');}
+ for(const n of names){const h=read(n);for(const t of ['Pixabay','CC0','CC BY','teadrinker','New from Image','Import Image','Text Tool','Export to Files','PNG','JPG','Outlook','Attach file','1c-weihnachtskarte-vorname.png','Gesendet'])expect(h).toContain(t);expect(h).toContain('https://creativecommons.org/publicdomain/zero/1.0/');expect(h).toMatch(/Pixabay Content License|Pixabay-Inhaltslizenz/);}
 });
 test('specific CC0 evidence, local download and safe account/address fallbacks',()=>{
- for(const n of names){const h=read(n);expect(h).toContain('Decoration_Christmas_Toy_Sculpture_Angel_Festival_1172312.jpg');expect(h).toContain('images/christmas-card/pixabay-angels-cc0.jpg');expect(h).toContain('download="winterbild.jpg"');expect(h).toMatch(/nicht<\/strong> Creative Commons|not<\/strong> Creative Commons/);expect(h).toMatch(/Kein Konto erstellen|Do not create an account/);expect(h).toMatch(/Entwurf|draft/);expect(h).toMatch(/Nicht raten|Do not guess/);expect(h).toMatch(/keine private E-Mail-Adresse|no private email address/);expect(h).toMatch(/nicht nur einen iCloud-Link|not just an iCloud link/);}
+ for(const n of names){const h=read(n);expect(h).toContain('Decoration_Christmas_Toy_Sculpture_Angel_Festival_1172312.jpg');expect(h).toContain('images/christmas-card/pixabay-angels-cc0.jpg');expect(h).toContain('download="winterbild.jpg"');expect(h).toMatch(/nicht Creative Commons|not Creative Commons/);expect(h).toMatch(/Kein Konto erstellen|Do not create an account/);expect(h).toMatch(/Entwurf|draft/);expect(h).toMatch(/Nicht raten|Do not guess/);expect(h).toMatch(/keine private E-Mail-Adresse|no private email address/);expect(h).toMatch(/nicht nur einen iCloud-Link|not just an iCloud link/);}
 });
 test('copy pages match pupil content apart from heading styles and editable whitespace',()=>{
  const h=read(names[0]);const normalize=s=>s.replace(/<p>&nbsp;<\/p>/g,'').replace(/ style="font-family:[^"]*"/g,'');
@@ -26,4 +26,18 @@ test('every local link/resource resolves and copy links survive pasting',()=>{
 });
 test('all 1C password titles have revised dates and 1D remains unchanged',()=>{
  for(const n of fs.readdirSync(dir).filter(n=>n.startsWith('ipad-password-manager')&&n.endsWith('.html'))){expect(read(n)).toContain('(11./15./18. Dez., passwords)');expect(read(n)).not.toContain('(11. Dez., passwords)');expect(fs.readFileSync(path.join(root,'1d-dgb',n),'utf8')).toContain('(11. Dez., passwords)');}
+});
+
+test('Pixabay search is default, optional cookies rejected, free licence allowed and credit optional',()=>{
+ for(const n of names){const h=read(n);
+ expect(h).not.toContain('Quick start:');expect(h).not.toContain('Schnellstart:');
+ expect(h).toMatch(/dein eigenes Bild|your own picture/);expect(h).toMatch(/Ablehnen \/ Alle ablehnen|Reject \/ Reject all/);
+ expect(h).toMatch(/Pixabay-Lizenz ist für deine Karte heute erlaubt|free Pixabay licence is fine for today/);
+ expect(h).toMatch(/Bildnachweis freiwillig, aber gute Übung|Credit is optional under the Pixabay Content License, but good practice/);
+ expect(h).toMatch(/Ersatzbild: nur wenn|Fallback: only if/);
+ expect(h.indexOf('https://pixabay.com/images/search/christmas/')).toBeLessThan(h.indexOf('pixabay-angels-cc0-preview.png'));
+ expect(h).not.toContain('For this task, use an image clearly marked');
+ expect(h).not.toContain('Für diese Aufgabe: Nimm ein klar als');
+ expect(h).toContain(n.endsWith('-EN.html')?'pixabay-licence-en.png':'pixabay-licence-de.png');
+ }
 });
