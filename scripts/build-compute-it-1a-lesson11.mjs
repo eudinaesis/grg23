@@ -14,14 +14,16 @@ export function content(l){const de=l==='de';return de?`
 <p><span style="background-color:#ffff00;"><strong>Dein Ziel:</strong> Erst Lektion 10 fertig machen. Dann Programme Schritt für Schritt ausführen und deinen Spielstand zeigen.</span></p>
 <section class="lesson-step" id="fertig-de">
   <h2>1 · Zuerst Lektion 10 fertig machen</h2>
-  <p><a href="sketchbook-dateien-onedrive.html#dateien-de"><strong>Hier bei Schritt 2: Export und Dateien starten →</strong></a></p>
+  <p><a href="sketchbook-dateien-onedrive.html#dateien-de"><strong>Nur bei Bedarf: Ausführliche Anleitung ab Schritt 2 (Export und Dateien) →</strong></a></p>
+  <p>Die Übersicht steht auch unten. Klicke nur für ausführliche Schritte auf den Link.</p>
   <p>Arbeite an <strong>deiner vorhandenen Mindmap</strong> weiter. Kein neues Blatt. Mindmap noch nicht fertig? Ergänze zuerst die fehlenden Teile.</p>
   <ol>
-    <li>Exportiere deine Mindmap als <strong>vorname-nachname-mindmap-dateien-1a.png</strong>. Nutze deinen eigenen Namen. Öffne die PNG in <strong>Auf meinem iPad → DGB</strong>. Das Original mit Ebenen bleibt in Sketchbook.</li>
-    <li>Lade dieselbe PNG in <strong>dein Schul-OneDrive → DGB</strong> hoch. Nutze dein Microsoft-Schulkonto. Vorhandene DGB-Ordner weiterverwenden.</li>
+    <li>Exportiere deine Mindmap als <strong>vorname-nachname-mindmap-dateien-1a.png</strong>. Nutze deinen eigenen Namen. Speichere die PNG direkt in <strong>Auf meinem iPad</strong>, nicht in einem Unterordner. Öffne sie zur Kontrolle. Das Original mit Ebenen bleibt in Sketchbook.</li>
+    <li>Lade dieselbe PNG in <strong>dein Schul-OneDrive → DGB</strong> hoch. Nutze dein Microsoft-Schulkonto. Nutze den vorhandenen DGB-Ordner in OneDrive.</li>
     <li>Mache die <strong>zwei Speicherort-Screenshots</strong> aus Lektion 10: einmal Auf meinem iPad, einmal Schul-OneDrive.</li>
     <li>Gib in der <strong>Teams-Aufgabe zu Lektion 10</strong> die echte PNG und beide Screenshots ab. Prüfe <strong>Abgegeben</strong>.</li>
   </ol>
+  <p>Die lokale Kopie ist nur für diese Übung. <strong>Künftig speicherst du deine Dateien in OneDrive → DGB.</strong></p>
   <p><strong>Schon erledigt und abgegeben?</strong> Dann weiter mit Compute-it. Den Browser-Bonus aus Lektion 10 kannst du zusätzlich machen; er ist freiwillig.</p>
 </section>
 <section class="lesson-step" id="compute-de">
@@ -66,14 +68,16 @@ export function content(l){const de=l==='de';return de?`
 <p><span style="background-color:#ffff00;"><strong>Your goal:</strong> Finish lesson 10 first. Then carry out programs step by step and show your game progress.</span></p>
 <section class="lesson-step" id="fertig-en">
   <h2>1 · Finish lesson 10 first</h2>
-  <p><a href="sketchbook-dateien-onedrive.html#dateien-en"><strong>Start here at step 2: export and Dateien →</strong></a></p>
+  <p><a href="sketchbook-dateien-onedrive.html#dateien-en"><strong>Only if you need detailed steps: export and Dateien instructions →</strong></a></p>
+  <p>The overview is also listed below. You only need the link for detailed step-by-step directions.</p>
   <p>Continue <strong>your existing mind map</strong>. No new canvas. Mind map unfinished? Add the missing parts first.</p>
   <ol>
-    <li>Export your mind map as <strong>vorname-nachname-mindmap-dateien-1a.png</strong>. Use your own name. Open the PNG in <strong>Auf meinem iPad → DGB</strong>. Keep the layered original in Sketchbook.</li>
-    <li>Upload the same PNG to <strong>your school OneDrive → DGB</strong>. Use your Microsoft school account. Reuse existing DGB folders.</li>
+    <li>Export your mind map as <strong>vorname-nachname-mindmap-dateien-1a.png</strong>. Use your own name. Save the PNG directly in <strong>Auf meinem iPad</strong>, not inside a subfolder. Open it to check it. Keep the layered original in Sketchbook.</li>
+    <li>Upload the same PNG to <strong>your school OneDrive → DGB</strong>. Use your Microsoft school account. Reuse the existing DGB folder in OneDrive.</li>
     <li>Take the <strong>two storage-location screenshots</strong> from lesson 10: one On My iPad, one in school OneDrive.</li>
     <li>Hand in the actual PNG and both screenshots in the <strong>Teams assignment for lesson 10</strong>. Check for <strong>Abgegeben</strong>.</li>
   </ol>
+  <p>The local copy is only for this exercise. <strong>For future work, save your files in OneDrive → DGB.</strong></p>
   <p><strong>Already done and handed in?</strong> Continue with Compute-it. You can also try lesson 10’s browser bonus; it is optional.</p>
 </section>
 <section class="lesson-step" id="compute-en">

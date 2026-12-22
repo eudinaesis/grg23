@@ -39,15 +39,18 @@ test('first real task hides only practice layer, waits for explanation, then ask
  expect(section('mindmap','en')).toContain('your OWN mind map');
  expect(html).not.toContain('Den USA-Satz aus dem Beispiel');expect(html).not.toContain('Do not copy the example’s USA statement');
 });
-test('file journey reuses DGB folders, records two distinct storage locations and hands in three files to Teams',()=>{
+test('file journey saves in local root, reuses cloud DGB, records two distinct storage locations and hands in three files to Teams',()=>{
  for(const v of ['Galerie / Gallery','PNG','vorname-nachname-mindmap-dateien-1a.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht'])expect(html).toContain(v);
  expect(html).not.toContain('DGB-Datei-Test');expect(html).not.toContain('DGB-test');expect(html).not.toContain('keine neue Teams-Abgabe');
  const local=section('dateien'),cloud=section('onedrive'),finish=section('abschluss');
- for(const v of ['Auf meinem iPad → DGB','Ordner schon da? Nutze ihn','Sonst lege einen Ordner','Screenshot 1','Auf meinem iPad</strong> und den Ordner <strong>DGB','OneDrive in der Dateien-App ist kein lokaler Speicherort','Seitenleiste','Informationen','Fotos'])expect(local).toContain(v);
+ for(const v of ['Auf meinem iPad','nicht in einem Unterordner','Lege hier keinen DGB-Ordner an','Screenshot 1','Künftig speicherst du deine Dateien in OneDrive → DGB','OneDrive in der Dateien-App ist kein lokaler Speicherort','Seitenleiste','Informationen','Fotos'])expect(local).toContain(v);
  for(const v of ['Schul-OneDrive','Ordner <strong>DGB','Schon da? Nutze ihn','Screenshot 2','OneDrive → DGB','als App oder Ort','Öffne dafür nicht dein Profil','Keine Passwörter, Kontodaten oder privaten Nachrichten','Fotos'])expect(cloud).toContain(v);
  for(const v of ['In Teams abgeben','Diese drei Dateien','exportierte Datei','nicht nur ein Screenshot','Screenshot 1','Screenshot 2','Teams → Aufgaben','Aufgabe, die ich nenne','Arbeit hinzufügen / Anfügen','Mindmap-PNG aus Dateien','beide Screenshots aus Fotos','alle drei Dateien','Öffne jeden Anhang','Abgeben','Abgegeben','Nur Anhängen reicht nicht','Nicht nur in einen Chat senden','bevor du abgibst'])expect(finish).toContain(v);
  expect(html).toContain('href="#abschluss-de"');expect(section('abschluss','en')).toContain('hand in through Teams');
- expect(section('dateien','en')).toContain('Folder already there? Use it');expect(section('onedrive','en')).toContain('Screenshot 2');
+ expect(section('dateien','en')).toContain('not inside a subfolder');
+ expect(section('dateien','en')).toContain('Do not create a local DGB folder');
+ for(const name of [file,'1a-dgb/'+slug+'-OneNote.html','1a-dgb/'+slug+'-OneNote-EN.html'])expect(read(name)).not.toContain('Auf meinem iPad → DGB');
+ expect(finish).toContain('zeigt dein Bild direkt in <strong>Auf meinem iPad</strong>');expect(section('onedrive','en')).toContain('Screenshot 2');
 });
 test('personalised lowercase PNG filename is consistent in export, both screenshots, upload and submission',()=>{
  const filename='vorname-nachname-mindmap-dateien-1a.png';

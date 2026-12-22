@@ -14,11 +14,16 @@ test('existing mindmap finish comes first at export anchor, not a fresh DoNow or
  for(const l of ['de','en']){
   const s=content(l);expect(s).toContain(`sketchbook-dateien-onedrive.html#dateien-${l}`);
   expect(s.indexOf('id="fertig-')).toBeLessThan(s.indexOf('id="compute-'));
-  for(const term of ['vorname-nachname-mindmap-dateien-1a.png','Auf meinem iPad → DGB','Teams','Abgegeben'])expect(s).toContain(term);
+  for(const term of ['vorname-nachname-mindmap-dateien-1a.png','Auf meinem iPad','Teams','Abgegeben'])expect(s).toContain(term);
  }
  for(const term of ['Kein neues Blatt','zwei Speicherort-Screenshots','echte PNG und beide Screenshots','vorhandenen Mindmap','vorhandenen'])expect(content('de')).toContain(term);
  expect(content('de')).toContain('Browser-Bonus');expect(content('de')).toContain('freiwillig');
  expect(content('en')).toContain('No new canvas');expect(content('en')).toContain('actual PNG and both screenshots');
+});
+test('local root and optional detailed-directions link are explicit in both languages and copy views',()=>{
+ for(const f of files){const s=read(f);expect(s).not.toContain('Auf meinem iPad → DGB');expect(s).toContain('OneDrive → DGB');}
+ for(const term of ['Nur bei Bedarf: Ausführliche Anleitung','Die Übersicht steht auch unten','Klicke nur für ausführliche Schritte','nicht in einem Unterordner','Künftig speicherst du deine Dateien in OneDrive → DGB','DGB-Ordner in OneDrive'])expect(content('de')).toContain(term);
+ for(const term of ['Only if you need detailed steps','overview is also listed below','not inside a subfolder','For future work','DGB folder in OneDrive'])expect(content('en')).toContain(term);
 });
 test('Compute-it help covers reading commands and real touch swipes, not writing newcode or assumed on-screen arrows',()=>{
  for(const l of ['de','en'])expect(content(l)).toContain('https://compute-it.toxicode.fr/');
