@@ -40,17 +40,28 @@ test('first real task hides only practice layer, waits for explanation, then ask
  expect(html).not.toContain('Den USA-Satz aus dem Beispiel');expect(html).not.toContain('Do not copy the example’s USA statement');
 });
 test('file journey saves in local root, reuses cloud DGB, records two distinct storage locations and hands in three files to Teams',()=>{
- for(const v of ['Galerie / Gallery','PNG','vorname-nachname-mindmap-dateien-1a.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht'])expect(html).toContain(v);
+ for(const v of ['Galerie / Gallery','PNG','vorname-nachname-mindmap-dateien-1a.png','Keine alte Datei ersetzen','Kopieren','Ein kleines Vorschaubild allein reicht nicht'])expect(html).toContain(v);
  expect(html).not.toContain('DGB-Datei-Test');expect(html).not.toContain('DGB-test');expect(html).not.toContain('keine neue Teams-Abgabe');
  const local=section('dateien'),cloud=section('onedrive'),finish=section('abschluss');
  for(const v of ['Auf meinem iPad','nicht in einem Unterordner','Lege hier keinen DGB-Ordner an','Screenshot 1','Künftig speicherst du deine Dateien in OneDrive → DGB','OneDrive in der Dateien-App ist kein lokaler Speicherort','Seitenleiste','Informationen','Fotos'])expect(local).toContain(v);
- for(const v of ['Schul-OneDrive','Ordner <strong>DGB','Schon da? Nutze ihn','Screenshot 2','OneDrive → DGB','als App oder Ort','Öffne dafür nicht dein Profil','Keine Passwörter, Kontodaten oder privaten Nachrichten','Fotos'])expect(cloud).toContain(v);
+ for(const v of ['Schul-OneDrive','Bewegen','Kopieren','vorhandenen Ordner','Screenshot 2','OneDrive → DGB','OneDrive als Ort','Öffne dafür nicht dein Profil','Keine Passwörter, Kontodaten oder privaten Nachrichten','Fotos'])expect(cloud).toContain(v);
  for(const v of ['In Teams abgeben','Diese drei Dateien','exportierte Datei','nicht nur ein Screenshot','Screenshot 1','Screenshot 2','Teams → Aufgaben','Aufgabe, die ich nenne','Arbeit hinzufügen / Anfügen','Mindmap-PNG aus Dateien','beide Screenshots aus Fotos','alle drei Dateien','Öffne jeden Anhang','Abgeben','Abgegeben','Nur Anhängen reicht nicht','Nicht nur in einen Chat senden','bevor du abgibst'])expect(finish).toContain(v);
  expect(html).toContain('href="#abschluss-de"');expect(section('abschluss','en')).toContain('hand in through Teams');
  expect(section('dateien','en')).toContain('not inside a subfolder');
  expect(section('dateien','en')).toContain('Do not create a local DGB folder');
  for(const name of [file,'1a-dgb/'+slug+'-OneNote.html','1a-dgb/'+slug+'-OneNote-EN.html'])expect(read(name)).not.toContain('Auf meinem iPad → DGB');
  expect(finish).toContain('zeigt dein Bild direkt in <strong>Auf meinem iPad</strong>');expect(section('onedrive','en')).toContain('Screenshot 2');
+});
+test('part3 stays in Dateien and copies only after Move changes to Copy',()=>{
+ for(const l of ['de','en']){const c=section('onedrive',l);
+  for(const term of ['Dateien → Durchsuchen → Auf meinem iPad','Bewegen','OneDrive → DGB','Kopieren','Screenshot 2','Fotos'])expect(c).toContain(term);
+  expect(c).not.toContain('Hochladen');expect(c).not.toContain('uploaded copy');
+  expect(c.indexOf('Bewegen')).toBeLessThan(c.indexOf('OneDrive → DGB'));
+ }
+ const c=section('onedrive');
+ for(const term of ['Bleibe in der Dateien-App','Der blaue Knopf wechselt von','nicht auf Bewegen','Der Knopf heißt noch Bewegen','Stoppe und melde dich','OneDrive als Ort'])expect(c).toContain(term);
+ expect(c.indexOf('wechselt von')).toBeLessThan(c.indexOf('Tippe auf <strong>Kopieren'));
+ expect(c).not.toContain('Öffne <strong>OneDrive</strong>');
 });
 test('personalised lowercase PNG filename is consistent in export, both screenshots, upload and submission',()=>{
  const filename='vorname-nachname-mindmap-dateien-1a.png';

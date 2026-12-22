@@ -10,39 +10,44 @@ test('lesson11 is registered after10, dated22December and bilingual',()=>{
  expect(index).toContain(`href="${slug}.html"`);expect(index.indexOf(slug)).toBeGreaterThan(index.indexOf('sketchbook-dateien-onedrive.html'));
  for(const l of ['de','en']){expect(html).toContain(`data-lang="${l}"`);expect(html).toContain(`href="#compute-${l}"`);}
 });
-test('existing mindmap finish comes first at export anchor, not a fresh DoNow or canvas',()=>{
- for(const l of ['de','en']){
-  const s=content(l);expect(s).toContain(`sketchbook-dateien-onedrive.html#dateien-${l}`);
-  expect(s.indexOf('id="fertig-')).toBeLessThan(s.indexOf('id="compute-'));
-  for(const term of ['vorname-nachname-mindmap-dateien-1a.png','Auf meinem iPad','Teams','Abgegeben'])expect(s).toContain(term);
+test('existing mindmap finish comes first, with optional export details and Files copy route',()=>{
+ for(const l of ['de','en']){const c=content(l);
+  expect(c).toContain(`sketchbook-dateien-onedrive.html#dateien-${l}`);
+  expect(c.indexOf('id="fertig-')).toBeLessThan(c.indexOf('id="compute-'));
+  for(const term of ['vorname-nachname-mindmap-dateien-1a.png','Auf meinem iPad','Bewegen → OneDrive → DGB → Kopieren','Teams','Abgegeben'])expect(c).toContain(term);
  }
- for(const term of ['Kein neues Blatt','zwei Speicherort-Screenshots','echte PNG und beide Screenshots','vorhandenen Mindmap','vorhandenen'])expect(content('de')).toContain(term);
- expect(content('de')).toContain('Browser-Bonus');expect(content('de')).toContain('freiwillig');
- expect(content('en')).toContain('No new canvas');expect(content('en')).toContain('actual PNG and both screenshots');
+ for(const term of ['Kein neues Blatt','PNG und beide Screenshots','vorhandenes Bild','Schon abgegeben? Weiter mit 2'])expect(content('de')).toContain(term);
+ expect(content('en')).toContain('No new canvas');expect(content('en')).toContain('PNG and both screenshots');
 });
-test('local root and optional detailed-directions link are explicit in both languages and copy views',()=>{
- for(const f of files){const s=read(f);expect(s).not.toContain('Auf meinem iPad → DGB');expect(s).toContain('OneDrive → DGB');}
- for(const term of ['Nur bei Bedarf: Ausführliche Anleitung','Die Übersicht steht auch unten','Klicke nur für ausführliche Schritte','nicht in einem Unterordner','Künftig speicherst du deine Dateien in OneDrive → DGB','DGB-Ordner in OneDrive'])expect(content('de')).toContain(term);
- for(const term of ['Only if you need detailed steps','overview is also listed below','not inside a subfolder','For future work','DGB folder in OneDrive'])expect(content('en')).toContain(term);
+
+test('local root and optional detailed-directions link stay explicit in both languages and copy views',()=>{
+ for(const f of files){const c=read(f);expect(c).not.toContain('Auf meinem iPad → DGB');expect(c).toContain('OneDrive → DGB');}
+ for(const term of ['Nur bei Bedarf: Genaue Schritte','Sonst nutze die Liste unten','Kein Unterordner','Künftig:','Original bleibt in Sketchbook'])expect(content('de')).toContain(term);
+ for(const term of ['Only if needed: Detailed steps','use the list below','No subfolder','Future work:','Keep the original in Sketchbook'])expect(content('en')).toContain(term);
 });
-test('Compute-it help covers reading commands and real touch swipes, not writing newcode or assumed on-screen arrows',()=>{
+
+test('short Compute-it help retains code reading, touch swipes, direction words and repeats',()=>{
  for(const l of ['de','en'])expect(content(l)).toContain('https://compute-it.toxicode.fr/');
- for(const term of ['von oben nach unten','keinen eigenen Code schreiben','Wische mit dem Finger','Ein Wischen ist ein Schritt','Pfeiltasten','Wiederholungen','Vollbild'])expect(content('de')).toContain(term);
- for(const term of ['swipe your finger','One swipe is one step','arrow keys','do not need to write your own code'])expect(content('en')).toContain(term);
+ for(const term of ['von oben nach unten','keinen Code schreiben','Wische in der Mitte','Ein Wischen = ein Schritt','Pfeiltasten','Wiederholung','Vollbild','right = rechts'])expect(content('de')).toContain(term);
+ for(const term of ['from top to bottom','Swipe in that direction','One swipe = one step','arrow keys','repeat?'])expect(content('en')).toContain(term);
 });
-test('both extra games are optional and screenshots show actual progress before switching',()=>{
- for(const l of ['de','en']){
-  const s=content(l);for(const term of ['https://little-dot.toxicode.fr/','https://silentteacher.toxicode.fr/','Little Dot Adventure','Silent Teacher','Fotos'])expect(s).toContain(term);
-  expect(s.indexOf('id="spielstand-')).toBeLessThan(s.indexOf('id="bonus-'));
+
+test('optional bonus precedes final screenshot; Compute-it evidence is kept before switching',()=>{
+ for(const l of ['de','en']){const c=content(l);for(const term of ['https://little-dot.toxicode.fr/','https://silentteacher.toxicode.fr/','Little Dot Adventure','Silent Teacher','Fotos'])expect(c).toContain(term);
+  expect(c.indexOf('id="compute-')).toBeLessThan(c.indexOf('id="bonus-'));
+  expect(c.indexOf('id="bonus-')).toBeLessThan(c.indexOf('id="spielstand-'));
+  expect(c.indexOf('id="spielstand-')).toBeLessThan(c.indexOf('id="teams-'));
  }
- for(const term of ['nicht beide','nicht alle Level','bevor du das Spiel wechselst','aktuelle Aufgabe oder die Levelübersicht','Befehlskarten','orange Feld','passende Antwort'])expect(content('de')).toContain(term);
- expect(content('en')).toContain('not have to play both');
+ for(const term of ['wähle ein Spiel','Erst Screenshot von Compute-it','nicht alle Level','aktuellen Aufgabe oder Levelübersicht','Befehlskarten','orangen Feld','passende Antwort'])expect(content('de')).toContain(term);
+ expect(content('en')).toContain('choose one game');
 });
-test('Teams submission retains attachments and always resubmits after undo, with locked fallback',()=>{
- for(const l of ['de','en']){const s=content(l);for(const term of ['Arbeit hinzufügen / Anfügen','Undo turn in','Abgeben','Abgegeben','Fotos'])expect(s).toContain(term);}
- for(const term of ['Aufgabe, die ich für diese Stunde nenne','Behalte alle bisherigen Anhänge','erneut abgeben','Aufgabe gesperrt','Keine alten Anhänge löschen','keine Abgabe'])expect(content('de')).toContain(term);
- expect(content('en')).toContain('Keep all previous attachments');expect(content('en')).toContain('Assignment locked');
+
+test('short Teams steps retain checked uploads, actual hand-in and undo/re-submit safety',()=>{
+ for(const l of ['de','en'])for(const term of ['Arbeit hinzufügen / Anfügen','Abgeben','Abgegeben','Fotos'])expect(content(l)).toContain(term);
+ for(const term of ['Teams-Aufgabe, die ich nenne','Abgabe rückgängig machen','nochmals Abgeben','Alte Anhänge behalten','Gesperrt? Melde dich','Öffne die Anhänge zur Kontrolle'])expect(content('de')).toContain(term);
+ for(const term of ['Undo turn in','Keep old attachments','Locked? Ask for help','Abgeben again'])expect(content('en')).toContain(term);
 });
+
 test('resources and anchors resolve; copy views are static single-language content matches',()=>{
  for(const file of files){const s=read(file),ids=[...s.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);expect(ids.length).toBe(new Set(ids).size);
   for(const [,v]of s.matchAll(/(?:href|src)="([^"]+)"/g)){
@@ -58,5 +63,14 @@ test('resources and anchors resolve; copy views are static single-language conte
    expect(s).not.toContain(`id="compute-${l==='de'?'en':'de'}"`);
   }
  }
+});
+test('screenshot is due when finished or9:55, with an early visible stop banner and short text',()=>{
+ for(const l of ['de','en']){const c=content(l);
+  expect(c.indexOf('9:55')).toBeLessThan(c.indexOf('id="fertig-'));
+  const words=c.replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;expect(words).toBeLessThanOrEqual(425);
+ }
+ expect(content('de')).toContain('Wenn du fertig bist oder um 9:55 Uhr');expect(content('en')).toContain('When you finish or at 9:55');
+ expect(content('de')).toContain('Spielen stoppen → Screenshot → Teams');
+ for(const f of files)expect(read(f)).toContain('9:55');
 });
 test('regeneration of all three lesson11 outputs is deterministic',()=>{const before=files.map(read);build();expect(files.map(read)).toEqual(before);});
