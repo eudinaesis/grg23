@@ -40,7 +40,7 @@ test('first real task hides only practice layer, waits for explanation, then ask
  expect(html).not.toContain('Den USA-Satz aus dem Beispiel');expect(html).not.toContain('Do not copy the example’s USA statement');
 });
 test('file journey reuses DGB folders, records two distinct storage locations and hands in three files to Teams',()=>{
- for(const v of ['Galerie / Gallery','PNG','vorname-nachname-mindmap-dateien-1a.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht','zwei Ansichten','anderer Computer wurde damit noch nicht getestet'])expect(html).toContain(v);
+ for(const v of ['Galerie / Gallery','PNG','vorname-nachname-mindmap-dateien-1a.png','Keine alte Datei ersetzen','Hochladen','Ein kleines Vorschaubild allein reicht nicht'])expect(html).toContain(v);
  expect(html).not.toContain('DGB-Datei-Test');expect(html).not.toContain('DGB-test');expect(html).not.toContain('keine neue Teams-Abgabe');
  const local=section('dateien'),cloud=section('onedrive'),finish=section('abschluss');
  for(const v of ['Auf meinem iPad → DGB','Ordner schon da? Nutze ihn','Sonst lege einen Ordner','Screenshot 1','Auf meinem iPad</strong> und den Ordner <strong>DGB','OneDrive in der Dateien-App ist kein lokaler Speicherort','Seitenleiste','Informationen','Fotos'])expect(local).toContain(v);
@@ -90,5 +90,19 @@ test('important portrait rescue precedes the mind map, preserves originals and s
  for(const v of ['WICHTIG','Hochformat','Lass viel Platz für deine Mindmap','nicht Ausschneiden','neuen Querformat-Bild','Ziehe zwei Finger zusammen','Nicht nur zoomen','nur im Transformieren-Modus','Lösche das alte Bild nicht','hat schon Äste','Stoppe und frage nach Hilfe'])expect(de).toContain(v);
  const en=section('portrait-hilfe','en');
  for(const v of ['IMPORTANT','Leave plenty of room','not Cut','new landscape drawing','Pinch two fingers together','only in Transform mode','Do not delete the old drawing','Already started the mind map'])expect(en).toContain(v);
+});
+test('browser check is the final optional bonus with school link, screenshot and Teams re-submission',()=>{
+ for(const l of ['de','en']){
+  const bonus=section('zweiter-weg',l);
+  expect(bonus.toLowerCase()).toContain('screenshot');
+  expect(html.indexOf(`id="zweiter-weg-${l}"`)).toBeGreaterThan(html.indexOf(`id="abschluss-${l}"`));
+  for(const v of ['Bonus','https://draschestrasse-my.sharepoint.com','Fotos','Undo turn in','Abgeben','Abgegeben'])expect(bonus).toContain(v);
+  const copy=read('1a-dgb/'+slug+'-OneNote'+(l==='en'?'-EN':'')+'.html');
+  expect(copy.indexOf(`id="zweiter-weg-${l}"`)).toBeGreaterThan(copy.indexOf(`id="abschluss-${l}"`));
+  expect(copy).toContain('https://draschestrasse-my.sharepoint.com');
+ }
+ for(const old of ['https://www.microsoft365.com/','Ich habe mein Bild am iPad in zwei Ansichten gefunden','anderer Computer wurde damit noch nicht getestet','This has not tested another computer'])expect(html).not.toContain(old);
+ expect(section('zweiter-weg')).toContain('Behalte alle bisherigen Anhänge');
+ expect(section('zweiter-weg')).toContain('Aufgabe ist gesperrt');
 });
 test('build is deterministic',()=>{const before=read(file);build();expect(read(file)).toBe(before);});
